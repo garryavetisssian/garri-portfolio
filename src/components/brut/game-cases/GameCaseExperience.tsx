@@ -40,7 +40,7 @@ function Spearthrone() {
     <div className={`${styles.case} ${styles.spear}`}>
       <section className={styles.spearHero}>
         <div className={styles.spearHeroContent}>
-          <div className={styles.kicker}>SPARTAN MYTH. SLOT SPECTACLE.</div>
+          <div className={styles.kicker}>2025 · GAME DESIGN CONCEPT</div>
           <img className={styles.spearLogo} src={`${S}/logo.png`} alt="Spearthrone" width={3200} height={1558} />
           <p>Carved in gold. Driven by impact.</p>
           <div className={styles.spearFacts} aria-label="Game features"><span>6 × 5 REELS</span><span>TUMBLING WINS</span><span>DIVINE MULTIPLIERS</span></div>
@@ -93,7 +93,7 @@ function RoosRuckus() {
         <img className={styles.rooBackdrop} src={`${R}/outback.png`} alt="Australian outback illustration" />
         <div className={styles.rooCharacterSprite} role="img" aria-label="Roo character animation poses" />
         <div className={styles.rooHeroCopy}>
-          <span>CHARACTERS DRIVE THE MECHANIC</span>
+          <span>2025 · GAME DESIGN CONCEPT</span>
           <img src={`${R}/logo.png`} alt="Roo's Ruckus" />
           <div className={styles.rooHeroStats} aria-label="Game features">
             <span><b>5 × 5</b> REEL GRID</span>

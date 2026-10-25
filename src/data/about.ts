@@ -56,7 +56,7 @@ export const LANGUAGES = [
   { name: "English", level: "Professional" },
 ];
 
-// ─── Work experience — EXACT text from CV, do not modify ──────────
+// ─── Work experience — user-confirmed career history ──────────
 
 export interface WorkExperience {
   company: string;
@@ -90,6 +90,16 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     ],
   },
   {
+    "company": "WMS Gaming",
+    "location": "",
+    "role": "Game Designer",
+    "period": "Jun 2025 – Nov 2025",
+    "bullets": [
+      "Designed slot games, characters and 2D visual assets, including animations and motion design.",
+      "Wrote game design documents (GDDs), game concepts, paytables and game rules, feature specifications, art and animation briefs, UX/UI specifications and sound design briefs."
+    ]
+  },
+  {
     company: "Duck Master",
     location: "Russia",
     role: "Creative Director",
@@ -101,6 +111,16 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
       "Gather and analyze user feedback, perform usability testing, and conduct market research to inform and improve design decisions.",
       "Continuously iterate on product designs based on user feedback, analytics, and performance data to enhance the product experience.",
     ],
+  },
+  {
+    "company": "Slotegrator",
+    "location": "",
+    "role": "Senior Product Designer",
+    "period": "Jun 2024 – Aug 2024",
+    "bullets": [
+      "Supported internal products through UX/UI design and ongoing design-system work.",
+      "Created and maintained reusable components and variables for consistent product interfaces."
+    ]
   },
   {
     company: "Ineed Inc",

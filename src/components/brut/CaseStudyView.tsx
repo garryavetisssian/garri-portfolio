@@ -224,6 +224,11 @@ export default function CaseStudyView({
 
   const hasGallery = !caseAssets.isEmpty;
   const hasBespokeGameCase = project.slug === "spearthrone" || project.slug === "roos-ruckus";
+  const gameStage = {
+    en: { label: "Stage", value: "Designed concept" },
+    ru: { label: "Этап", value: "Дизайн-концепт" },
+    hy: { label: "Փուլ", value: "Դիզայն կոնցեպտ" },
+  }[locale];
   const conceptMetricLabel = {
     en: "Concept game parameters · not performance results",
     ru: "Параметры концепта · не результаты работы продукта",
@@ -322,12 +327,16 @@ export default function CaseStudyView({
 
             {/* Sidebar meta */}
             <aside className="md:col-span-3 hairline-t pt-6 grid grid-cols-2 gap-x-4 gap-y-5 md:block md:space-y-5">
-              {[
+              {(hasBespokeGameCase ? [
+                { label: t.caseStudy.role, value: project.role },
+                gameStage,
+                { label: t.caseStudy.year, value: project.year },
+              ] : [
                 { label: t.caseStudy.role, value: project.role },
                 { label: t.caseStudy.duration, value: project.duration },
                 { label: t.caseStudy.team, value: project.team },
                 { label: t.caseStudy.year, value: project.year },
-              ].map((row) => (
+              ]).map((row) => (
                 <div key={row.label} className="flex flex-col">
                   <span className="mono text-ink-mute">— {row.label}</span>
                   <span className="text-ink mt-1">{row.value}</span>

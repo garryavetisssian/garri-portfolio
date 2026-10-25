@@ -198,7 +198,7 @@ export default async function AboutPage({ params }: PageProps) {
                     <span className="mono text-ink-mute whitespace-nowrap">{w.period}</span>
                   </div>
                   <p className="mono text-acid mb-4">
-                    {w.role} · {w.location}
+                    {w.role}{w.location ? ` · ${w.location}` : ""}
                   </p>
                   <ul className="space-y-2 prose-brut text-ink-mute text-[15px] leading-[1.55] max-w-[64ch]">
                     {w.bullets.map((b, j) => (

@@ -1,50 +1,246 @@
 {
   "en": {
-    "name": "Garri Avetisyan", "role": "Product Designer", "location": "Yerevan, Armenia · Remote",
-    "summaryTitle": "Profile", "experienceTitle": "Experience", "projectsTitle": "Selected projects", "skillsTitle": "Skills and tools", "languagesTitle": "Languages", "portfolioLabel": "View portfolio",
+    "name": "Garri Avetisyan",
+    "role": "Product Designer",
+    "location": "Yerevan, Armenia · Remote",
+    "summaryTitle": "Profile",
+    "experienceTitle": "Experience",
+    "projectsTitle": "Selected projects",
+    "skillsTitle": "Skills and tools",
+    "languagesTitle": "Languages",
+    "portfolioLabel": "View portfolio",
     "summary": "Product Designer with 5+ years across iGaming, marketplaces, AI and Web3. Designed a shipped Telegram game, a two-sided service marketplace and complex editorial workflows. Connects product structure, interaction design and visual systems through delivery.",
     "jobs": [
-      {"company":"Freelance", "role":"Product Designer", "period":"2026–Present", "bullets":["Independent client work across UX flows, interactive prototypes, UI design and developer handoff."]},
-      {"company":"ANUNA LLC", "role":"Product Designer", "period":"Dec 2025–May 2026", "bullets":["Designed end-to-end product flows and high-fidelity prototypes, informed by user research and competitive analysis.","Partnered with product and engineering leads to validate concepts and support implementation."]},
-      {"company":"Duck Master", "role":"Creative Director", "period":"Sep 2024–May 2025", "bullets":["Led creative and UX/UI design for a Telegram mini-game, including engagement loops, prototypes and iterative improvements."]},
-      {"company":"Ineed Inc", "role":"Product Designer", "period":"May 2022–May 2024", "bullets":["Designed mobile experiences for clients and service professionals, plus the landing page; refined flows through research and usability testing."]},
-      {"company":"TIRSoft LLC", "role":"UX/UI Designer", "period":"Oct 2020–May 2024", "bullets":["Translated requirements into user flows, sitemaps, UI mockups and prototypes; resolved UX issues with product and engineering teams."]}
+      {
+        "company": "Freelance",
+        "role": "Product Designer",
+        "period": "2026–Present",
+        "bullets": [
+          "Independent client work across UX flows, interactive prototypes, UI design and developer handoff."
+        ]
+      },
+      {
+        "company": "ANUNA LLC",
+        "role": "Product Designer",
+        "period": "Dec 2025–May 2026",
+        "bullets": [
+          "Designed end-to-end product flows and high-fidelity prototypes, informed by user research and competitive analysis.",
+          "Partnered with product and engineering leads to validate concepts and support implementation."
+        ]
+      },
+      {
+        "company": "WMS Gaming",
+        "role": "Game Designer",
+        "period": "Jun 2025–Nov 2025",
+        "bullets": [
+          "Designed slot games, characters and 2D visual assets, including animations and motion design.",
+          "Wrote game design documents (GDDs), game concepts, paytables and game rules, feature specifications, art and animation briefs, UX/UI specifications and sound design briefs."
+        ]
+      },
+      {
+        "company": "Duck Master",
+        "role": "Creative Director",
+        "period": "Sep 2024–May 2025",
+        "bullets": [
+          "Led creative and UX/UI design for a Telegram mini-game, including engagement loops, prototypes and iterative improvements."
+        ]
+      },
+      {
+        "company": "Slotegrator",
+        "role": "Senior Product Designer",
+        "period": "Jun 2024–Aug 2024",
+        "bullets": [
+          "Supported internal products through UX/UI design and ongoing design-system work.",
+          "Created and maintained reusable components and variables for consistent product interfaces."
+        ]
+      },
+      {
+        "company": "Ineed Inc",
+        "role": "Product Designer",
+        "period": "May 2022–May 2024",
+        "bullets": [
+          "Designed mobile experiences for clients and service professionals, plus the landing page; refined flows through research and usability testing."
+        ]
+      },
+      {
+        "company": "TIRSoft LLC",
+        "role": "UX/UI Designer",
+        "period": "Oct 2020–May 2024",
+        "bullets": [
+          "Translated requirements into user flows, sitemaps, UI mockups and prototypes; resolved UX issues with product and engineering teams."
+        ]
+      }
     ],
-    "projects":["Duck Master — shipped Telegram game, later closed; game UI, progression, cards and market-round redesign.","Ineed — original company platform and later home-appliance release with separate customer and professional apps.","BalVoi — live in supported regions; reader experience and human-controlled DeBiasIt analysis.","XY Ecosystem — approved pre-production design spanning XYGO and connected Web3 products."],
-    "skills":"UX strategy · User research · Information architecture · Interaction design · Usability testing · Prototyping · UI design · Design systems",
-    "tools":"Figma · Adobe Creative Suite · Maze · Whimsical · Notion · Linear · ChatGPT · Claude Code",
-    "languages":"Armenian — Native · Russian — Fluent · English — Professional"
+    "projects": [
+      "Duck Master — shipped Telegram game, later closed; game UI, progression, cards and market-round redesign.",
+      "Ineed — original company platform and later home-appliance release with separate customer and professional apps.",
+      "BalVoi — live in supported regions; reader experience and human-controlled DeBiasIt analysis.",
+      "XY Ecosystem — approved pre-production design spanning XYGO and connected Web3 products."
+    ],
+    "skills": "UX strategy · User research · Information architecture · Interaction design · Usability testing · Prototyping · UI design · Design systems",
+    "tools": "Figma · Adobe Creative Suite · Maze · Whimsical · Notion · Linear · ChatGPT · Claude Code",
+    "languages": "Armenian — Native · Russian — Fluent · English — Professional"
   },
   "ru": {
-    "name":"Гарри Аветисян", "role":"Продуктовый дизайнер", "location":"Ереван, Армения · Удалённо",
-    "summaryTitle":"Профиль", "experienceTitle":"Опыт работы", "projectsTitle":"Избранные проекты", "skillsTitle":"Навыки и инструменты", "languagesTitle":"Языки", "portfolioLabel":"Открыть портфолио",
-    "summary":"Продуктовый дизайнер с опытом 5+ лет в iGaming, маркетплейсах, AI и Web3. Спроектировал запущенную Telegram-игру, двусторонний маркетплейс услуг и сложные редакционные сценарии. Связываю структуру продукта, взаимодействие и визуальную систему до реализации.",
-    "jobs":[
-      {"company":"Фриланс", "role":"Продуктовый дизайнер", "period":"2026–настоящее время", "bullets":["Независимый дизайн для клиентов: UX-сценарии, интерактивные прототипы, UI и передача в разработку."]},
-      {"company":"ANUNA LLC", "role":"Продуктовый дизайнер", "period":"Дек 2025–Май 2026", "bullets":["Проектировал сценарии и прототипы на основе исследований и анализа конкурентов; с продуктовой и инженерной командами проверял концепции и сопровождал реализацию."]},
-      {"company":"Duck Master", "role":"Креативный директор", "period":"Сен 2024–Май 2025", "bullets":["Руководил креативным и UX/UI-дизайном мини-игры в Telegram: механики вовлечения, прототипы и итеративные улучшения."]},
-      {"company":"Ineed Inc", "role":"Продуктовый дизайнер", "period":"Май 2022–Май 2024", "bullets":["Проектировал мобильные приложения для клиентов и исполнителей и лендинг; улучшал сценарии через исследования и юзабилити-тесты."]},
-      {"company":"TIRSoft LLC", "role":"UX/UI-дизайнер", "period":"Окт 2020–Май 2024", "bullets":["Создавал пользовательские потоки, карты сайта, UI-макеты и прототипы; решал UX-проблемы вместе с продактами и инженерами."]}
+    "name": "Гарри Аветисян",
+    "role": "Продуктовый дизайнер",
+    "location": "Ереван, Армения · Удалённо",
+    "summaryTitle": "Профиль",
+    "experienceTitle": "Опыт работы",
+    "projectsTitle": "Избранные проекты",
+    "skillsTitle": "Навыки и инструменты",
+    "languagesTitle": "Языки",
+    "portfolioLabel": "Открыть портфолио",
+    "summary": "Продуктовый дизайнер с опытом 5+ лет в iGaming, маркетплейсах, AI и Web3. Спроектировал запущенную Telegram-игру, двусторонний маркетплейс услуг и сложные редакционные сценарии. Связываю структуру продукта, взаимодействие и визуальную систему до реализации.",
+    "jobs": [
+      {
+        "company": "Фриланс",
+        "role": "Продуктовый дизайнер",
+        "period": "2026–настоящее время",
+        "bullets": [
+          "Независимый дизайн для клиентов: UX-сценарии, интерактивные прототипы, UI и передача в разработку."
+        ]
+      },
+      {
+        "company": "ANUNA LLC",
+        "role": "Продуктовый дизайнер",
+        "period": "Дек 2025–Май 2026",
+        "bullets": [
+          "Проектировал сценарии и прототипы на основе исследований и анализа конкурентов; с продуктовой и инженерной командами проверял концепции и сопровождал реализацию."
+        ]
+      },
+      {
+        "company": "WMS Gaming",
+        "role": "Геймдизайнер",
+        "period": "Июн 2025–Ноя 2025",
+        "bullets": [
+          "Проектировал слот-игры, создавал персонажей, 2D-графику, анимацию и моушн-дизайн.",
+          "Готовил GDD, концепции игр, таблицы выплат и правила, спецификации функций и UX/UI, брифы по графике, анимации и звуковому дизайну."
+        ]
+      },
+      {
+        "company": "Duck Master",
+        "role": "Креативный директор",
+        "period": "Сен 2024–Май 2025",
+        "bullets": [
+          "Руководил креативным и UX/UI-дизайном мини-игры в Telegram: механики вовлечения, прототипы и итеративные улучшения."
+        ]
+      },
+      {
+        "company": "Slotegrator",
+        "role": "Старший продуктовый дизайнер",
+        "period": "Июн 2024–Авг 2024",
+        "bullets": [
+          "Поддерживал внутренние продукты: UX/UI-дизайн и развитие дизайн-системы.",
+          "Создавал и поддерживал переиспользуемые компоненты и переменные для единообразных интерфейсов."
+        ]
+      },
+      {
+        "company": "Ineed Inc",
+        "role": "Продуктовый дизайнер",
+        "period": "Май 2022–Май 2024",
+        "bullets": [
+          "Проектировал мобильные приложения для клиентов и исполнителей и лендинг; улучшал сценарии через исследования и юзабилити-тесты."
+        ]
+      },
+      {
+        "company": "TIRSoft LLC",
+        "role": "UX/UI-дизайнер",
+        "period": "Окт 2020–Май 2024",
+        "bullets": [
+          "Создавал пользовательские потоки, карты сайта, UI-макеты и прототипы; решал UX-проблемы вместе с продактами и инженерами."
+        ]
+      }
     ],
-    "projects":["Duck Master — запущенная, затем закрытая Telegram-игра; игровой UI, прогрессия, карты и переработка рыночного раунда.","Ineed — первая платформа для компаний и релиз для бытовой техники с приложениями клиента и мастера.","BalVoi — работает в доступных регионах; чтение и управляемый человеком AI-анализ DeBiasIt.","XY Ecosystem — утверждённый препродакшен XYGO и связанных Web3-продуктов."],
-    "skills":"UX-стратегия · Исследования пользователей · Информационная архитектура · Дизайн взаимодействия · Юзабилити-тестирование · Прототипирование · UI-дизайн · Дизайн-системы",
-    "tools":"Figma · Adobe Creative Suite · Maze · Whimsical · Notion · Linear · ChatGPT · Claude Code",
-    "languages":"Армянский — родной · Русский — свободно · Английский — профессиональный"
+    "projects": [
+      "Duck Master — запущенная, затем закрытая Telegram-игра; игровой UI, прогрессия, карты и переработка рыночного раунда.",
+      "Ineed — первая платформа для компаний и релиз для бытовой техники с приложениями клиента и мастера.",
+      "BalVoi — работает в доступных регионах; чтение и управляемый человеком AI-анализ DeBiasIt.",
+      "XY Ecosystem — утверждённый препродакшен XYGO и связанных Web3-продуктов."
+    ],
+    "skills": "UX-стратегия · Исследования пользователей · Информационная архитектура · Дизайн взаимодействия · Юзабилити-тестирование · Прототипирование · UI-дизайн · Дизайн-системы",
+    "tools": "Figma · Adobe Creative Suite · Maze · Whimsical · Notion · Linear · ChatGPT · Claude Code",
+    "languages": "Армянский — родной · Русский — свободно · Английский — профессиональный"
   },
   "hy": {
-    "name":"Գարրի Ավետիսյան", "role":"Պրոդուկտի դիզայներ", "location":"Երևան, Հայաստան · Հեռավար",
-    "summaryTitle":"Մասնագիտական ամփոփում", "experienceTitle":"Աշխատանքային փորձ", "projectsTitle":"Ընտրված նախագծեր", "skillsTitle":"Հմտություններ և գործիքներ", "languagesTitle":"Լեզուներ", "portfolioLabel":"Դիտել պորտֆոլիոն",
-    "summary":"Պրոդուկտի դիզայներ՝ 5+ տարվա փորձով iGaming, շուկայահրապարակների, AI և Web3 ոլորտներում։ Նախագծել եմ թողարկված Telegram խաղ, երկկողմ ծառայություն և խմբագրական բարդ հոսքեր։ Միավորում եմ պրոդուկտի կառուցվածքը, փոխազդեցությունն ու վիզուալ համակարգը։",
-    "jobs":[
-      {"company":"Ֆրիլանս", "role":"Պրոդուկտի դիզայներ", "period":"2026–առ այսօր", "bullets":["Անկախ աշխատանք հաճախորդների համար՝ UX հոսքեր, ինտերակտիվ նախատիպեր, UI և փոխանցում մշակողներին։"]},
-      {"company":"ANUNA LLC", "role":"Պրոդուկտի դիզայներ", "period":"Դեկ 2025–Մայիս 2026", "bullets":["Հետազոտությունների հիման վրա նախագծել եմ հոսքեր ու նախատիպեր․ թիմերի հետ ստուգել եմ գաղափարները և աջակցել իրականացմանը։"]},
-      {"company":"Duck Master", "role":"Կրեատիվ տնօրեն", "period":"Սեպ 2024–Մայիս 2025", "bullets":["Ղեկավարել եմ Telegram մինի խաղի կրեատիվ և UX/UI դիզայնը՝ ներգրավման մեխանիկաներ, նախատիպեր և բարելավումներ։"]},
-      {"company":"Ineed Inc", "role":"Պրոդուկտի դիզայներ", "period":"Մայիս 2022–Մայիս 2024", "bullets":["Նախագծել եմ հաճախորդների ու մասնագետների մոբայլ հավելվածները և լենդինգը․ բարելավել եմ հոսքերը հետազոտություններով ու թեստերով։"]},
-      {"company":"TIRSoft LLC", "role":"UX/UI դիզայներ", "period":"Հոկ 2020–Մայիս 2024", "bullets":["Ստեղծել եմ օգտատիրոջ հոսքեր, կայքի քարտեզներ, UI մակետներ և նախատիպեր․ թիմերի հետ լուծել եմ UX խնդիրները։"]}
+    "name": "Գարրի Ավետիսյան",
+    "role": "Պրոդուկտի դիզայներ",
+    "location": "Երևան, Հայաստան · Հեռավար",
+    "summaryTitle": "Մասնագիտական ամփոփում",
+    "experienceTitle": "Աշխատանքային փորձ",
+    "projectsTitle": "Ընտրված նախագծեր",
+    "skillsTitle": "Հմտություններ և գործիքներ",
+    "languagesTitle": "Լեզուներ",
+    "portfolioLabel": "Դիտել պորտֆոլիոն",
+    "summary": "Պրոդուկտի դիզայներ՝ 5+ տարվա փորձով iGaming, շուկայահրապարակների, AI և Web3 ոլորտներում։ Նախագծել եմ թողարկված Telegram խաղ, երկկողմ ծառայություն և խմբագրական բարդ հոսքեր։ Միավորում եմ պրոդուկտի կառուցվածքը, փոխազդեցությունն ու վիզուալ համակարգը։",
+    "jobs": [
+      {
+        "company": "Ֆրիլանս",
+        "role": "Պրոդուկտի դիզայներ",
+        "period": "2026–առ այսօր",
+        "bullets": [
+          "Անկախ աշխատանք հաճախորդների համար՝ UX հոսքեր, ինտերակտիվ նախատիպեր, UI և փոխանցում մշակողներին։"
+        ]
+      },
+      {
+        "company": "ANUNA LLC",
+        "role": "Պրոդուկտի դիզայներ",
+        "period": "Դեկ 2025–Մայիս 2026",
+        "bullets": [
+          "Հետազոտությունների հիման վրա նախագծել եմ հոսքեր ու նախատիպեր․ թիմերի հետ ստուգել եմ գաղափարները և աջակցել իրականացմանը։"
+        ]
+      },
+      {
+        "company": "WMS Gaming",
+        "role": "Խաղերի դիզայներ",
+        "period": "Հուն 2025–Նոյ 2025",
+        "bullets": [
+          "Նախագծել եմ սլոթ խաղեր, ստեղծել կերպարներ, 2D գրաֆիկա, անիմացիաներ և շարժական դիզայն։",
+          "Պատրաստել եմ GDD, խաղերի կոնցեպտներ, վճարումների աղյուսակներ ու կանոններ, գործառույթների և UX/UI բնութագրեր, գրաֆիկայի, անիմացիայի և ձայնային դիզայնի բրիֆեր։"
+        ]
+      },
+      {
+        "company": "Duck Master",
+        "role": "Կրեատիվ տնօրեն",
+        "period": "Սեպ 2024–Մայիս 2025",
+        "bullets": [
+          "Ղեկավարել եմ Telegram մինի խաղի կրեատիվ և UX/UI դիզայնը՝ ներգրավման մեխանիկաներ, նախատիպեր և բարելավումներ։"
+        ]
+      },
+      {
+        "company": "Slotegrator",
+        "role": "Ավագ պրոդուկտի դիզայներ",
+        "period": "Հուն 2024–Օգս 2024",
+        "bullets": [
+          "Աջակցել եմ ներքին պրոդուկտներին՝ UX/UI դիզայնով և դիզայն համակարգի զարգացմամբ։",
+          "Ստեղծել և պահպանել եմ վերօգտագործվող բաղադրիչներ ու փոփոխականներ՝ ինտերֆեյսների միասնականության համար։"
+        ]
+      },
+      {
+        "company": "Ineed Inc",
+        "role": "Պրոդուկտի դիզայներ",
+        "period": "Մայիս 2022–Մայիս 2024",
+        "bullets": [
+          "Նախագծել եմ հաճախորդների ու մասնագետների մոբայլ հավելվածները և լենդինգը․ բարելավել եմ հոսքերը հետազոտություններով ու թեստերով։"
+        ]
+      },
+      {
+        "company": "TIRSoft LLC",
+        "role": "UX/UI դիզայներ",
+        "period": "Հոկ 2020–Մայիս 2024",
+        "bullets": [
+          "Ստեղծել եմ օգտատիրոջ հոսքեր, կայքի քարտեզներ, UI մակետներ և նախատիպեր․ թիմերի հետ լուծել եմ UX խնդիրները։"
+        ]
+      }
     ],
-    "projects":["Duck Master — թողարկված, ապա փակված Telegram խաղ՝ UI, առաջընթաց, քարտեր և վերանախագծված շուկայական փուլ։","Ineed — ընկերությունների առաջին հարթակ և կենցաղային տեխնիկայի երկու հավելվածով թողարկում։","BalVoi — գործում է հասանելի տարածաշրջաններում՝ ընթերցում և DeBiasIt-ի կառավարվող AI վերլուծություն։","XY Ecosystem — XYGO-ի և կապված Web3 պրոդուկտների հաստատված նախաարտադրական դիզայն։"],
-    "skills":"UX ռազմավարություն · Օգտատերերի հետազոտություն · Տեղեկատվական ճարտարապետություն · Փոխազդեցության դիզայն · Օգտագործելիության թեստավորում · Նախատիպավորում · UI դիզայն · Դիզայն համակարգեր",
-    "tools":"Figma · Adobe Creative Suite · Maze · Whimsical · Notion · Linear · ChatGPT · Claude Code",
-    "languages":"Հայերեն՝ մայրենի · Ռուսերեն՝ ազատ · Անգլերեն՝ մասնագիտական"
+    "projects": [
+      "Duck Master — թողարկված, ապա փակված Telegram խաղ՝ UI, առաջընթաց, քարտեր և վերանախագծված շուկայական փուլ։",
+      "Ineed — ընկերությունների առաջին հարթակ և կենցաղային տեխնիկայի երկու հավելվածով թողարկում։",
+      "BalVoi — գործում է հասանելի տարածաշրջաններում՝ ընթերցում և DeBiasIt-ի կառավարվող AI վերլուծություն։",
+      "XY Ecosystem — XYGO-ի և կապված Web3 պրոդուկտների հաստատված նախաարտադրական դիզայն։"
+    ],
+    "skills": "UX ռազմավարություն · Օգտատերերի հետազոտություն · Տեղեկատվական ճարտարապետություն · Փոխազդեցության դիզայն · Օգտագործելիության թեստավորում · Նախատիպավորում · UI դիզայն · Դիզայն համակարգեր",
+    "tools": "Figma · Adobe Creative Suite · Maze · Whimsical · Notion · Linear · ChatGPT · Claude Code",
+    "languages": "Հայերեն՝ մայրենի · Ռուսերեն՝ ազատ · Անգլերեն՝ մասնագիտական"
   }
 }

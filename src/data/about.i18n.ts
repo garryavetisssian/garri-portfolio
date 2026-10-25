@@ -161,6 +161,16 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
       ],
     },
     {
+      "company": "WMS Gaming",
+      "location": "",
+      "role": "Game Designer",
+      "period": "Jun 2025 – Nov 2025",
+      "bullets": [
+        "Designed slot games, characters and 2D visual assets, including animations and motion design.",
+        "Wrote game design documents (GDDs), game concepts, paytables and game rules, feature specifications, art and animation briefs, UX/UI specifications and sound design briefs."
+      ]
+    },
+    {
       company: "Duck Master",
       location: "Russia",
       role: "Creative Director",
@@ -172,6 +182,16 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
         "Gather and analyze user feedback, perform usability testing, and conduct market research to inform and improve design decisions.",
         "Continuously iterate on product designs based on user feedback, analytics, and performance data to enhance the product experience.",
       ],
+    },
+    {
+      "company": "Slotegrator",
+      "location": "",
+      "role": "Senior Product Designer",
+      "period": "Jun 2024 – Aug 2024",
+      "bullets": [
+        "Supported internal products through UX/UI design and ongoing design-system work.",
+        "Created and maintained reusable components and variables for consistent product interfaces."
+      ]
     },
     {
       company: "Ineed Inc",
@@ -222,6 +242,16 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
       ],
     },
     {
+      "company": "WMS Gaming",
+      "location": "",
+      "role": "Геймдизайнер",
+      "period": "Июн 2025 – Ноя 2025",
+      "bullets": [
+        "Проектировал слот-игры, создавал персонажей, 2D-графику, анимацию и моушн-дизайн.",
+        "Готовил GDD, концепции игр, таблицы выплат и правила, спецификации функций и UX/UI, брифы по графике, анимации и звуковому дизайну."
+      ]
+    },
+    {
       company: "Duck Master",
       location: "Россия",
       role: "Креативный директор",
@@ -233,6 +263,16 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
         "Собираю и анализирую фидбек пользователей, провожу юзабилити-тесты и маркет-ресерч для информированных дизайн-решений.",
         "Итеративно улучшаю дизайн на основе фидбека, аналитики и данных о производительности.",
       ],
+    },
+    {
+      "company": "Slotegrator",
+      "location": "",
+      "role": "Старший продуктовый дизайнер",
+      "period": "Июн 2024 – Авг 2024",
+      "bullets": [
+        "Поддерживал внутренние продукты: UX/UI-дизайн и развитие дизайн-системы.",
+        "Создавал и поддерживал переиспользуемые компоненты и переменные для единообразных интерфейсов."
+      ]
     },
     {
       company: "Ineed Inc",
@@ -283,6 +323,16 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
       ],
     },
     {
+      "company": "WMS Gaming",
+      "location": "",
+      "role": "Խաղերի դիզայներ",
+      "period": "Հուն 2025 – Նոյ 2025",
+      "bullets": [
+        "Նախագծել եմ սլոթ խաղեր, ստեղծել կերպարներ, 2D գրաֆիկա, անիմացիաներ և շարժական դիզայն։",
+        "Պատրաստել եմ GDD, խաղերի կոնցեպտներ, վճարումների աղյուսակներ ու կանոններ, գործառույթների և UX/UI բնութագրեր, գրաֆիկայի, անիմացիայի և ձայնային դիզայնի բրիֆեր։"
+      ]
+    },
+    {
       company: "Duck Master",
       location: "Ռուսաստան",
       role: "Կրեատիվ տնօրեն",
@@ -294,6 +344,16 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
         "Հավաքում և վերլուծում եմ օգտատերերի արձագանքը, անցկացնում ուզաբիլիթի թեստեր և շուկայի ուսումնասիրություններ։",
         "Շարունակաբար բարելավում եմ դիզայնը՝ հիմնվելով տվյալների և վերլուծությունների վրա։",
       ],
+    },
+    {
+      "company": "Slotegrator",
+      "location": "",
+      "role": "Ավագ պրոդուկտի դիզայներ",
+      "period": "Հուն 2024 – Օգս 2024",
+      "bullets": [
+        "Աջակցել եմ ներքին պրոդուկտներին՝ UX/UI դիզայնով և դիզայն համակարգի զարգացմամբ։",
+        "Ստեղծել և պահպանել եմ վերօգտագործվող բաղադրիչներ ու փոփոխականներ՝ ինտերֆեյսների միասնականության համար։"
+      ]
     },
     {
       company: "Ineed Inc",

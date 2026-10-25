@@ -32,10 +32,10 @@ styles = {
     'name': ParagraphStyle('name', fontName='CVBold', fontSize=23, leading=28, textColor=ink, spaceAfter=3),
     'role': ParagraphStyle('role', fontName='CVBold', fontSize=12, leading=16, textColor=ink, spaceAfter=3),
     'contact': ParagraphStyle('contact', fontName='CV', fontSize=9, leading=13, textColor=ink, spaceAfter=3),
-    'heading': ParagraphStyle('heading', fontName='CVBold', fontSize=10.5, leading=14, textColor=ink, spaceBefore=11, spaceAfter=5, keepWithNext=True),
-    'body': ParagraphStyle('body', fontName='CV', fontSize=10.2, leading=14.2, textColor=ink, spaceAfter=4),
-    'job': ParagraphStyle('job', fontName='CV', fontSize=10.2, leading=14, textColor=ink, spaceBefore=4, spaceAfter=2),
-    'bullet': ParagraphStyle('bullet', fontName='CV', fontSize=10.2, leading=14.2, textColor=ink, leftIndent=10, firstLineIndent=-10, spaceAfter=3),
+    'heading': ParagraphStyle('heading', fontName='CVBold', fontSize=10.5, leading=14, textColor=ink, spaceBefore=5, spaceAfter=3, keepWithNext=True),
+    'body': ParagraphStyle('body', fontName='CV', fontSize=9.2, leading=11, textColor=ink, spaceAfter=3),
+    'job': ParagraphStyle('job', fontName='CV', fontSize=9.2, leading=11, textColor=ink, spaceBefore=3, spaceAfter=1),
+    'bullet': ParagraphStyle('bullet', fontName='CV', fontSize=9.2, leading=11, textColor=ink, leftIndent=10, firstLineIndent=-10, spaceAfter=2),
 }
 out = root / 'public/cv'
 out.mkdir(parents=True, exist_ok=True)
@@ -76,7 +76,7 @@ for locale, cv in data.items():
         canvas.drawString(x + 11, y + 9, label)
         canvas.linkURL(portfolio_url, (x, y, x + width, y + height), relative=0)
         canvas.restoreState()
-    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=40, rightMargin=40, topMargin=34, bottomMargin=34,
+    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=40, rightMargin=40, topMargin=24, bottomMargin=24,
         title=f'{cv["name"]} — {cv["role"]}', author='Garri Avetisyan', subject='Curriculum Vitae')
     doc.build(story, onFirstPage=draw_header_button)
     pdf = PdfReader(path)

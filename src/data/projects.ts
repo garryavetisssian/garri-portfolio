@@ -488,12 +488,12 @@ export const projects: CaseStudy[] = [
     slug: "spearthrone",
     title: "Spearthrone",
     subtitle:
-      "A cinematic Spartan slot concept built around tumbling wins, divine multipliers, and a high-impact free-spins feature",
-    category: ["Gaming", "Experimental"],
-    year: "2026",
-    role: "Game UI · Art Direction",
-    duration: "Portfolio case",
-    team: "Independent concept",
+      "A Spartan slot concept connecting tumbling wins, divine multipliers, and a high-impact free-spins feature",
+    category: ["Gaming"],
+    year: "2025",
+    role: "Game Design · UI · Art Direction",
+    duration: "2025",
+    team: "Designed concept",
     thumbnail: "/cases/Spearthrone/Cover.png",
     color: "#F2B33D",
     brief: {
@@ -533,7 +533,7 @@ export const projects: CaseStudy[] = [
       ],
     },
     overview:
-      "Spearthrone is an original Spartan-themed slot concept built around a six-reel tumble loop recast as a battlefield spectacle. Warrior symbols, mythic creatures, weaponry, and jewel tiers establish the pay hierarchy, while fiery multiplier strikes turn wins into staged moments. The case focuses on making dense slot logic readable without losing the scale and drama of the theme—across the base game, bonus presentation, controls, responsive layouts, and animated win states.",
+      "Spearthrone is a Spartan-themed slot concept built around a six-reel tumble loop recast as a battlefield spectacle. Warrior symbols, mythic creatures, weaponry, and jewel tiers establish the pay hierarchy, while fiery multiplier strikes turn wins into staged moments. This case presents the designed game concept and visual system—not a claim of public release or measured player results—across the base game, bonus presentation, controls, responsive layouts, and animated win states.",
     sections: [],
     metrics: [
       { label: "Reels × rows", value: "6×5" },
@@ -551,12 +551,12 @@ export const projects: CaseStudy[] = [
     slug: "roos-ruckus",
     title: "Roo's Ruckus",
     subtitle:
-      "A character-led Australian outback slot concept built around nudging Wilds, sticky multipliers, and escalating respins",
-    category: ["Gaming", "Experimental"],
-    year: "2026",
-    role: "Game UI · Art Direction",
-    duration: "Portfolio case",
-    team: "Independent concept",
+      "An Australian-outback slot concept built around nudging Wilds, sticky multipliers, and escalating respins",
+    category: ["Gaming"],
+    year: "2025",
+    role: "Game Design · UI · Art Direction",
+    duration: "2025",
+    team: "Designed concept",
     thumbnail: "/cases/Roo's%20Ruckus/Cover.png",
     color: "#C8F24A",
     brief: {
@@ -596,7 +596,7 @@ export const projects: CaseStudy[] = [
       ],
     },
     overview:
-      "Roo's Ruckus is an original Australian-outback slot concept built around a 5×5 game board and two feature characters: Roo becomes a full-reel sticky multiplier Wild, while Mango behaves as a nudging Wild that extends the action through respins. The visual system connects the dusty landscape, saturated fruit symbols, elastic character animation, feature overlays, paytable, and onboarding screens so that the rules feel like part of the world rather than instructions placed on top of it.",
+      "Roo's Ruckus is an Australian-outback slot concept built around a 5×5 game board and two feature characters: Roo becomes a full-reel sticky multiplier Wild, while Mango behaves as a nudging Wild that extends the action through respins. The visual system connects the dusty landscape, saturated fruit symbols, elastic character animation, feature overlays, paytable, and onboarding screens. This case shows the design work, not a claim of public release or measured player results.",
     sections: [],
     metrics: [
       { label: "Reels × rows", value: "5×5" },
