@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { projects } from "@/data/projects";
+import { orderCollectionItems } from "./work-order";
 import type { CaseStudy } from "@/lib/types";
 
 const ALLOWED_EXT = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".webm", ".mov"];
@@ -293,7 +294,7 @@ export function hasCaseFolder(slug: string): boolean {
  * reversed so the most recent project (last in projects.ts) appears first.
  */
 export function getAvailableProjects(): CaseStudy[] {
-  return projects.filter((p) => hasCaseFolder(p.slug)).reverse();
+  return orderCollectionItems(projects.filter((p) => hasCaseFolder(p.slug)).reverse(), "all");
 }
 
 export function getAvailableProjectSlugs(): string[] {

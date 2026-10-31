@@ -3,6 +3,7 @@ import { getMeridianProject } from "./meridian";
 import { getSoloosProject } from "./soloos";
 import { getVivaroProject } from "./vivaro";
 import { getKenoProject } from "./keno";
+import { getMarsProject } from "./mars";
 
 // ─── Project data ─────────────────────────────────────────────────
 // Each project is a full case study. Images reference /public/work/[slug]/
@@ -613,6 +614,7 @@ export const projects: CaseStudy[] = [
   getSoloosProject(),
   getVivaroProject(),
   getKenoProject(),
+  getMarsProject(),
 ];
 
 // Helper to get a project by slug

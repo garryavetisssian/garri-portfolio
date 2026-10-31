@@ -1,12 +1,12 @@
-/** Lead with shipped iGaming work, while making each case's current status explicit. */
-export function orderCollectionItems<T extends { slug: string }>(items: T[], collection: string): T[] {
-  if (collection === 'products') {
-    const priority = ['balvoi', 'ineed', 'xy-ecosystem', 'nexwave', 'dispatch-center', 'aihive', 'vivaro', 'razer-ui'];
-    const rank = (slug: string) => { const index = priority.indexOf(slug); return index === -1 ? priority.length : index; };
-    return [...items].sort((a, b) => rank(a.slug) - rank(b.slug));
-  }
-  if (collection !== 'entertainment') return items;
-  const priority = ['duck-master', 'keno', 'xy-ecosystem', 'vivaro', 'roos-ruckus', 'spearthrone'];
-  const rank = (slug: string) => { const index = priority.indexOf(slug); return index === -1 ? priority.length : index; };
-  return [...items].sort((a, b) => rank(a.slug) - rank(b.slug));
+/** Newest dated work first in every collection. Equal years retain the supplied
+ * chronology; an unknown date never pretends to be newer than dated work. */
+export function orderCollectionItems<T extends { slug: string; year: string }>(items: T[], _collection: string): T[] {
+  const latestYear = (year: string) => {
+    const years = year.match(/\b(?:19|20)\d{2}\b/g);
+    return years ? Math.max(...years.map(Number)) : -Infinity;
+  };
+  return [...items].sort((a, b) => {
+    const first = latestYear(a.year), second = latestYear(b.year);
+    return first === second ? 0 : second - first;
+  });
 }

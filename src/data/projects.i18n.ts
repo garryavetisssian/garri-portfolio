@@ -5,6 +5,7 @@ import { getMeridianProject } from "./meridian";
 import { getSoloosProject } from "./soloos";
 import { getVivaroProject } from "./vivaro";
 import { getKenoProject } from "./keno";
+import { getMarsProject } from "./mars";
 import { getCaseEvidence } from "./case-evidence";
 import { getCaseScope } from "./case-scope";
 
@@ -741,6 +742,7 @@ export function getLocalizedProject(
   locale: Locale
 ): CaseStudy | undefined {
   if (slug === "keno") return getKenoProject(locale);
+  if (slug === "mars-last-stand") return getMarsProject(locale);
   if (slug === "meridian-hr") return getMeridianProject(locale);
   if (slug === "soloos") return getSoloosProject(locale);
   if (slug === "vivaro") return getVivaroProject(locale);

@@ -18,6 +18,7 @@ export type Collection = "products" | "entertainment" | "ai-engineering";
 const collections: Collection[] = ["products", "entertainment", "ai-engineering"];
 const showcase: Record<string, { collections: Collection[]; cover: string; entertainmentCover?: string }> = {
   keno: { collections: ["entertainment"], cover: "/cases/keno/Cover.png" },
+  "mars-last-stand": { collections: ["entertainment", "ai-engineering"], cover: "/cases/mars-last-stand/cover-20261031.webp" },
   "xy-ecosystem": { collections: ["products", "entertainment"], cover: "/cases/xy-ecosystem/2%20XY%20Protocols/Cover.webp", entertainmentCover: "/cases/xy-ecosystem/1%20XYGO%20-%20WEB3%20Lottery/Cover.webp" },
   "meridian-hr": { collections: ["ai-engineering"], cover: "/cases/meridian-hr/Cover.svg" },
   soloos: { collections: ["ai-engineering"], cover: "/cases/soloos/Cover.svg" },
@@ -39,6 +40,7 @@ const labels = {
 };
 const stages: Record<string, Record<Locale, string>> = {
   keno: { en: "Designed game UI", ru: "Дизайн игрового UI", hy: "Խաղի UI դիզայն" },
+  "mars-last-stand": { en: "Playable build · in development", ru: "Игровая сборка · в разработке", hy: "Խաղացվող տարբերակ · մշակման փուլում" },
   "duck-master": { en: "Shipped · now closed", ru: "Запущена · затем закрыта", hy: "Թողարկվել է · այժմ փակված է" },
   "xy-ecosystem": { en: "Approved pre-production", ru: "Утверждённый препродакшен", hy: "Հաստատված նախաարտադրություն" },
   ineed: { en: "Released product", ru: "Продукт выпущен", hy: "Թողարկված պրոդուկտ" },

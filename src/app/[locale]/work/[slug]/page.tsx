@@ -5,6 +5,7 @@ import MeridianCase from "@/components/brut/MeridianCase";
 import SoloosCase from "@/components/brut/SoloosCase";
 import VivaroCase from "@/components/brut/VivaroCase";
 import KenoCase from "@/components/brut/KenoCase";
+import MarsCase from "@/components/brut/MarsCase";
 import { getLocalizedProject } from "@/data/projects.i18n";
 import {
   getCaseAssets,
@@ -49,6 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: `${project.title} — ${categoryString} Case Study`,
       description: project.subtitle,
+      images: slug === "mars-last-stand" ? [{ url: project.thumbnail, width: 1672, height: 941, alt: "MARS: LAST STAND — illustrated project cover" }] : undefined,
     },
   };
 }
@@ -64,6 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   if (slug === "soloos") return <SoloosCase locale={locale as Locale} />;
   if (slug === "vivaro") return <VivaroCase locale={locale as Locale} />;
   if (slug === "keno") return <KenoCase locale={locale as Locale} />;
+  if (slug === "mars-last-stand") return <MarsCase locale={locale as Locale} />;
 
   const caseAssets = getCaseAssets(slug);
   const nextSlug = getNextProjectSlug(slug);
