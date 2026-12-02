@@ -1,0 +1,19 @@
+{
+  "contract": "portfolio-final-pass-contract.md — qualified metrics, default-open source-board wayfinding, accessible contact validation",
+  "targetViewports": ["390x844", "768x1024", "1440x900"],
+  "accessibility": {"status": "pass", "evidence": "Native open details, semantic board links and descriptive labels were present in the running page. Empty contact submission announced an alert and focused the name input. Focus-visible styles were added to board links, version tabs and contact actions. Full screen-reader testing remains unperformed."},
+  "responsive": {"status": "pass", "evidence": "The changed Ineed archive was inspected in the running browser at 390, 768 and 1440 px. documentElement.scrollWidth was 384, 762 and 1434 respectively, below each viewport width; the archive stayed open with three shortcuts."},
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "Board indexes and metric provenance are static local content."},
+    "empty": {"status": "not-applicable", "reason": "Highlights are only rendered for actual local board files; the four flagship cases have matching assets."},
+    "error": {"status": "pass", "evidence": "An empty Contact submission showed the validation alert and focused the first invalid name field; no message was sent."},
+    "partial": {"status": "pass", "evidence": "The metric provenance explicitly states missing exports and unavailable causal attribution instead of presenting partial historical counts as verified redesign effects."},
+    "success": {"status": "pass", "evidence": "Ineed's source archive opened by default, switched between 15 release and 25 first-version boards, and board links jumped to the corresponding file. XYGO retained its own board set after a board-fragment jump. The XYGO film played while visible and paused above and below the viewport. TypeScript, lint (zero errors) and Webpack production build passed."},
+    "permission": {"status": "not-applicable", "reason": "The revised archive and metric panels require no permission. Contact delivery was not tested because that would send a real message; the local Web3Forms key is not configured."}
+  },
+  "renderedEvidence": [
+    {"viewport": "390x844", "artifact": "scope-2-ineed-mobile.png", "observation": "Earlier baseline image; the final-pass mobile archive was additionally inspected live in the browser, but that new view was not saved to disk."},
+    {"viewport": "768x1024", "artifact": "scope-5-work-tablet.png", "observation": "Earlier tablet baseline image; the final-pass Ineed archive was additionally checked live at this width for open state and overflow."},
+    {"viewport": "1440x900", "artifact": "final-audit-ineed-desktop.png", "observation": "Earlier desktop baseline image; the final-pass Ineed archive was additionally checked live at this width for open state and overflow."}
+  ]
+}

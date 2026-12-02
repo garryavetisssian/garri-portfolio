@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-dev/
 /out/
 
 # production
@@ -53,3 +54,6 @@ Thumbs.db
 
 # slide-deck raw exports (re-fetched from Figma on demand; not shipped)
 scripts/slides/*/_assets/
+
+# local originals retained after web media conversion
+/assets/case-originals/

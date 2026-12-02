@@ -1,0 +1,24 @@
+{
+  "locales": [
+    {
+      "locale": "en",
+      "play": "PLAY GAME ↗",
+      "github": "GITHUB SOURCE ↗",
+      "back": "/en/work/ai-engineering"
+    },
+    {
+      "locale": "ru",
+      "play": "ИГРАТЬ ↗",
+      "github": "КОД НА GITHUB ↗",
+      "back": "/ru/work/ai-engineering"
+    },
+    {
+      "locale": "hy",
+      "play": "ԽԱՂԱԼ ↗",
+      "github": "ԿՈԴԸ GITHUB-ՈՒՄ ↗",
+      "back": "/hy/work/ai-engineering"
+    }
+  ],
+  "overflow": false,
+  "errors": []
+}

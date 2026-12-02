@@ -17,19 +17,22 @@ export default async function WorkArchive({ params, collection = "products" }: {
   const route = routeCopy[locale as Locale];
   const available = getAvailableProjects();
   return <>
-    <section className="pt-[calc(var(--nav-h)+3rem)] pb-4">
+    <section className="site-work-archive pt-[calc(var(--nav-h)+3rem)] pb-4">
+      <link rel="preload" as="image" href="/illustrations/sunset-city/coastal-skyline.webp" />
       <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)]">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-8 mono">
           <span className="text-ink-mute">— {t.ui.archiveLabel} / {available.length} {route.projects}</span>
           <span className="text-ink-mute">/ {locale}/work/{collection}</span>
         </div>
-        <h1 className="text-ink" style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 5vw, 4.5rem)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-.04em" }}>
-          {t.projects.heading.toUpperCase()}<span className="text-acid">.</span>
-        </h1>
-        <p className="mt-5 text-ink-mute max-w-[58ch] text-base leading-relaxed">{t.ui.caseArchiveBlurb}</p>
-        <p className="mt-3 text-ink-mute max-w-[65ch] text-sm leading-relaxed">{route.intro}</p>
+        <div className="site-work-archive-copy" data-motion="up">
+          <h1 className="text-ink" style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 5vw, 4.5rem)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-.04em" }}>
+            {t.projects.heading.toUpperCase()}<span className="text-acid">.</span>
+          </h1>
+          <p className="mt-5 text-ink-mute max-w-[58ch] text-base leading-relaxed">{t.ui.caseArchiveBlurb}</p>
+          <p className="mt-3 text-ink-mute max-w-[65ch] text-sm leading-relaxed">{route.intro}</p>
+        </div>
       </div>
     </section>
-    <WorkList locale={locale as Locale} items={available} showHeading={false} archive collection={collection} />
+    <WorkList key={collection} locale={locale as Locale} items={available} showHeading={false} archive collection={collection} />
   </>;
 }

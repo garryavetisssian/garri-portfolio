@@ -5,6 +5,7 @@ import { LOCALES, type Locale } from "@/lib/i18n/types";
 import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/ui/SmoothScroll";
 import { SITE } from "@/lib/constants";
 import { getAvailableProjects } from "@/lib/case-assets";
 
@@ -50,7 +51,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <LanguageProvider locale={locale as Locale}>
       <div className="relative min-h-screen bg-paper text-ink">
-        <div className="grain" aria-hidden />
+        <SmoothScroll />
+        <div className="ambient-atmosphere" aria-hidden>
+          <span className="ambient-light ambient-light-one" />
+          <span className="ambient-light ambient-light-two" />
+          <span className="ambient-light ambient-light-three" />
+          <span className="ambient-light ambient-light-four" />
+        </div>
+        <div className="scroll-progress" aria-hidden />
         <Header locale={locale as Locale} />
         <main id="content" className="relative z-10">
           {children}

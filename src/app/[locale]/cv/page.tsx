@@ -9,7 +9,7 @@ import CvActions from "./CvActions";
 import CvPageMode from "./CvPageMode";
 import "./cv.css";
 
-interface PageProps { params: Promise<{ locale: string }> }
+interface PageProps { params: Promise<{ locale: string }>; searchParams: Promise<{ style?: string }> }
 const localeCodes = LOCALES.map((l) => l.code);
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -20,16 +20,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: { canonical: `/${locale}/cv`, languages: { en: "/en/cv", ru: "/ru/cv", hy: "/hy/cv" } } };
 }
 
-export default async function CvPage({ params }: PageProps) {
+export default async function CvPage({ params, searchParams }: PageProps) {
   const { locale: loc } = await params;
   if (!localeCodes.includes(loc as Locale)) notFound();
   const locale = loc as Locale;
   const cv = CV[locale];
   const t = DICTIONARIES[locale];
-  return <div className="cv-root" lang={locale}>
+  const style = (await searchParams).style === "creative" ? "creative" : "simple";
+  return <div className={`cv-root${style === "creative" ? " cv-root-creative" : ""}`} lang={locale}>
     <CvPageMode />
-    <CvActions locale={locale} labels={{ downloadPdf: t.cv.downloadPdf, print: t.cv.print }} />
-    <article className="cv-page">
+    <CvActions locale={locale} style={style} labels={{ downloadPdf: t.cv.downloadPdf, print: t.cv.print }} />
+    <article className={`cv-page${style === "creative" ? " cv-page-creative" : ""}`}>
       <header className="cv-header">
         <div className="cv-header-top">
           <h1 className="cv-name">{cv.name}</h1>

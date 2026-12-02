@@ -5,9 +5,7 @@
 .heroGrid>div { min-width:0; }
 .case h1 { font:700 clamp(2rem,4.4vw,4.5rem)/1.07 var(--font-display); letter-spacing:-.045em; max-width:14ch; overflow-wrap:normal; word-break:normal; }
 .lead { font-size:clamp(1rem,1.5vw,1.25rem); color:var(--ink-mute); line-height:1.65; max-width:48ch; margin:1.5rem 0; }
-.button { display:inline-flex; align-items:center; gap:.8rem; border:1px solid var(--line-strong); padding:.85rem 1.1rem; font-size:.85rem; border-radius:4px; }
-.button:hover { border-color:var(--acid); color:var(--acid); }
-.button:focus-visible,.case a:focus-visible,.case pre:focus-visible { outline:2px solid var(--acid); outline-offset:4px; }
+.case a:focus-visible,.case pre:focus-visible { outline:2px solid var(--acid); outline-offset:4px; }
 .terminal,.codeWindow { min-width:0; border:1px solid var(--line-strong); background:var(--paper-soft); border-radius:10px; overflow:hidden; }
 .windowBar { display:flex; justify-content:space-between; gap:1rem; padding:.9rem 1.2rem; color:var(--ink-mute); border-bottom:1px solid var(--line-strong); font: .65rem var(--font-mono); }
 .windowBar>span:first-child { color:var(--acid); letter-spacing:.2em; }

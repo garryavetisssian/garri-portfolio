@@ -1,0 +1,25 @@
+{
+  "contract": "mars-case-contract.md — authentic gameplay first, clearly scoped design authorship, honest development status and asset provenance",
+  "targetViewports": ["390x844", "768x1024", "1440x900"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "The running page exposes one H1, ordered H2 sections, descriptive in-page links and localized image descriptions. The image viewer opened from a case still, exposed zoom and close controls, reached 150% zoom and closed with Escape. Full assistive-technology testing was not performed."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The case was inspected in the live browser at 390, 768 and 1440 px. The document scroll width remained below the viewport at the checked widths; the hero, role grid and editorial image pairings reflowed without clipping."
+  },
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "The case is statically generated; below-the-fold images lazy-load while their figure boxes retain dimensions."},
+    "empty": {"status": "not-applicable", "reason": "The case uses a fixed, curated set of nine local stills supplied in the handoff."},
+    "error": {"status": "not-applicable", "reason": "The editorial page has no input or recoverable page-level error flow; all referenced images were present in the local asset directory."},
+    "partial": {"status": "pass", "evidence": "The case distinguishes controlled captures from sustained performance, development checks from audience outcomes, and AI-assisted or supplied assets from personally modeled work."},
+    "success": {"status": "pass", "evidence": "The MARS case appeared as the third item in the seven-project entertainment collection; EN, RU and HY routes rendered. TypeScript, targeted lint and production build passed. Image zoom and Escape close were exercised live."},
+    "permission": {"status": "not-applicable", "reason": "The static page has no runtime permission flow. Separately, the source handoff marks model and generated-visual publication rights as needing owner confirmation; this case remains local and has not been pushed or deployed."}
+  },
+  "renderedEvidence": [
+    {"viewport": "390x844", "artifact": "mars-case-mobile.png", "observation": "Mobile opening shows project stage, title, role and a substantial actual-gameplay still before the thesis, without horizontal overflow."},
+    {"viewport": "768x1024", "artifact": "mars-case-tablet.png", "observation": "The opening becomes a single editorial column with the gameplay image at readable width."},
+    {"viewport": "1440x900", "artifact": "mars-case-desktop.png", "observation": "The title and genuine gameplay share the first viewport; the visual identity stays consistent with the portfolio shell."}
+  ]
+}

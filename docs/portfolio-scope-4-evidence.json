@@ -1,0 +1,22 @@
+{
+  "contract": "portfolio-scope-4-contract.md — visual-first supporting cases and honest game-parameter labels",
+  "targetViewports": ["390x844", "768x1024", "1440x900"],
+  "accessibility": {"status": "pass", "evidence": "The four source previews are linked to their complete original boards, have descriptive link labels and image alt text, and define focus-visible outlines. This is a structural check, not a screen-reader certification."},
+  "responsive": {"status": "pass", "evidence": "All four openings were inspected in the running browser at 390, 768 and 1440 px. None produced document-level horizontal overflow. Tablet source images loaded with nonzero natural width."},
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "The authored openings use local assets and do not fetch remote data."},
+    "empty": {"status": "not-applicable", "reason": "Each case has a fixed authored opening."},
+    "error": {"status": "not-applicable", "reason": "There is no request-dependent error state; all four local source images loaded in the inspected views."},
+    "partial": {"status": "not-applicable", "reason": "The cases do not render partial server responses."},
+    "success": {"status": "pass", "evidence": "AI Hive, Dispatch Center, NexWave and Razer UI now show a linked original product screen and case-specific decision before longer scope text. The first board is not repeated immediately below. Spearthrone and Roo's Ruckus game parameters are labelled as specifications, not results. TypeScript, lint (zero errors; 29 existing warnings), and the Webpack production build passed."},
+    "permission": {"status": "not-applicable", "reason": "No sign-in or external account is required to inspect the cases."}
+  },
+  "renderedEvidence": [
+    {"viewport": "390x844", "artifact": "scope-4-aihive-mobile.png", "observation": "Character-generation workspace follows the case decision without overflow."},
+    {"viewport": "390x844", "artifact": "scope-4-dispatch-center-mobile.png", "observation": "A crop of the original loadboard and driver screen leads the logistics case; full source remains linked."},
+    {"viewport": "390x844", "artifact": "scope-4-nexwave-mobile.png", "observation": "The room/device UI is enlarged for the narrow preview; the full board remains linked."},
+    {"viewport": "390x844", "artifact": "scope-4-razer-ui-mobile.png", "observation": "The product concept shows its original headset-commerce screen."},
+    {"viewport": "768x1024", "artifact": "scope-4-dispatch-center-tablet.png", "observation": "The opening stacks at tablet width with the image loaded."},
+    {"viewport": "1440x900", "artifact": "scope-4-aihive-desktop.png", "observation": "The decision and original UI form a two-column opening."}
+  ]
+}

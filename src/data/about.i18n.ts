@@ -162,7 +162,7 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
     },
     {
       "company": "WMS Gaming",
-      "location": "",
+      "location": "Armenia · Remote",
       "role": "Game Designer",
       "period": "Jun 2025 – Nov 2025",
       "bullets": [
@@ -185,7 +185,7 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
     },
     {
       "company": "Slotegrator",
-      "location": "",
+      "location": "Armenia · Remote",
       "role": "Senior Product Designer",
       "period": "Jun 2024 – Aug 2024",
       "bullets": [
@@ -243,7 +243,7 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
     },
     {
       "company": "WMS Gaming",
-      "location": "",
+      "location": "Армения · Удалённо",
       "role": "Геймдизайнер",
       "period": "Июн 2025 – Ноя 2025",
       "bullets": [
@@ -266,7 +266,7 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
     },
     {
       "company": "Slotegrator",
-      "location": "",
+      "location": "Армения · Удалённо",
       "role": "Старший продуктовый дизайнер",
       "period": "Июн 2024 – Авг 2024",
       "bullets": [
@@ -324,7 +324,7 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
     },
     {
       "company": "WMS Gaming",
-      "location": "",
+      "location": "Հայաստան · Հեռավար",
       "role": "Խաղերի դիզայներ",
       "period": "Հուն 2025 – Նոյ 2025",
       "bullets": [
@@ -347,7 +347,7 @@ export const WORK_EXPERIENCE_I18N: Record<Locale, WorkExperienceI18n[]> = {
     },
     {
       "company": "Slotegrator",
-      "location": "",
+      "location": "Հայաստան · Հեռավար",
       "role": "Ավագ պրոդուկտի դիզայներ",
       "period": "Հուն 2024 – Օգս 2024",
       "bullets": [

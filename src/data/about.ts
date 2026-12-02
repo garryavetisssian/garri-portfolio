@@ -91,7 +91,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
   },
   {
     "company": "WMS Gaming",
-    "location": "",
+    "location": "Armenia · Remote",
     "role": "Game Designer",
     "period": "Jun 2025 – Nov 2025",
     "bullets": [
@@ -114,7 +114,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
   },
   {
     "company": "Slotegrator",
-    "location": "",
+    "location": "Armenia · Remote",
     "role": "Senior Product Designer",
     "period": "Jun 2024 – Aug 2024",
     "bullets": [

@@ -23,31 +23,31 @@ const IGNORED_CASE_FOLDERS = new Set(["dribbble", "evidence"]);
  * feature logic, then supporting screens. */
 const CASE_ASSET_ORDER: Record<string, string[]> = {
   spearthrone: [
-    "Slide 1.png",
-    "Text 1.png",
-    "Slide 2.png",
-    "Slide 3.png",
-    "Spearthrone.mov",
-    "Text 2.png",
+    "Slide 1.webp",
+    "Text 1.webp",
+    "Slide 2.webp",
+    "Slide 3.webp",
+    "Spearthrone.mp4",
+    "Text 2.webp",
     "Video.webp",
-    "Slide 4.png",
-    "Slide 5.png",
-    "Slide 6.png",
+    "Slide 4.webp",
+    "Slide 5.webp",
+    "Slide 6.webp",
   ],
   "roos-ruckus": [
-    "Slide 1.png",
-    "Text 1.png",
-    "Slide 2.png",
-    "Slide 3.png",
-    "Roo's Ruckus.mov",
-    "Text 2.png",
-    "Slide 4.png",
-    "Slide 6.png",
-    "Slide 7.png",
-    "Text 3.png",
-    "Slide 8.png",
-    "Slide 9.png",
-    "Slide 10.png",
+    "Slide 1.webp",
+    "Text 1.webp",
+    "Slide 2.webp",
+    "Slide 3.webp",
+    "Roo's Ruckus.mp4",
+    "Text 2.webp",
+    "Slide 4.webp",
+    "Slide 6.webp",
+    "Slide 7.webp",
+    "Text 3.webp",
+    "Slide 8.webp",
+    "Slide 9.webp",
+    "Slide 10.webp",
   ],
 };
 
@@ -73,7 +73,21 @@ export interface CaseAsset {
 function imageDimensions(filePath: string): { width: number; height: number } | null {
   let buf: Buffer;
   try {
-    buf = fs.readFileSync(filePath);
+    // PNG, GIF and WebP store their dimensions in the first 30 bytes. Avoid
+    // loading the entire presentation image for a small header check.
+    if (/\.jpe?g$/i.test(filePath)) {
+      // JPEG may place its first size marker after a large metadata segment.
+      buf = fs.readFileSync(filePath);
+    } else {
+      const fd = fs.openSync(filePath, "r");
+      try {
+        const header = Buffer.alloc(64);
+        const bytesRead = fs.readSync(fd, header, 0, header.length, 0);
+        buf = header.subarray(0, bytesRead);
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
   } catch {
     return null;
   }

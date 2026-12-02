@@ -43,7 +43,8 @@ export default function LanguageSwitcher({
 
   const switchTo = (next: Locale) => {
     persistLocale(next);
-    router.push(swapLocale(pathname, next));
+    // Keep the active CV variant and case-study anchor when changing language.
+    router.push(`${swapLocale(pathname, next)}${window.location.search}${window.location.hash}`);
     setOpen(false);
   };
 

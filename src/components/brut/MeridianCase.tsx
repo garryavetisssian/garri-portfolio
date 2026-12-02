@@ -4,6 +4,7 @@ import { meridianCopy, MERIDIAN_REPO } from "@/data/meridian";
 import BackToWork from "./BackToWork";
 import MeridianPreview from "./MeridianPreview";
 import styles from "./MeridianCase.module.css";
+import { ActionLink } from "@/components/ui/ActionButton";
 
 const excerpts = [
   { path: "01_agents/03_token_architect.md", text: "Analyze:\n\n- brief.pdf\n- 04_assets/brand/branding_color.png\n- 02_research/research_ux_audit.md\n- 02_research/product_design_direction.md\n\nCreate:\n\n03_tokens/design_tokens.json" },
@@ -18,7 +19,7 @@ export default function MeridianCase({ locale }: { locale: Locale }) {
       <div className={styles.top}><BackToWork locale={locale} slug="meridian-hr">← {c.back}</BackToWork><span>MERIDIAN HR / 2026</span></div>
       <p className={styles.eyebrow}>{c.eyebrow}</p>
       <div className={styles.heroGrid}>
-        <div><h1>{c.title}</h1><p className={styles.lead}>{c.subtitle}</p><a className={styles.button} href={MERIDIAN_REPO} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .7a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.15.69-3.82-1.34-3.82-1.34-.51-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.3.94.1-.74.4-1.24.72-1.53-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.11-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.64 5.31-5.16 5.59.4.35.76 1.04.76 2.1v3.12c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7Z"/></svg>{c.github}<span aria-hidden="true">↗</span></a></div>
+        <div><h1>{c.title}</h1><p className={styles.lead}>{c.subtitle}</p><ActionLink variant="accent" href={MERIDIAN_REPO} target="_blank">{c.github}</ActionLink></div>
         <div className={styles.terminal}><div className={styles.windowBar}><span aria-hidden="true">● ● ●</span><span>meridian-hr / workspace</span></div><pre>{"01_agents/          role contracts\n02_research/        product reasoning\n03_tokens/          design_tokens.json\n05_design_system/   component architecture\n06_ui_design/       employee prototype\n07_review/          validation notes\n08_landing_page/    B2B prototype"}</pre><p>{c.scope}</p></div>
       </div>
       <div className={styles.stats}>{[6, 8, 2].map((n, i) => <div key={n}><strong>{n.toString().padStart(2, "0")}</strong><span>{c.numbers[i]}</span></div>)}</div>

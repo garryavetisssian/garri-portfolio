@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { CaseStudy } from "@/lib/types";
 import type { Locale } from "@/lib/i18n/types";
@@ -13,30 +11,33 @@ import { vivaroCopy } from "@/data/vivaro";
 import { orderCollectionItems } from "@/lib/work-order";
 import { getLocalizedProject } from "@/data/projects.i18n";
 import styles from "./WorkList.module.css";
+import { ActionLink } from "@/components/ui/ActionButton";
+import PortfolioCaseCard from "@/components/ui/PortfolioCaseCard";
 
 export type Collection = "products" | "entertainment" | "ai-engineering";
 const collections: Collection[] = ["products", "entertainment", "ai-engineering"];
+const campaign = "/illustrations/case-thumbs/campaign-v2";
 const showcase: Record<string, { collections: Collection[]; cover: string; entertainmentCover?: string }> = {
-  keno: { collections: ["entertainment"], cover: "/cases/keno/Cover.png" },
-  "mars-last-stand": { collections: ["entertainment", "ai-engineering"], cover: "/cases/mars-last-stand/cover-20261031.webp" },
-  "xy-ecosystem": { collections: ["products", "entertainment"], cover: "/cases/xy-ecosystem/2%20XY%20Protocols/Cover.webp", entertainmentCover: "/cases/xy-ecosystem/1%20XYGO%20-%20WEB3%20Lottery/Cover.webp" },
-  "meridian-hr": { collections: ["ai-engineering"], cover: "/cases/meridian-hr/Cover.svg" },
-  soloos: { collections: ["ai-engineering"], cover: "/cases/soloos/Cover.svg" },
-  vivaro: { collections: ["products", "entertainment"], cover: "/cases/vivaro/CoverEditorial.webp" },
-  balvoi: { collections: ["products"], cover: "/cases/balvoi/Cover.webp" },
-  nexwave: { collections: ["products"], cover: "/cases/nexwave/Cover.webp" },
-  "dispatch-center": { collections: ["products"], cover: "/cases/dispatch-center/9.webp" },
-  aihive: { collections: ["products"], cover: "/cases/aihive/10.webp" },
-  ineed: { collections: ["products"], cover: "/cases/ineed/Release%20Version/Cover.webp" },
-  "roos-ruckus": { collections: ["entertainment"], cover: "/case-assets/roos-ruckus/promo.png" },
-  spearthrone: { collections: ["entertainment"], cover: "/cases/Spearthrone/Cover.png" },
-  "duck-master": { collections: ["entertainment"], cover: "/cases/duck-master/Cover.webp" },
-  "razer-ui": { collections: ["products"], cover: "/cases/razer-ui/Cover.webp" },
+  keno: { collections: ["entertainment"], cover: `${campaign}/keno.webp` },
+  "mars-last-stand": { collections: ["entertainment", "ai-engineering"], cover: `${campaign}/mars-last-stand.webp` },
+  "xy-ecosystem": { collections: ["products", "entertainment"], cover: `${campaign}/xy-ecosystem.webp`, entertainmentCover: `${campaign}/xygo.webp` },
+  "meridian-hr": { collections: ["ai-engineering"], cover: `${campaign}/meridian-hr.webp` },
+  soloos: { collections: ["ai-engineering"], cover: `${campaign}/soloos.webp` },
+  vivaro: { collections: ["products", "entertainment"], cover: `${campaign}/vivaro.webp` },
+  balvoi: { collections: ["products"], cover: `${campaign}/balvoi.webp` },
+  nexwave: { collections: ["products"], cover: `${campaign}/nexwave.webp` },
+  "dispatch-center": { collections: ["products"], cover: `${campaign}/dispatch-center.webp` },
+  aihive: { collections: ["products"], cover: `${campaign}/aihive.webp` },
+  ineed: { collections: ["products"], cover: `${campaign}/ineed.webp` },
+  "roos-ruckus": { collections: ["entertainment"], cover: `${campaign}/roos-ruckus.webp` },
+  spearthrone: { collections: ["entertainment"], cover: `${campaign}/spearthrone.webp` },
+  "duck-master": { collections: ["entertainment"], cover: `${campaign}/duck-master.webp` },
+  "razer-ui": { collections: ["products"], cover: `${campaign}/razer-ui.webp` },
 };
 const labels = {
-  en: { tabs: ["B2B & Enterprise Products", "iGaming & Entertainment", "AI Engineering"], hint: "Choose a collection", view: "Explore case", all: "Explore all work", count: "projects" },
-  ru: { tabs: ["B2B и корпоративные продукты", "iGaming и развлечения", "AI Engineering"], hint: "Выберите коллекцию", view: "Смотреть кейс", all: "Все проекты", count: "проектов" },
-  hy: { tabs: ["B2B և կորպորատիվ պրոդուկտներ", "iGaming և ժամանց", "AI Engineering"], hint: "Ընտրեք հավաքածուն", view: "Դիտել նախագիծը", all: "Բոլոր նախագծերը", count: "նախագիծ" },
+  en: { tabs: ["B2B & Enterprise Products", "iGaming & Entertainment", "AI Engineering"], hint: "Choose a collection", all: "Explore all work", count: "projects" },
+  ru: { tabs: ["B2B и корпоративные продукты", "iGaming и развлечения", "AI Engineering"], hint: "Выберите коллекцию", all: "Все проекты", count: "проектов" },
+  hy: { tabs: ["B2B և կորպորատիվ պրոդուկտներ", "iGaming և ժամանց", "AI Engineering"], hint: "Ընտրեք հավաքածուն", all: "Բոլոր նախագծերը", count: "նախագիծ" },
 };
 const stages: Record<string, Record<Locale, string>> = {
   keno: { en: "Designed game UI", ru: "Дизайн игрового UI", hy: "Խաղի UI դիզայն" },
@@ -74,10 +75,10 @@ export default function WorkList({ locale, items, showHeading = true, heading, e
   const copy = labels[locale];
   const router = useRouter();
   const [selected, setSelected] = useState<Collection>(collection);
-  const active = archive ? collection : selected;
+  const active = selected;
   function selectCollection(next: Collection) {
+    setSelected(next);
     if (archive) router.push(`/${locale}/work/${next}`, { scroll: false });
-    else setSelected(next);
   }
   useEffect(() => {
     // Upgrade links shared before collections had dedicated routes.
@@ -92,11 +93,11 @@ export default function WorkList({ locale, items, showHeading = true, heading, e
 
   return <section id="work" className={styles.section}>
     <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)]">
-      {showHeading && <div className={styles.heading}>
+      {showHeading && <div className={styles.heading} data-motion="settle" data-motion-intro>
         <p className="mono text-ink-mute">{eyebrow ?? `— ${t.ui.caseStudiesStrip}`}</p>
         <h2 className="headline-md text-ink">{heading ?? t.projects.heading.toUpperCase()}<span className="text-acid">.</span></h2>
       </div>}
-      <div className={styles.toolbar}>
+      <div className={styles.toolbar} data-motion="settle" data-motion-intro>
         <div className={styles.tabs} role="tablist" aria-label={copy.hint}>
           {collections.map((collection, index) => <button
             key={collection} ref={(element) => { tabs.current[index] = element; }}
@@ -117,27 +118,29 @@ export default function WorkList({ locale, items, showHeading = true, heading, e
         <span className={`mono text-ink-mute ${styles.collectionCount}`} aria-live="polite">{filtered.length} {copy.count}</span>
       </div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${active}-tab`} tabIndex={0}>
-        <ul className={styles.grid} role="list">
+        <ul className={`${styles.grid} ${previewLimit ? styles.previewGrid : ""}`} role="list">
           {visible.map((p, index) => {
             const asset = showcase[p.slug];
             const cover = active === "entertainment" ? asset?.entertainmentCover ?? asset?.cover : asset?.cover;
             const section = p.slug === "xy-ecosystem" ? active === "entertainment" ? "#xygo" : "#protocols" : "";
-            return <li key={p.slug}><Link href={`/${locale}/work/${p.slug}${section}`} onClick={() => { try { sessionStorage.setItem(`work-collection-${locale}-${p.slug}`, active); } catch { /* Navigation works without storage. */ } }} className={styles.card}>
-              <div className={styles.cover}>
-                {cover && <Image src={cover} alt={`${p.title} — project preview`} fill sizes="(max-width: 700px) 100vw, 50vw" className={styles.image} />}
-                <span className={styles.explore}>{copy.view} <span aria-hidden="true">↗</span></span>
-              </div>
-              <div className={styles.meta}>
-                <span className={`mono ${styles.number}`}>{String(index + 1).padStart(2, "0")}</span>
-                <div className={styles.info}><h3>{p.title}</h3><p>{p.slug === "meridian-hr" ? meridianCopy[locale].subtitle : p.slug === "soloos" ? soloosCopy[locale].subtitle : p.slug === "vivaro" ? vivaroCopy[locale].subtitle : getLocalizedProject(p.slug, locale)?.subtitle ?? p.subtitle}</p></div>
-                <span className={`mono ${styles.year}`}>{p.year}</span>
-              </div>
-              {stages[p.slug] && <span className={styles.stage}>{stages[p.slug][locale]}</span>}
-              <div className={`mono ${styles.tags}`}>{(Array.isArray(p.category) ? p.category : [p.category]).join(" / ")}</div>
-            </Link></li>;
+            return <li key={p.slug} data-motion="settle" data-motion-intro><PortfolioCaseCard
+              href={`/${locale}/work/${p.slug}${section}`}
+              onClick={() => { try { sessionStorage.setItem(`work-collection-${locale}-${p.slug}`, active); } catch { /* Navigation works without storage. */ } }}
+              slug={p.slug}
+              accentKey={p.slug === "xy-ecosystem" && active === "entertainment" ? "xygo" : undefined}
+              cover={cover ?? p.thumbnail}
+              alt={`${p.title} — project preview`}
+              title={p.title}
+              subtitle={p.slug === "meridian-hr" ? meridianCopy[locale].subtitle : p.slug === "soloos" ? soloosCopy[locale].subtitle : p.slug === "vivaro" ? vivaroCopy[locale].subtitle : getLocalizedProject(p.slug, locale)?.subtitle ?? p.subtitle}
+              category={(Array.isArray(p.category) ? p.category : [p.category]).join(" / ")}
+              stage={stages[p.slug]?.[locale]}
+              year={p.year}
+              index={index}
+              imageLoading={archive && index < 2 ? "eager" : "lazy"}
+            /></li>;
           })}
         </ul>
-        {showViewAll && <Link href={`/${locale}/work/${active}`} className={styles.viewAll}>{copy.all} <span aria-hidden="true">↗</span></Link>}
+        {showViewAll && <div className={styles.viewAll}><ActionLink href={`/${locale}/work/${active}`} variant="secondary">{copy.all}</ActionLink></div>}
       </div>
     </div>
   </section>;

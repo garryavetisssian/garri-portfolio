@@ -3,6 +3,7 @@
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { SITE } from "@/lib/constants";
 import ProfileIllustration from "./ProfileIllustration";
+import styles from "./ContactStrip.module.css";
 
 export default function ContactStrip() {
   const { t } = useLanguage();
@@ -10,23 +11,23 @@ export default function ContactStrip() {
   const linkedinHandle = SITE.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com/i, "").replace(/^\//, "");
 
   return (
-    <section id="contact" className="relative py-24 border-t border-line-strong">
-      <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)]">
-        <p className="mono text-ink-mute mb-6">— {t.ui.contactEyebrow}</p>
+    <section id="contact" className="site-contact-strip relative overflow-hidden py-24 border-t border-line-strong">
+      <div className={styles.portraitStage} aria-hidden="true"><ProfileIllustration animated /></div>
+      <div className={`mx-auto max-w-[var(--max)] px-[var(--gutter)] ${styles.content}`}>
+        <p data-motion="up" className="contact-eyebrow mono mb-6">— {t.ui.contactEyebrow}</p>
 
-        <div className="flex items-end justify-between gap-4">
-        <h2 className="text-ink select-none" style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 1, letterSpacing: "-.04em" }}>
+        <div data-motion="up" className="flex items-end justify-between gap-4">
+        <h2 className={`text-ink select-none ${styles.heading}`} style={{ fontFamily: "var(--font-display)", fontWeight: 700, lineHeight: 1.04, letterSpacing: "-.035em" }}>
           <span className="block">{t.contact.headingPart1.toUpperCase()}</span>
           <span className="block">
             <span className="text-acid">{t.contact.headingAccent.toUpperCase()}</span>
             <span className="text-acid">.</span>
           </span>
         </h2>
-        <ProfileIllustration className="hidden sm:block" />
         </div>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-12">
-          <p className="md:col-span-6 prose-brut text-ink-mute max-w-[48ch]">
+        <div data-motion="up" className="mt-12 grid gap-12 md:grid-cols-12">
+          <p className="contact-description md:col-span-6 prose-brut max-w-[48ch]">
             {t.contact.description}
           </p>
 

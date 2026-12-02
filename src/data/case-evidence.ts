@@ -88,7 +88,7 @@ const evidence: Record<string, Record<Locale, CaseEvidence>> = {
       tradeoff: "The summary keeps a dense analysis approachable, but deep controls and several generated versions add cognitive load. Progressive disclosure lets a writer start with a comparison and drill into category scores or sentence alternatives when needed.",
       result: "The interfaces shown in this case were designed and implemented. The product is live in supported regions; the supplied captures document the working analysis and rewrite flow.",
       resultContext: "The charts and percentages pictured are outputs for the example article, not a measured improvement in reader trust, publishing speed, or product adoption.",
-      visual: { src: "/cases/balvoi/evidence/debias-08.png", title: "Sentence-level editing after analysis", note: "The expanded editor exposes the original, generated alternatives, category-level bias impact and a manual rewrite path before resubmission." },
+      visual: { src: "/cases/balvoi/evidence/debias-08.webp", title: "Sentence-level editing after analysis", note: "The expanded editor exposes the original, generated alternatives, category-level bias impact and a manual rewrite path before resubmission." },
       needed: ["A real analysis flow with readable source, score explanation, and result states", "Research or feedback records about score comprehension and trust", "Any analytics export with metric definition, baseline, period, and source", "Confirmation of which surfaces were live versus designed"],
     },
     ru: {
@@ -98,7 +98,7 @@ const evidence: Record<string, Record<Locale, CaseEvidence>> = {
       tradeoff: "Краткая сводка делает плотный анализ доступнее, но подробные настройки и несколько вариантов текста увеличивают нагрузку. Постепенное раскрытие позволяет начать со сравнения и углубиться в категории или альтернативы предложений по необходимости.",
       result: "Все показанные интерфейсы были спроектированы и реализованы. Продукт работает в доступных регионах; предоставленные экраны показывают сценарий анализа и переписывания.",
       resultContext: "Графики и проценты на экранах относятся к примеру статьи, а не к измеренному росту доверия, скорости публикации или аудитории продукта.",
-      visual: { src: "/cases/balvoi/evidence/debias-08.png", title: "Правка на уровне предложения после анализа", note: "Раскрытая панель показывает оригинал, варианты, влияние на категории предвзятости и ручную правку перед повторной отправкой." },
+      visual: { src: "/cases/balvoi/evidence/debias-08.webp", title: "Правка на уровне предложения после анализа", note: "Раскрытая панель показывает оригинал, варианты, влияние на категории предвзятости и ручную правку перед повторной отправкой." },
       needed: ["Читаемый сценарий анализа с источником, объяснением оценки и итоговыми состояниями", "Исследования или отзывы о понимании оценок и доверии", "Аналитика с определением метрики, базой, периодом и источником", "Подтверждение, какие интерфейсы работали, а какие остались в дизайне"],
     },
     hy: {
@@ -108,7 +108,7 @@ const evidence: Record<string, Record<Locale, CaseEvidence>> = {
       tradeoff: "Ամփոփումը հասկանալի է դարձնում խիտ վերլուծությունը, բայց բազմաթիվ կարգավորումները ծանրաբեռնում են։ Աստիճանական բացահայտումը թույլ է տալիս սկսել համեմատությունից և միայն անհրաժեշտության դեպքում դիտել կատեգորիաներն ու այլընտրանքները։",
       result: "Ցուցադրված բոլոր միջերեսները նախագծվել և ներդրվել են։ Պրոդուկտը գործում է հասանելի տարածաշրջաններում, իսկ էկրանները փաստագրում են վերլուծության ու վերաշարադրման հոսքը։",
       resultContext: "Էկրանների գրաֆիկներն ու տոկոսները մեկ օրինակ հոդվածի արդյունքներն են, ոչ վստահության, հրապարակման արագության կամ լսարանի չափված աճ։",
-      visual: { src: "/cases/balvoi/evidence/debias-08.png", title: "Վերլուծությունից հետո նախադասության խմբագրում", note: "Բացված պատուհանը ցույց է տալիս բնօրինակը, տարբերակները, կողմնակալության ազդեցությունն ու ձեռքով խմբագրումը։" },
+      visual: { src: "/cases/balvoi/evidence/debias-08.webp", title: "Վերլուծությունից հետո նախադասության խմբագրում", note: "Բացված պատուհանը ցույց է տալիս բնօրինակը, տարբերակները, կողմնակալության ազդեցությունն ու ձեռքով խմբագրումը։" },
       needed: ["Ընթեռնելի վերլուծության հոսք՝ աղբյուրով, գնահատականի բացատրությամբ և արդյունքի վիճակներով", "Գնահատականների ընկալման և վստահության վերաբերյալ հետազոտություն կամ արձագանք", "Վերլուծության արտահանում՝ չափանիշի սահմանմամբ, բազայով, ժամանակահատվածով և աղբյուրով", "Որ միջերեսներն են գործարկվել և որոնք մնացել դիզայնում՝ հաստատում"],
     },
   },

@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: PageProps) {
 
   return (
     <>
-      <section className="relative pt-[calc(var(--nav-h)+5rem)] pb-16">
+      <section className="site-about-hero relative pt-[calc(var(--nav-h)+5rem)] pb-16">
         <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)] relative z-10">
           <Reveal from="up">
             <p className="mono text-ink-mute mb-6">— {t.ui.aboutEyebrow}</p>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const css=readFileSync('src/app/globals.css','utf8');
-const blocks=[['dark',css.match(/:root \{([\s\S]*?)\n\}/)[1]],['light',css.match(/:root\[data-theme="light"\] \{([\s\S]*?)\n\}/)[1]]];
+const blocks=[['light',css.match(/:root \{([\s\S]*?)\n\}/)[1]],['dark',css.match(/:root\[data-theme="dark"\] \{([\s\S]*?)\n\}/)[1]]];
 function rgb(value) {
   if(value.startsWith('#')) return value.slice(1).match(/../g).map(v=>parseInt(v,16));
   return value.match(/[\d.]+/g).map(Number);

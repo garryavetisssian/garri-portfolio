@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ActionLink } from "@/components/ui/ActionButton";
 
 export default function NotFound() {
   return (
@@ -21,12 +21,7 @@ export default function NotFound() {
         <p className="prose-brut text-ink-mute max-w-[42ch] mb-10">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <Link
-          href="/en"
-          className="inline-flex items-center gap-2 border border-acid px-5 py-3 mono text-acid hover:bg-acid hover:text-paper transition-colors"
-        >
-          ← Back to index
-        </Link>
+        <ActionLink href="/en" variant="accent" trailing="←">Back to index</ActionLink>
       </div>
     </main>
   );

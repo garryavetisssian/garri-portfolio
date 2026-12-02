@@ -61,5 +61,5 @@ export const kenoCopy = {
 
 export function getKenoProject(locale: Locale = 'en'): CaseStudy {
   const c=kenoCopy[locale];
-  return {slug:'keno',title:'KENO',subtitle:c.subtitle,category:'Gaming',year:'',role:c.role,duration:'',team:'',thumbnail:'/cases/keno/Cover.png',color:'#FFB52E',brief:{narrative:c.intro,tiles:[]},overview:c.intro,sections:[],reflection:c.finishText};
+  return {slug:'keno',title:'KENO',subtitle:c.subtitle,category:'Gaming',year:'',role:c.role,duration:'',team:'',thumbnail:'/cases/keno/Cover.webp',color:'#FFB52E',brief:{narrative:c.intro,tiles:[]},overview:c.intro,sections:[],reflection:c.finishText};
 }

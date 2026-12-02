@@ -1,0 +1,27 @@
+{
+  "contract": "portfolio-scope-2-contract.md — product-first Ineed and BalVoi openings with original UI captures and explicitly editorial decision plates",
+  "targetViewports": ["390x844", "768x1024", "1440x900"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Each opening is a labelled section with ordered headings, descriptive alt text on original product screens, and named links that open the full-size captures. Link focus-visible styles are defined. This is a structural check, not a complete screen-reader or numerical contrast audit."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Ineed and BalVoi were inspected in the running browser at 390, 768 and 1440 px. The two-screen gallery stacks on mobile and the three-part decision plate becomes one column. Document scrollWidth did not exceed viewport width at the tested breakpoints."
+  },
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "The opening has no asynchronous data request; images reserve space in fixed-height frames."},
+    "empty": {"status": "not-applicable", "reason": "This is authored case-study content, not an empty collection."},
+    "error": {"status": "not-applicable", "reason": "No request-dependent error state is present; local product images loaded in the running page."},
+    "partial": {"status": "not-applicable", "reason": "The section is static authored content rather than a partial response."},
+    "success": {"status": "pass", "evidence": "The browser showed both Ineed and BalVoi openings, including the actual product imagery and the labelled decision plates; the production build completed."},
+    "permission": {"status": "not-applicable", "reason": "No sign-in, device permission or third-party access is required."}
+  },
+  "renderedEvidence": [
+    {"viewport": "390x844", "artifact": "scope-2-ineed-mobile.png", "observation": "The released customer screen fills the mobile visual frame without page overflow; the professional screen follows below."},
+    {"viewport": "390x844", "artifact": "scope-2-balvoi-mobile.png", "observation": "The sentence-editing screen and the editorial-control chapter stack legibly at mobile width."},
+    {"viewport": "768x1024", "artifact": "scope-2-balvoi-tablet.png", "observation": "The introduction and paired desktop screens fit the tablet layout without horizontal page overflow."},
+    {"viewport": "1440x900", "artifact": "scope-2-ineed-desktop.png", "observation": "Customer and professional product screens sit side by side, with case-specific visual language distinct from the portfolio header."},
+    {"viewport": "1440x900", "artifact": "scope-2-balvoi-desktop.png", "observation": "DeBiasIt comparison and sentence editing appear near the top in a blue editorial treatment."}
+  ]
+}

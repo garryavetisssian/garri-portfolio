@@ -1,0 +1,27 @@
+{
+  "contract": "portfolio-scope-3-contract.md — real product-led Duck Master and XY Ecosystem openings, with status-qualified editorial decision plates",
+  "targetViewports": ["390x844", "768x1024", "1440x900"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Both openings use labelled sections, ordered headings, descriptive image alternative text and labelled full-size source links. Link focus-visible styling is defined. This is a structural check, not a complete screen-reader or contrast audit."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The running Duck Master page was checked at 390, 768 and 1440 px and XY Ecosystem at 390 and 1440 px. Paired boards stack at mobile width; both measured document widths remained below the viewport width."
+  },
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "The openings use local assets in fixed-size frames and have no asynchronous data request."},
+    "empty": {"status": "not-applicable", "reason": "These are authored case studies, not an empty data collection."},
+    "error": {"status": "not-applicable", "reason": "No request-dependent error state exists in the new openings; their two local assets rendered in the inspected browser views."},
+    "partial": {"status": "not-applicable", "reason": "The openings are static authored content, not partial server responses."},
+    "success": {"status": "pass", "evidence": "The running site displayed original Duck Master and XY screens, differentiated project status, and the decision plates. The original XYGO MP4 played when in view and paused when offscreen; the #protocols fragment selected the Protocols tab. The production build passed with Next.js's Webpack path; Turbopack failed on its internal Google-font resolver before this fallback."},
+    "permission": {"status": "not-applicable", "reason": "No sign-in, device permission, or third-party access is required."}
+  },
+  "renderedEvidence": [
+    {"viewport": "390x844", "artifact": "scope-3-duck-mobile.png", "observation": "The real Duck Master progression board is visible near the opening; the paired game capture follows below."},
+    {"viewport": "390x844", "artifact": "scope-3-xy-mobile.png", "observation": "The approved XYGO desktop and phone board stacks on mobile without page overflow."},
+    {"viewport": "768x1024", "artifact": "scope-3-duck-tablet.png", "observation": "The Duck opening reflows at tablet width without horizontal overflow."},
+    {"viewport": "1440x900", "artifact": "scope-3-duck-desktop.png", "observation": "The original game and released trading capture are presented together before the timed-round diagram."},
+    {"viewport": "1440x900", "artifact": "scope-3-xy-desktop.png", "observation": "XYGO and XY.Market product boards lead the approved ecosystem case before the cross-product rule diagram."}
+  ]
+}

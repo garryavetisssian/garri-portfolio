@@ -1,5 +1,5 @@
 .case{--case-bg:#101314;--case-ink:#f4f5f2;--case-muted:#b7bdbb;--case-accent:#28d7a2;border-top:1px solid var(--line-strong)}
-.dispatch-center{--case-bg:#eaf3f7;--case-ink:#102630;--case-muted:#42616c;--case-accent:#287eaf}
+.dispatch-center{--case-bg:#eaf3f7;--case-ink:#102630;--case-muted:#42616c;--case-accent:#00628f}
 .nexwave{--case-bg:#061216;--case-ink:#f3fafb;--case-muted:#b1c8cf;--case-accent:#67cce4}
 .razer-ui{--case-bg:#141714;--case-ink:#f8faf4;--case-muted:#bac7b2;--case-accent:#72cc35}
 .inner{max-width:var(--max);margin:auto;padding-inline:var(--gutter)}
@@ -28,6 +28,7 @@
 .chapter{padding:clamp(3rem,7vw,7rem) 0;border-top:1px solid var(--line-strong)}
 .chapter:nth-child(odd){background:var(--paper-soft)}
 .chapterCopy{display:flex;justify-content:space-between;align-items:start;gap:2rem;margin-bottom:2rem}
+.chapter .eyebrow{color:var(--ink)}
 .chapterCopy p{max-width:42ch;color:var(--ink);font-size:clamp(1.15rem,1.8vw,1.65rem);line-height:1.35}
 .chapter figure{margin:0}
 .chapter img{display:block;width:100%;height:auto;border:1px solid var(--line-strong)}

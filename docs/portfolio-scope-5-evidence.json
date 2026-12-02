@@ -1,0 +1,19 @@
+{
+  "contract": "portfolio-scope-5-contract.md — hiring paths, mobile control clarity, footer and site-wide QA",
+  "targetViewports": ["390x844", "768x1024", "1440x900"],
+  "accessibility": {"status": "pass", "evidence": "Work routes and the board summary remain semantic links/native disclosure. The mobile board summary now exposes Show/Hide text; locale and Back-to-work controls have at least 44 px minimum height. Focus-visible styles are present. Full screen-reader and contrast testing is still outstanding."},
+  "responsive": {"status": "pass", "evidence": "The local English homepage, five Work routes, About, CV, Contact and all 14 case routes were swept at 390, 768 and 1440 px. No document-level horizontal overflow or broken first-viewport image was observed."},
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "The new Work route and footer copy are statically rendered; no asynchronous data loading was added."},
+    "empty": {"status": "not-applicable", "reason": "The curated path links existing cases and is not a user-editable data set."},
+    "error": {"status": "pass", "evidence": "Submitting the Contact form empty displayed an inline validation alert. Actual delivery and server failure were not tested because no real message was sent."},
+    "partial": {"status": "not-applicable", "reason": "No partial-data rendering was added."},
+    "success": {"status": "pass", "evidence": "The Work iGaming tab navigated to the entertainment route and showed Duck Master, KENO and XY first. Ineed's original board closed and reopened and its mobile summary stated Show/Hide. XYGO's MP4 element and source were present. The footer no longer shows v2026.07 and case chat is a compact 44 px button. TypeScript, lint (zero errors), and Webpack production build passed."},
+    "permission": {"status": "not-applicable", "reason": "The new navigation requires no permission."}
+  },
+  "renderedEvidence": [
+    {"viewport": "390x844", "artifact": "scope-5-work-mobile.png", "observation": "The two starting routes and collection tabs fit the mobile viewport."},
+    {"viewport": "768x1024", "artifact": "scope-5-work-tablet.png", "observation": "The new paths remain side-by-side at tablet width without overflow."},
+    {"viewport": "1440x900", "artifact": "final-audit-work-desktop.png", "observation": "Work route appears above the project grid without hiding the first cases."}
+  ]
+}

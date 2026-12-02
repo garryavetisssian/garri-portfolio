@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { ActionButton } from "@/components/ui/ActionButton";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type ErrorKey = "formError" | "formErrorSend" | "formNotConfigured";
@@ -228,22 +229,22 @@ export default function ContactForm() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
+          <ActionButton
             type="button"
+            variant="secondary"
             onClick={handleCopy}
             disabled={isPending}
-            className="mono px-4 py-3 border border-line-strong text-ink hover:border-acid hover:text-acid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid transition-colors disabled:opacity-60"
+            trailing="⎘"
           >
-            {copied ? `✓ ${t.contact.formCopied}` : `${t.contact.formCopy} ⎘`}
-          </button>
-          <button
+            {copied ? `✓ ${t.contact.formCopied}` : t.contact.formCopy}
+          </ActionButton>
+          <ActionButton
             type="submit"
-            disabled={isPending}
-            className="mono inline-flex items-center gap-3 px-5 py-3 border border-acid text-acid hover:bg-acid hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid transition-colors disabled:opacity-60"
+            variant="primary"
+            loading={isPending}
           >
-            <span>{isPending ? t.contact.formSubmitSending : t.contact.formSubmit}</span>
-            <span>↗</span>
-          </button>
+            {isPending ? t.contact.formSubmitSending : t.contact.formSubmit}
+          </ActionButton>
         </div>
       </div>
     </form>

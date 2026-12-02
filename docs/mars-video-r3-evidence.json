@@ -1,0 +1,54 @@
+{
+  "revision": 3,
+  "rows": [
+    {
+      "src": "http://127.0.0.1:3100/cases/mars-last-stand/video/mars-gameplay-showcase.mp4?v=20261031-r3",
+      "duration": 37.683333,
+      "width": 1280,
+      "height": 720,
+      "time": 0.531298,
+      "paused": false,
+      "error": null
+    },
+    {
+      "src": "http://127.0.0.1:3100/cases/mars-last-stand/video/mars-environment-destruction.mp4?v=20261031-r3",
+      "duration": 11.544867,
+      "width": 1280,
+      "height": 720,
+      "time": 0.513824,
+      "paused": false,
+      "error": null
+    },
+    {
+      "src": "http://127.0.0.1:3100/cases/mars-last-stand/video/mars-hive-tyrant-boss.mp4?v=20261031-r3",
+      "duration": 37.725,
+      "width": 1280,
+      "height": 720,
+      "time": 0.509293,
+      "paused": false,
+      "error": null
+    },
+    {
+      "src": "http://127.0.0.1:3100/cases/mars-last-stand/video/mars-blackout-protocol.mp4?v=20261031-r3",
+      "duration": 29.7297,
+      "width": 1280,
+      "height": 720,
+      "time": 0.510303,
+      "paused": false,
+      "error": null
+    },
+    {
+      "src": "http://127.0.0.1:3100/cases/mars-last-stand/video/mars-blackout-boss.mp4?v=20261031-r3",
+      "duration": 33.683333,
+      "width": 1280,
+      "height": 720,
+      "time": 0.507055,
+      "paused": false,
+      "error": null
+    }
+  ],
+  "mobilePlayback": true,
+  "overflow": false,
+  "errors": [],
+  "missing": []
+}

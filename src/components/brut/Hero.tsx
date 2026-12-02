@@ -1,59 +1,56 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
+import { ActionLink } from "@/components/ui/ActionButton";
+import PortfolioCaseCard from "@/components/ui/PortfolioCaseCard";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Locale } from "@/lib/i18n/types";
 import styles from "./Hero.module.css";
 
+const projects = [
+  { slug: "roos-ruckus", cover: "/illustrations/case-thumbs/campaign-v2/roos-ruckus.webp" },
+  { slug: "dispatch-center", cover: "/illustrations/case-thumbs/campaign-v2/dispatch-center.webp" },
+  { slug: "meridian-hr", cover: "/illustrations/case-thumbs/campaign-v2/meridian-hr.webp" },
+] as const;
+
 const copy = {
   en: {
-    eyebrow: "SENIOR PRODUCT DESIGNER / iGAMING + COMPLEX PRODUCTS",
-    headline: "I design the systems behind the experience.",
-    intro: "I’m Garri Avetisyan. I turn game mechanics, two-sided journeys and complex rules into interfaces people can act on—from product structure and interaction to visual systems and delivery.",
-    primary: "Explore iGaming work",
-    secondary: "See all 14 cases",
-    featured: "01 / SHIPPED GAME",
-    project: "Duck Master",
-    projectDetail: "One connected Telegram game: progression, cards, social play and a timed market round.",
-    status: "SHIPPED · LATER CLOSED",
-    read: "Read the case",
-    capture: "Actual trading-round capture",
-    otherWork: "MORE PRODUCT DEPTH",
-    ineed: "Ineed · two-sided service platform",
-    balvoi: "BalVoi · live editorial AI product",
+    eyebrow: "GARRI AVETISYAN / SENIOR PRODUCT DESIGNER",
+    headline: ["I DESIGN", "PLAY, COMPLEXITY", "& INTELLIGENCE."],
+    introFocus: "Slot games. Enterprise tools. AI workflows.",
+    introDetail: "From interaction logic to visual craft.",
+    primary: "Explore work",
+    selected: "SELECTED WORK / THREE FIELDS",
+    cases: [
+      { category: "01 / IGAMING", title: "Roo’s Ruckus", stage: "Designed slot concept", alt: "Roo’s Ruckus game artwork" },
+      { category: "02 / ENTERPRISE", title: "Dispatch Center", stage: "Logistics product design", alt: "Dispatch Center case cover" },
+      { category: "03 / AI", title: "Meridian HR", stage: "Recruitment exercise", alt: "Meridian HR case cover" },
+    ],
   },
   ru: {
-    eyebrow: "SENIOR PRODUCT DESIGNER / iGAMING + СЛОЖНЫЕ ПРОДУКТЫ",
-    headline: "Проектирую системы, на которых держится опыт.",
-    intro: "Я Гарри Аветисян. Превращаю игровые механики, двусторонние сценарии и сложные правила в интерфейсы, с которыми легко действовать — от структуры продукта и взаимодействий до визуальной системы и передачи в разработку.",
-    primary: "Смотреть iGaming",
-    secondary: "Все 14 кейсов",
-    featured: "01 / ЗАПУЩЕННАЯ ИГРА",
-    project: "Duck Master",
-    projectDetail: "Единая Telegram-игра: прогрессия, карты, социальные сценарии и торговый раунд.",
-    status: "ВЫПУЩЕНА · ПОЗЖЕ ЗАКРЫТА",
-    read: "Открыть кейс",
-    capture: "Реальный экран торгового раунда",
-    otherWork: "ДРУГИЕ СЛОЖНЫЕ ПРОДУКТЫ",
-    ineed: "Ineed · двусторонняя платформа услуг",
-    balvoi: "BalVoi · работающий AI-продукт для редакторов",
+    eyebrow: "GARRI AVETISYAN / SENIOR PRODUCT DESIGNER",
+    headline: ["ПРОЕКТИРУЮ", "ИГРЫ И СЛОЖНЫЕ", "AI-ПРОДУКТЫ."],
+    introFocus: "Слот-игры. B2B-инструменты. AI-процессы.",
+    introDetail: "От сценариев взаимодействия до визуального языка.",
+    primary: "Смотреть работы",
+    selected: "ИЗБРАННЫЕ РАБОТЫ / ТРИ НАПРАВЛЕНИЯ",
+    cases: [
+      { category: "01 / ИГРЫ", title: "Roo’s Ruckus", stage: "Концепция слот-игры", alt: "Иллюстрация игры Roo’s Ruckus" },
+      { category: "02 / B2B", title: "Dispatch Center", stage: "Логистический продукт", alt: "Обложка Dispatch Center" },
+      { category: "03 / AI", title: "Meridian HR", stage: "Тестовое задание", alt: "Обложка Meridian HR" },
+    ],
   },
   hy: {
-    eyebrow: "SENIOR PRODUCT DESIGNER / iGAMING + ԲԱՐԴ ՊՐՈԴՈՒԿՏՆԵՐ",
-    headline: "Նախագծում եմ փորձառության հիմքում ընկած համակարգերը։",
-    intro: "Ես Գարրի Ավետիսյանն եմ։ Խաղային մեխանիկաները, երկկողմանի հոսքերն ու բարդ կանոնները վերածում եմ գործածելի միջերեսների՝ պրոդուկտի կառուցվածքից ու փոխազդեցությունից մինչև տեսողական համակարգ և փոխանցում մշակմանը։",
-    primary: "Տեսնել iGaming նախագծերը",
-    secondary: "Բոլոր 14 գործերը",
-    featured: "01 / ԹՈՂԱՐԿՎԱԾ ԽԱՂ",
-    project: "Duck Master",
-    projectDetail: "Միասնական Telegram խաղ՝ առաջընթացով, քարտերով, սոցիալական խաղով և շուկայական փուլով։",
-    status: "ԹՈՂԱՐԿՎԵԼ Է · ԱՅԺՄ ՓԱԿՎԱԾ Է",
-    read: "Բացել գործը",
-    capture: "Առևտրային փուլի իրական էկրան",
-    otherWork: "ԱՅԼ ԲԱՐԴ ՊՐՈԴՈՒԿՏՆԵՐ",
-    ineed: "Ineed · երկկողմանի ծառայությունների հարթակ",
-    balvoi: "BalVoi · գործող AI խմբագրական պրոդուկտ",
+    eyebrow: "GARRI AVETISYAN / SENIOR PRODUCT DESIGNER",
+    headline: ["ՆԱԽԱԳԾՈՒՄ ԵՄ", "ԽԱՂԵՐ, ԲԱՐԴ", "AI ՊՐՈԴՈՒԿՏՆԵՐ։"],
+    introFocus: "Սլոթ խաղեր։ B2B գործիքներ։ AI գործընթացներ։",
+    introDetail: "Փոխազդեցությունից մինչև տեսողական համակարգ։",
+    primary: "Տեսնել աշխատանքները",
+    selected: "ԸՆՏՐՎԱԾ ԱՇԽԱՏԱՆՔՆԵՐ / ԵՐԵՔ ՈԼՈՐՏ",
+    cases: [
+      { category: "01 / ԽԱՂԵՐ", title: "Roo’s Ruckus", stage: "Սլոթ խաղի կոնցեպտ", alt: "Roo’s Ruckus խաղի նկարազարդում" },
+      { category: "02 / B2B", title: "Dispatch Center", stage: "Լոգիստիկ պրոդուկտ", alt: "Dispatch Center շապիկ" },
+      { category: "03 / AI", title: "Meridian HR", stage: "Թեստային առաջադրանք", alt: "Meridian HR շապիկ" },
+    ],
   },
 } as const;
 
@@ -61,46 +58,52 @@ export default function Hero({ locale }: { locale: Locale }) {
   const { t } = useLanguage();
   const c = copy[locale];
 
-  return <section className="border-b border-line-strong pt-[calc(var(--nav-h)+2.5rem)] pb-10 md:pt-[calc(var(--nav-h)+4rem)] md:pb-14">
-    <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)]">
-      <div className="flex flex-wrap justify-between gap-3 mono text-ink-mute text-[11px] tracking-[.14em]">
-        <span>— {c.eyebrow}</span>
-        <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-acid pulse-dot" />{t.hero.available.toUpperCase()}</span>
-      </div>
+  return (
+    <section className={styles.heroSection} aria-labelledby="hero-heading">
+      <div className={styles.scene} aria-hidden="true" />
+      <div className={styles.heroInner}>
+        <div className={styles.topline}>
+          <span>{c.eyebrow}</span>
+          <span className={styles.availability}><span className={styles.availableDot} />{t.hero.available.toUpperCase()}</span>
+        </div>
 
-      <div className={`${styles.heroLayout} mt-9 grid gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(410px,.92fr)] lg:items-center`}>
-        <div className={styles.statement}>
-          <h1 className={`max-w-[13ch] text-ink font-[family-name:var(--font-display)] font-extrabold leading-[.96] tracking-[-.055em] text-[clamp(3.1rem,6.5vw,7rem)] ${locale === "ru" ? styles.russianHeadline : locale === "hy" ? styles.armenianHeadline : ""}`}>
-            {c.headline}
+        <div className={styles.editorial}>
+          <h1 id="hero-heading" className={styles.headline}>
+            <span>{c.headline[0]}</span>
+            <span>{c.headline[1]}</span>
+            <span className={styles.headlineAccent}>{c.headline[2]}</span>
           </h1>
-          <p className={`${styles.statementIntro} mt-7 max-w-[58ch] text-ink-mute text-[clamp(1.02rem,1.35vw,1.25rem)] leading-[1.55]`}>{c.intro}</p>
-          <div className={`${styles.statementActions} mt-7 flex flex-wrap items-center gap-4`}>
-            <Link href={`/${locale}/work/entertainment`} className="inline-flex min-h-12 items-center gap-8 bg-acid px-5 py-3 text-paper hover:opacity-85 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acid">{c.primary}<span aria-hidden>↗</span></Link>
-            <Link href={`/${locale}/work`} className="inline-flex min-h-12 items-center border-b border-ink-mute text-ink hover:border-acid hover:text-acid transition-colors">{c.secondary} ↗</Link>
+          <div className={styles.introRow}>
+            <div className={styles.introCopy}>
+              <p className={styles.introFocus}>{c.introFocus}</p>
+              <p className={styles.introDetail}>{c.introDetail}</p>
+            </div>
+            <ActionLink href={"/" + locale + "/work"} variant="primary" className={styles.primaryAction}>{c.primary}</ActionLink>
           </div>
         </div>
 
-        <Link href={`/${locale}/work/duck-master`} className={`${styles.feature} group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acid`} aria-label={`${c.project}. ${c.projectDetail} ${c.read}`}>
-          <div className={styles.featureTop}><span>{c.featured}</span><span>{c.status}</span></div>
-          <div className={styles.featureStage}>
-            <div className={styles.featureCopy}>
-              <span className={styles.featureMark} aria-hidden="true">DM<span>°</span></span>
-              <span className={styles.featureTitle}>{c.project}</span>
-              <span className={styles.featureDetail}>{c.projectDetail}</span>
-            </div>
-            <div className={styles.phone}>
-              <Image src="/cases/duck-master/evidence/trading-session.jpg" alt={c.capture} width={591} height={1280} sizes="(max-width: 700px) 42vw, 260px" priority />
-            </div>
+        <div className={styles.caseGroup}>
+          <div className={styles.caseHeader}><span>{c.selected}</span><span aria-hidden="true">01 — 03</span></div>
+          <div className={styles.caseRail}>
+            {c.cases.map((item, index) => (
+              <PortfolioCaseCard
+                key={projects[index].slug}
+                href={"/" + locale + "/work/" + projects[index].slug}
+                slug={projects[index].slug}
+                cover={projects[index].cover}
+                alt={item.alt}
+                title={item.title}
+                category={item.category.replace(/^\d+\s*\/\s*/, "")}
+                stage={item.stage}
+                index={index}
+                compact
+                imageLoading="eager"
+                imageSizes="(max-width: 700px) 30vw, (max-width: 1100px) 28vw, 320px"
+              />
+            ))}
           </div>
-          <div className={styles.featureBottom}><span>{c.capture}</span><span>{c.read} ↗</span></div>
-        </Link>
+        </div>
       </div>
-
-      <div className={styles.evidencePath}>
-        <span className="mono text-ink-mute">— {c.otherWork}</span>
-        <Link href={`/${locale}/work/ineed`}>{c.ineed}<span aria-hidden="true">↗</span></Link>
-        <Link href={`/${locale}/work/balvoi`}>{c.balvoi}<span aria-hidden="true">↗</span></Link>
-      </div>
-    </div>
-  </section>;
+    </section>
+  );
 }

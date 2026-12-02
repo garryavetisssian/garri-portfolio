@@ -77,29 +77,18 @@ export default function Footer({ locale, projects = [] }: FooterProps) {
   ];
 
   return (
-    <footer className="relative border-t border-line-strong bg-paper-soft mt-32">
-      {/* Brand mark — translated first-name across locales */}
+    <footer className="site-footer relative border-t border-line-strong bg-paper-soft mt-32">
+      {/* Theme-aware portfolio logo. */}
       <div className="overflow-hidden border-b border-line-strong">
-        <div
-          className="mx-auto max-w-[var(--max)] px-[var(--gutter)] py-12 select-none h-break"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 900,
-            fontSize: "clamp(3rem, 15vw, 16rem)",
-            lineHeight: 0.9,
-            letterSpacing: "-0.05em",
-            color: "transparent",
-            WebkitTextStroke: "1px var(--line-strong)",
-          }}
-          aria-hidden
-        >
-          {t.hero.name.split(" ")[0].toUpperCase()}
-          <span style={{ color: "var(--acid)", WebkitTextStroke: "0" }}>.</span>
+        <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)] py-10 flex justify-center">
+          <Link href={`/${locale}`} className="site-footer-logo" aria-label={t.hero.name}>
+            <span className="sr-only">{t.hero.name}</span>
+          </Link>
         </div>
       </div>
 
       {/* Columns */}
-      <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)] py-12 grid gap-10 md:grid-cols-12">
+      <div data-motion="up" className="mx-auto max-w-[var(--max)] px-[var(--gutter)] py-12 grid gap-10 md:grid-cols-12">
         {/* Hiring context, rather than site implementation statistics. */}
         <div className="md:col-span-4 space-y-6">
           <div>

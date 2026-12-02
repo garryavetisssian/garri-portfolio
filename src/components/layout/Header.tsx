@@ -18,12 +18,32 @@ export default function Header({ locale }: HeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    let lastY = window.scrollY;
+    let travel = 0;
+    let compact = lastY > 12;
+    const initialFrame = window.requestAnimationFrame(() => setScrolled(compact));
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastY;
+      lastY = currentY;
+      if (currentY <= 12) {
+        travel = 0;
+        if (compact) { compact = false; setScrolled(false); }
+        return;
+      }
+      if (Math.abs(delta) < 1) return;
+      travel = Math.sign(travel) === Math.sign(delta) ? travel + delta : delta;
+      if (Math.abs(travel) < 28) return;
+      const nextCompact = travel > 0;
+      travel = 0;
+      if (nextCompact !== compact) { compact = nextCompact; setScrolled(compact); }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.cancelAnimationFrame(initialFrame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -56,14 +76,14 @@ export default function Header({ locale }: HeaderProps) {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 transition-all duration-300",
-          scrolled ? "bg-paper/85 backdrop-blur-md hairline-b" : "bg-transparent"
+          "site-header fixed top-0 left-0 right-0 z-40 transition-all duration-300",
+          scrolled ? "site-header-scrolled" : ""
         )}
       >
-        <div className="mx-auto flex h-[var(--nav-h)] max-w-[var(--max)] items-center justify-between px-[var(--gutter)]">
-          <Link href={`/${locale}`} className="group flex min-h-11 items-center gap-2.5">
-            <span className="block h-2.5 w-2.5 bg-acid group-hover:rotate-45 transition-transform duration-500" aria-hidden />
-            <span className="mono text-ink">
+        <div className="site-header-inner mx-auto flex h-[var(--nav-h)] max-w-[var(--max)] items-center justify-between px-[var(--gutter)]">
+          <Link href={`/${locale}`} className="site-brand-link group flex min-h-11 items-center gap-2.5" aria-label={t.hero.name}>
+            <span className="site-brand-art" aria-hidden="true" />
+            <span className="site-brand-name mono text-ink" aria-hidden="true">
               {(() => {
                 const parts = t.hero.name.toUpperCase().split(" ");
                 const first = parts[0];
@@ -77,7 +97,7 @@ export default function Header({ locale }: HeaderProps) {
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-3 lg:gap-7">
+          <nav className="site-header-nav hidden md:flex items-center gap-3 lg:gap-7">
             {navItems.map((item, i) => (
               <Link
                 key={item.href}

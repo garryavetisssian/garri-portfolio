@@ -53,7 +53,7 @@ export const vivaroCopy = {
 
 export function getVivaroProject(locale: Locale = 'en'): CaseStudy {
   const c=vivaroCopy[locale];
-  return {slug:'vivaro',title:'Vivaro.me',subtitle:c.subtitle,category:['Gaming','Mobile','Experimental'],year:'2026',role:c.role,duration:c.duration,team:c.team,thumbnail:'/cases/vivaro/Cover.png',color:'#A00057',brief:{narrative:c.intro,tiles:[]},overview:c.intro,sections:[
+  return {slug:'vivaro',title:'Vivaro.me',subtitle:c.subtitle,category:['Gaming','Mobile','Experimental'],year:'2026',role:c.role,duration:c.duration,team:c.team,thumbnail:'/cases/vivaro/Cover.webp',color:'#A00057',brief:{narrative:c.intro,tiles:[]},overview:c.intro,sections:[
     {id:'brief',title:c.brief,content:c.briefText+'\n\n'+c.decisions.map(([title,body])=>`${title}: ${body}`).join('\n\n')},
     {id:'structure',title:c.structure,content:c.structureText},
     {id:'discovery',title:c.screens,content:c.screensText},

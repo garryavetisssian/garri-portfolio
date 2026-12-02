@@ -1,0 +1,130 @@
+{
+  "collections": [
+    {
+      "name": "products",
+      "cards": [
+        {
+          "title": "Vivaro.me",
+          "href": "/en/work/vivaro",
+          "year": "2026",
+          "image": "/_next/image?url=%2Fcases%2Fvivaro%2FCoverEditorial.webp&w=3840&q=75"
+        },
+        {
+          "title": "XY Ecosystem",
+          "href": "/en/work/xy-ecosystem#protocols",
+          "year": "2025 - 2026",
+          "image": "/_next/image?url=%2Fcases%2Fxy-ecosystem%2F2%2520XY%2520Protocols%2FCover.webp&w=3840&q=75"
+        },
+        {
+          "title": "BalVoi",
+          "href": "/en/work/balvoi",
+          "year": "2025 – 2026",
+          "image": "/_next/image?url=%2Fcases%2Fbalvoi%2FCover.webp&w=3840&q=75"
+        },
+        {
+          "title": "NexWave",
+          "href": "/en/work/nexwave",
+          "year": "2024",
+          "image": "/_next/image?url=%2Fcases%2Fnexwave%2FCover.webp&w=3840&q=75"
+        },
+        {
+          "title": "Dispatch Center",
+          "href": "/en/work/dispatch-center",
+          "year": "2023 - 2024",
+          "image": "/_next/image?url=%2Fcases%2Fdispatch-center%2F9.webp&w=3840&q=75"
+        },
+        {
+          "title": "Ineed",
+          "href": "/en/work/ineed",
+          "year": "2022 - 2024",
+          "image": "/_next/image?url=%2Fcases%2Fineed%2FRelease%2520Version%2FCover.webp&w=3840&q=75"
+        },
+        {
+          "title": "AI Hive",
+          "href": "/en/work/aihive",
+          "year": "2023",
+          "image": "/_next/image?url=%2Fcases%2Faihive%2F10.webp&w=3840&q=75"
+        },
+        {
+          "title": "Razer UI",
+          "href": "/en/work/razer-ui",
+          "year": "2022",
+          "image": "/_next/image?url=%2Fcases%2Frazer-ui%2FCover.webp&w=3840&q=75"
+        }
+      ]
+    },
+    {
+      "name": "entertainment",
+      "cards": [
+        {
+          "title": "MARS: LAST STAND",
+          "href": "/en/work/mars-last-stand",
+          "year": "2026",
+          "image": "/_next/image?url=%2Fcases%2Fmars-last-stand%2Fcover-20261031.webp&w=3840&q=75"
+        },
+        {
+          "title": "Vivaro.me",
+          "href": "/en/work/vivaro",
+          "year": "2026",
+          "image": "/_next/image?url=%2Fcases%2Fvivaro%2FCoverEditorial.webp&w=3840&q=75"
+        },
+        {
+          "title": "XY Ecosystem",
+          "href": "/en/work/xy-ecosystem#xygo",
+          "year": "2025 - 2026",
+          "image": "/_next/image?url=%2Fcases%2Fxy-ecosystem%2F1%2520XYGO%2520-%2520WEB3%2520Lottery%2FCover.webp&w=3840&q=75"
+        },
+        {
+          "title": "Roo's Ruckus",
+          "href": "/en/work/roos-ruckus",
+          "year": "2025",
+          "image": "/_next/image?url=%2Fcase-assets%2Froos-ruckus%2Fpromo.png&w=3840&q=75"
+        },
+        {
+          "title": "Spearthrone",
+          "href": "/en/work/spearthrone",
+          "year": "2025",
+          "image": "/_next/image?url=%2Fcases%2FSpearthrone%2FCover.png&w=3840&q=75"
+        },
+        {
+          "title": "Duck Master",
+          "href": "/en/work/duck-master",
+          "year": "2024 - 2025",
+          "image": "/_next/image?url=%2Fcases%2Fduck-master%2FCover.webp&w=3840&q=75"
+        },
+        {
+          "title": "KENO",
+          "href": "/en/work/keno",
+          "year": "",
+          "image": "/_next/image?url=%2Fcases%2Fkeno%2FCover.png&w=3840&q=75"
+        }
+      ]
+    },
+    {
+      "name": "ai-engineering",
+      "cards": [
+        {
+          "title": "MARS: LAST STAND",
+          "href": "/en/work/mars-last-stand",
+          "year": "2026",
+          "image": "/_next/image?url=%2Fcases%2Fmars-last-stand%2Fcover-20261031.webp&w=3840&q=75"
+        },
+        {
+          "title": "Soloos",
+          "href": "/en/work/soloos",
+          "year": "2026",
+          "image": "/cases/soloos/Cover.svg"
+        },
+        {
+          "title": "Meridian HR",
+          "href": "/en/work/meridian-hr",
+          "year": "2026",
+          "image": "/cases/meridian-hr/Cover.svg"
+        }
+      ]
+    }
+  ],
+  "github": "https://github.com/garryavetisssian/mars-last-stand",
+  "overflow": false,
+  "errors": []
+}

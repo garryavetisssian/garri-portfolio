@@ -210,16 +210,27 @@ export default function CaseStudyView({
   nextProject: CaseStudy | null;
 }) {
   const { locale, t } = useLanguage();
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    const updateProgress = () => {
+      frame = 0;
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(h > 0 ? Math.min(window.scrollY / h, 1) : 0);
+      const progress = h > 0 ? Math.min(Math.max(window.scrollY / h, 0), 1) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateProgress);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const hasGallery = !caseAssets.isEmpty;
@@ -279,12 +290,10 @@ export default function CaseStudyView({
 
   return (
     <article className="project-case">
+      <link rel="preload" as="image" href="/illustrations/sunset-city/archive-bay.webp" fetchPriority="high" />
       {/* Reading progress bar */}
       <div className="fixed top-0 left-0 right-0 z-50 h-px bg-line" aria-hidden>
-        <div
-          className="h-full bg-acid transition-[width] duration-150"
-          style={{ width: `${progress * 100}%` }}
-        />
+        <div ref={progressRef} className="h-full w-full origin-left bg-acid" style={{ transform: "scaleX(0)" }} />
       </div>
 
       {/* Page header */}
@@ -299,7 +308,7 @@ export default function CaseStudyView({
           </div>
 
           <div className="grid md:grid-cols-12 gap-8 items-start">
-            <div className="project-title-container min-w-0 md:col-span-9">
+            <div data-motion="up" className="project-title-container min-w-0 md:col-span-9">
               <div className="flex flex-wrap gap-2 mb-6">
                 {(Array.isArray(project.category) ? project.category : [project.category]).map(
                   (c) => (
@@ -326,7 +335,7 @@ export default function CaseStudyView({
             </div>
 
             {/* Sidebar meta */}
-            <aside className="md:col-span-3 hairline-t pt-6 grid grid-cols-2 gap-x-4 gap-y-5 md:block md:space-y-5">
+            <aside data-motion="right" className="md:col-span-3 hairline-t pt-6 grid grid-cols-2 gap-x-4 gap-y-5 md:block md:space-y-5">
               {(hasBespokeGameCase ? [
                 { label: t.caseStudy.role, value: project.role },
                 gameStage,

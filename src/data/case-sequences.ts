@@ -4,14 +4,14 @@ type Frame = { src: string; title: string; detail: string; shape: "phone" | "des
 export type CaseSequence = { title: string; intro: string; frames: Frame[] };
 
 const balvoiFrameFocus: Record<string, number> = {
-  "debias-01.png": 18,
-  "debias-02.png": 22,
-  "debias-03.png": 22,
-  "debias-04.png": 34,
-  "debias-05.png": 45,
-  "debias-06.png": 34,
-  "debias-07.png": 43,
-  "debias-08.png": 50,
+  "debias-01.webp": 18,
+  "debias-02.webp": 22,
+  "debias-03.webp": 22,
+  "debias-04.webp": 34,
+  "debias-05.webp": 45,
+  "debias-06.webp": 34,
+  "debias-07.webp": 43,
+  "debias-08.webp": 50,
 };
 
 const frame = (root: string, name: string, title: string, detail: string, shape: Frame["shape"] = "phone"): Frame => ({
@@ -76,20 +76,20 @@ const sequences: Record<string, Partial<Record<Locale, CaseSequence[]>>> = {
   },
   balvoi: {
     en: [{ title: "DeBiasIt, from article to revision", intro: "The shipped interface reveals its process in layers: progress, comparison, metrics, and sentence-level control.", frames: [
-      frame("balvoi", "debias-01.png", "Configure the analysis", "Style, reading level and language sit above the source text.", "desktop"),
-      frame("balvoi", "debias-02.png", "Show progress", "Completed and active stages distinguish work from waiting.", "desktop"),
-      frame("balvoi", "debias-03.png", "Complete the run", "The processing path remains visible after the analysis finishes.", "desktop"),
-      frame("balvoi", "debias-04.png", "Compare versions", "Source and recommended alternative appear side by side.", "desktop"),
-      frame("balvoi", "debias-05.png", "Inspect metrics", "The detailed view compares bias categories and transformation measures.", "desktop"),
-      frame("balvoi", "debias-06.png", "Enter sentence mode", "The article becomes a series of editable passages.", "desktop"),
-      frame("balvoi", "debias-07.png", "Review an alternative", "A proposed sentence exposes its category-level score impact.", "desktop"),
-      frame("balvoi", "debias-08.png", "Choose or rewrite", "The writer can select an alternative or supply their own before resubmission.", "desktop"),
+      frame("balvoi", "debias-01.webp", "Configure the analysis", "Style, reading level and language sit above the source text.", "desktop"),
+      frame("balvoi", "debias-02.webp", "Show progress", "Completed and active stages distinguish work from waiting.", "desktop"),
+      frame("balvoi", "debias-03.webp", "Complete the run", "The processing path remains visible after the analysis finishes.", "desktop"),
+      frame("balvoi", "debias-04.webp", "Compare versions", "Source and recommended alternative appear side by side.", "desktop"),
+      frame("balvoi", "debias-05.webp", "Inspect metrics", "The detailed view compares bias categories and transformation measures.", "desktop"),
+      frame("balvoi", "debias-06.webp", "Enter sentence mode", "The article becomes a series of editable passages.", "desktop"),
+      frame("balvoi", "debias-07.webp", "Review an alternative", "A proposed sentence exposes its category-level score impact.", "desktop"),
+      frame("balvoi", "debias-08.webp", "Choose or rewrite", "The writer can select an alternative or supply their own before resubmission.", "desktop"),
     ] }],
     ru: [{ title: "DeBiasIt: от статьи к правке", intro: "Работающий интерфейс раскрывает процесс по слоям: обработка, сравнение, метрики и редактирование предложений.", frames: [
-      frame("balvoi", "debias-01.png", "Настроить анализ", "Стиль, уровень чтения и язык перед исходным текстом.", "desktop"), frame("balvoi", "debias-02.png", "Показать прогресс", "Готовые и текущие этапы различимы.", "desktop"), frame("balvoi", "debias-03.png", "Завершить обработку", "Путь остаётся видимым после результата.", "desktop"), frame("balvoi", "debias-04.png", "Сравнить версии", "Исходник и рекомендация рядом.", "desktop"), frame("balvoi", "debias-05.png", "Изучить метрики", "Категории предвзятости и меры трансформации.", "desktop"), frame("balvoi", "debias-06.png", "Режим предложений", "Текст разбит на редактируемые фрагменты.", "desktop"), frame("balvoi", "debias-07.png", "Оценить вариант", "Видно влияние на отдельные категории.", "desktop"), frame("balvoi", "debias-08.png", "Выбрать или переписать", "Автор может предложить свой текст и отправить повторно.", "desktop"),
+      frame("balvoi", "debias-01.webp", "Настроить анализ", "Стиль, уровень чтения и язык перед исходным текстом.", "desktop"), frame("balvoi", "debias-02.webp", "Показать прогресс", "Готовые и текущие этапы различимы.", "desktop"), frame("balvoi", "debias-03.webp", "Завершить обработку", "Путь остаётся видимым после результата.", "desktop"), frame("balvoi", "debias-04.webp", "Сравнить версии", "Исходник и рекомендация рядом.", "desktop"), frame("balvoi", "debias-05.webp", "Изучить метрики", "Категории предвзятости и меры трансформации.", "desktop"), frame("balvoi", "debias-06.webp", "Режим предложений", "Текст разбит на редактируемые фрагменты.", "desktop"), frame("balvoi", "debias-07.webp", "Оценить вариант", "Видно влияние на отдельные категории.", "desktop"), frame("balvoi", "debias-08.webp", "Выбрать или переписать", "Автор может предложить свой текст и отправить повторно.", "desktop"),
     ] }],
     hy: [{ title: "DeBiasIt՝ հոդվածից մինչև խմբագրում", intro: "Գործող միջերեսը փուլերով ցույց է տալիս մշակումը, համեմատությունը, չափանիշներն ու նախադասությունների կառավարումը։", frames: [
-      frame("balvoi", "debias-01.png", "Կարգավորել", "Ոճ, ընթերցման մակարդակ և լեզու։", "desktop"), frame("balvoi", "debias-02.png", "Հետևել ընթացքին", "Ավարտված և ակտիվ փուլերը տարբերվում են։", "desktop"), frame("balvoi", "debias-03.png", "Ավարտել", "Մշակման ուղին մնում է տեսանելի։", "desktop"), frame("balvoi", "debias-04.png", "Համեմատել", "Բնօրինակն ու առաջարկը կողք կողքի։", "desktop"), frame("balvoi", "debias-05.png", "Չափանիշներ", "Կողմնակալության կատեգորիաներն ու փոփոխությունները։", "desktop"), frame("balvoi", "debias-06.png", "Նախադասություններ", "Տեքստը դառնում է խմբագրելի հատվածներ։", "desktop"), frame("balvoi", "debias-07.png", "Այլընտրանք", "Տեսանելի է ազդեցությունը գնահատականի վրա։", "desktop"), frame("balvoi", "debias-08.png", "Ընտրել կամ գրել", "Հեղինակը կարող է առաջարկել սեփական տարբերակը։", "desktop"),
+      frame("balvoi", "debias-01.webp", "Կարգավորել", "Ոճ, ընթերցման մակարդակ և լեզու։", "desktop"), frame("balvoi", "debias-02.webp", "Հետևել ընթացքին", "Ավարտված և ակտիվ փուլերը տարբերվում են։", "desktop"), frame("balvoi", "debias-03.webp", "Ավարտել", "Մշակման ուղին մնում է տեսանելի։", "desktop"), frame("balvoi", "debias-04.webp", "Համեմատել", "Բնօրինակն ու առաջարկը կողք կողքի։", "desktop"), frame("balvoi", "debias-05.webp", "Չափանիշներ", "Կողմնակալության կատեգորիաներն ու փոփոխությունները։", "desktop"), frame("balvoi", "debias-06.webp", "Նախադասություններ", "Տեքստը դառնում է խմբագրելի հատվածներ։", "desktop"), frame("balvoi", "debias-07.webp", "Այլընտրանք", "Տեսանելի է ազդեցությունը գնահատականի վրա։", "desktop"), frame("balvoi", "debias-08.webp", "Ընտրել կամ գրել", "Հեղինակը կարող է առաջարկել սեփական տարբերակը։", "desktop"),
     ] }],
   },
 };

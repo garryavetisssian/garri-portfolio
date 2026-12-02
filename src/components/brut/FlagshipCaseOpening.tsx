@@ -61,9 +61,9 @@ const copy: Record<"ineed" | "balvoi", Record<Locale, Copy>> = {
       chapter: "01 / Editorial control", chapterTitle: "A result that can be questioned, not just accepted.",
       chapterNote: "Editorial reconstruction of the shipped interaction sequence. Example-article scores shown in source captures are not product-impact metrics.",
       cards: [
-        { label: "Input and process", title: "Set context, see progress", detail: "Style, reading level and language precede an explicit series of processing states.", image: "/cases/balvoi/evidence/debias-02.png", alt: "DeBiasIt analysis processing states" },
-        { label: "Comparison", title: "Keep the source in view", detail: "The writer can compare source and recommended text before moving into detailed analysis.", image: "/cases/balvoi/evidence/debias-04.png", alt: "DeBiasIt source and recommended text comparison" },
-        { label: "Sentence control", title: "Review or rewrite the sentence", detail: "Alternatives show category-level score impact; manual rewriting remains available.", image: "/cases/balvoi/evidence/debias-08.png", alt: "DeBiasIt sentence alternatives and manual rewrite interface" },
+        { label: "Input and process", title: "Set context, see progress", detail: "Style, reading level and language precede an explicit series of processing states.", image: "/cases/balvoi/evidence/debias-02.webp", alt: "DeBiasIt analysis processing states" },
+        { label: "Comparison", title: "Keep the source in view", detail: "The writer can compare source and recommended text before moving into detailed analysis.", image: "/cases/balvoi/evidence/debias-04.webp", alt: "DeBiasIt source and recommended text comparison" },
+        { label: "Sentence control", title: "Review or rewrite the sentence", detail: "Alternatives show category-level score impact; manual rewriting remains available.", image: "/cases/balvoi/evidence/debias-08.webp", alt: "DeBiasIt sentence alternatives and manual rewrite interface" },
       ],
     },
     ru: {
@@ -73,9 +73,9 @@ const copy: Record<"ineed" | "balvoi", Record<Locale, Copy>> = {
       chapter: "01 / Контроль автора", chapterTitle: "Результат можно проверить, а не только принять.",
       chapterNote: "Редакционная реконструкция внедрённого сценария. Оценки для примерной статьи на исходных экранах не являются метриками влияния продукта.",
       cards: [
-        { label: "Ввод и обработка", title: "Задать контекст и видеть прогресс", detail: "Стиль, уровень чтения и язык предшествуют видимым этапам обработки.", image: "/cases/balvoi/evidence/debias-02.png", alt: "Этапы анализа DeBiasIt" },
-        { label: "Сравнение", title: "Оставить исходник рядом", detail: "Автор сравнивает оригинал и рекомендацию до перехода к подробному анализу.", image: "/cases/balvoi/evidence/debias-04.png", alt: "Сравнение оригинала и рекомендации DeBiasIt" },
-        { label: "Работа с предложением", title: "Выбрать или переписать", detail: "Альтернативы показывают влияние на категории; ручная правка доступна всегда.", image: "/cases/balvoi/evidence/debias-08.png", alt: "Варианты предложения и ручная правка в DeBiasIt" },
+        { label: "Ввод и обработка", title: "Задать контекст и видеть прогресс", detail: "Стиль, уровень чтения и язык предшествуют видимым этапам обработки.", image: "/cases/balvoi/evidence/debias-02.webp", alt: "Этапы анализа DeBiasIt" },
+        { label: "Сравнение", title: "Оставить исходник рядом", detail: "Автор сравнивает оригинал и рекомендацию до перехода к подробному анализу.", image: "/cases/balvoi/evidence/debias-04.webp", alt: "Сравнение оригинала и рекомендации DeBiasIt" },
+        { label: "Работа с предложением", title: "Выбрать или переписать", detail: "Альтернативы показывают влияние на категории; ручная правка доступна всегда.", image: "/cases/balvoi/evidence/debias-08.webp", alt: "Варианты предложения и ручная правка в DeBiasIt" },
       ],
     },
     hy: {
@@ -85,9 +85,9 @@ const copy: Record<"ineed" | "balvoi", Record<Locale, Copy>> = {
       chapter: "01 / Հեղինակի վերահսկողություն", chapterTitle: "Արդյունք, որը կարելի է ստուգել, ոչ միայն ընդունել։",
       chapterNote: "Ներդրված հոսքի խմբագրական վերակառուցում։ Օրինակ հոդվածի գնահատականները պրոդուկտի ազդեցության չափանիշներ չեն։",
       cards: [
-        { label: "Մուտք և մշակում", title: "Սահմանել համատեքստը և տեսնել ընթացքը", detail: "Ոճը, ընթերցման մակարդակն ու լեզուն նախորդում են տեսանելի մշակման փուլերին։", image: "/cases/balvoi/evidence/debias-02.png", alt: "DeBiasIt-ի մշակման փուլերը" },
-        { label: "Համեմատություն", title: "Պահել բնօրինակը տեսանելի", detail: "Հեղինակը համեմատում է բնօրինակն ու առաջարկը՝ մանրամասները բացելուց առաջ։", image: "/cases/balvoi/evidence/debias-04.png", alt: "DeBiasIt-ի բնօրինակի և առաջարկի համեմատությունը" },
-        { label: "Նախադասության կառավարում", title: "Ընտրել կամ վերաշարադրել", detail: "Այլընտրանքները ցույց են տալիս ազդեցությունն ըստ կատեգորիայի, իսկ ձեռքով խմբագրումը մնում է հասանելի։", image: "/cases/balvoi/evidence/debias-08.png", alt: "DeBiasIt-ի նախադասության տարբերակներն ու ձեռքով խմբագրումը" },
+        { label: "Մուտք և մշակում", title: "Սահմանել համատեքստը և տեսնել ընթացքը", detail: "Ոճը, ընթերցման մակարդակն ու լեզուն նախորդում են տեսանելի մշակման փուլերին։", image: "/cases/balvoi/evidence/debias-02.webp", alt: "DeBiasIt-ի մշակման փուլերը" },
+        { label: "Համեմատություն", title: "Պահել բնօրինակը տեսանելի", detail: "Հեղինակը համեմատում է բնօրինակն ու առաջարկը՝ մանրամասները բացելուց առաջ։", image: "/cases/balvoi/evidence/debias-04.webp", alt: "DeBiasIt-ի բնօրինակի և առաջարկի համեմատությունը" },
+        { label: "Նախադասության կառավարում", title: "Ընտրել կամ վերաշարադրել", detail: "Այլընտրանքները ցույց են տալիս ազդեցությունն ըստ կատեգորիայի, իսկ ձեռքով խմբագրումը մնում է հասանելի։", image: "/cases/balvoi/evidence/debias-08.webp", alt: "DeBiasIt-ի նախադասության տարբերակներն ու ձեռքով խմբագրումը" },
       ],
     },
   },

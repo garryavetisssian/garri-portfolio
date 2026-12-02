@@ -77,12 +77,12 @@ export default function CaseEvidencePanel({ slug, locale }: { slug: string; loca
         </div>}
       </section>
 
-      <div className={styles.result}><div><span className={styles.eyebrow}>— {t.result}</span><p className={styles.resultText}>{evidence.result}</p></div><div className={styles.context}><span className={styles.eyebrow}>— {t.context}</span><p>{evidence.resultContext}</p></div></div>
-      {evidence.reflection && <div className={styles.reflection}><span className={styles.eyebrow}>— {t.reflection}</span><p>{evidence.reflection}</p></div>}
+      <div className={styles.result} data-motion="up"><div><span className={styles.eyebrow}>— {t.result}</span><p className={styles.resultText}>{evidence.result}</p></div><div className={styles.context}><span className={styles.eyebrow}>— {t.context}</span><p>{evidence.resultContext}</p></div></div>
+      {evidence.reflection && <div className={styles.reflection} data-motion="right"><span className={styles.eyebrow}>— {t.reflection}</span><p>{evidence.reflection}</p></div>}
 
       {sequences.length > 0 && <div className={styles.evidenceIntro}><span className={styles.eyebrow}>— {t.evidence}</span><p>{scope.visualIntro}</p></div>}
       {sequences.map((sequence, sequenceIndex) => <section className={styles.sequence} key={sequence.title} aria-labelledby={`${slug}-sequence-${sequenceIndex}`}>
-        <div className={styles.sequenceHeader}><div><span className={styles.eyebrow}>— {t.evidence} / 0{sequenceIndex + 1}</span><h3 id={`${slug}-sequence-${sequenceIndex}`}>{sequence.title}</h3></div><p>{sequence.intro}</p></div>
+        <div className={styles.sequenceHeader} data-motion="up"><div><span className={styles.eyebrow}>— {t.evidence} / 0{sequenceIndex + 1}</span><h3 id={`${slug}-sequence-${sequenceIndex}`}>{sequence.title}</h3></div><p>{sequence.intro}</p></div>
         <div className={styles.frameRail} role="group" aria-label={sequence.title}>{sequence.frames.map((frame, index) => <figure className={`${styles.frame} ${frame.shape === "desktop" ? styles.frameDesktop : styles.framePhone}`} key={frame.src}>
           <a href={frame.src} target="_blank" rel="noopener noreferrer" aria-label={`${t.open}: ${frame.title}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

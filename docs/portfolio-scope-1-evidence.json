@@ -1,0 +1,26 @@
+{
+  "contract": "portfolio-scope-1-contract.md — homepage role, actual Duck Master capture, direct paths to Ineed and BalVoi, three locales and two themes",
+  "targetViewports": ["390x844", "768x1024", "1440x900"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "The hero has one h1 and semantic links. Keyboard Tab from the Duck Master feature reached the Ineed link, whose focus outline rendered as solid 2px. The product capture has localized descriptive alt text. Full screen-reader and numeric contrast audits were not performed."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "English, Russian and Armenian homepages were checked at 320, 390, 768 and 1440 px. No document-level horizontal overflow was observed. Russian and Armenian long headlines were visually inspected at 320 px after localized sizing."
+  },
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "The hero has no asynchronous data request; its static local image has intrinsic dimensions and a reserved layout area."},
+    "empty": {"status": "not-applicable", "reason": "The authored homepage feature has no user-driven empty-data state."},
+    "error": {"status": "not-applicable", "reason": "No request-dependent hero error state exists; the local asset loaded and the production build validates the route."},
+    "partial": {"status": "not-applicable", "reason": "The hero is static authored content, not a partial data response."},
+    "success": {"status": "pass", "evidence": "The Duck Master and Ineed featured links were activated in the browser and resolved to their case routes."},
+    "permission": {"status": "not-applicable", "reason": "The hero requires no authentication or device permissions."}
+  },
+  "renderedEvidence": [
+    {"viewport": "390x844", "artifact": "scope-1-home-mobile.png", "observation": "Role, headline and actual Duck Master product capture appear within the first viewport."},
+    {"viewport": "768x1024", "artifact": "scope-1-home-tablet.png", "observation": "Single-column layout remains readable with the black/gold feature visible below the introductory copy."},
+    {"viewport": "1440x900", "artifact": "scope-1-home-desktop.png", "observation": "Portfolio message and game-specific feature share the first screen; Ineed and BalVoi paths follow immediately."},
+    {"viewport": "1440x900", "artifact": "scope-1-home-dark-desktop.png", "observation": "Dark theme preserves the game-specific visual treatment and site contrast."}
+  ]
+}

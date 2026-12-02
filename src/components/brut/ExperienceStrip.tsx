@@ -8,9 +8,9 @@ export default function ExperienceStrip() {
   const work = WORK_EXPERIENCE_I18N[locale];
 
   return (
-    <section id="experience" className="relative py-24 border-t border-line-strong">
+    <section id="experience" className="site-experience relative py-24 border-t border-line-strong">
       <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)]">
-        <div className="mb-12 grid md:grid-cols-12 gap-6 items-end">
+        <div data-motion="up" className="mb-12 grid md:grid-cols-12 gap-6 items-end">
           <div className="md:col-span-7">
             <p className="mono text-ink-faint mb-3">— {t.experience.eyebrow}</p>
             <h2 className="headline-md text-ink">
@@ -22,11 +22,12 @@ export default function ExperienceStrip() {
           </p>
         </div>
 
-        <ul role="list" className="hairline-t">
+        <ul role="list" className="experience-list">
           {work.map((w, i) => (
             <li
               key={w.company}
-              className="grid md:grid-cols-12 gap-4 py-6 hairline-b items-baseline"
+              data-motion={i % 2 === 0 ? "left" : "right"}
+              className="experience-row grid md:grid-cols-12 gap-4 items-center"
             >
               <span className="num-badge md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
               <span

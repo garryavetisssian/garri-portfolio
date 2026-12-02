@@ -76,7 +76,7 @@ export const projects: CaseStudy[] = [
     role: "Product Designer",
     duration: "2 years",
     team: "PM, 3 Engineers, 1 Designer",
-    thumbnail: "/cases/ineed/Cover.png",
+    thumbnail: "/cases/ineed/Release%20Version/Cover.webp",
     color: "#C44545",
     brief: {
       narrative:
@@ -431,7 +431,7 @@ export const projects: CaseStudy[] = [
     role: "Lead Product Designer",
     duration: "12+ months",
     team: "PM, 4 Engineers, Blockchain Dev",
-    thumbnail: "/cases/xy-ecosystem/Cover.webp",
+    thumbnail: "/cases/xy-ecosystem/1%20XYGO%20-%20WEB3%20Lottery/Cover.webp",
     color: "#F5A524",
     brief: {
       narrative:
@@ -495,7 +495,7 @@ export const projects: CaseStudy[] = [
     role: "Game Design · UI · Art Direction",
     duration: "2025",
     team: "Designed concept",
-    thumbnail: "/cases/Spearthrone/Cover.png",
+    thumbnail: "/cases/Spearthrone/Cover.webp",
     color: "#F2B33D",
     brief: {
       narrative:
