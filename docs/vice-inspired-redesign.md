@@ -31,7 +31,7 @@ Panels are opaque and softly shaped, with slight asymmetry, no visible strokes, 
 
 ## Verification and limits
 
-The reference is a visual direction, not a specification for exact game UI. The light theme preserves a warm light page around the same dark menu islands. Case-study product screens, game artwork, videos, and long-form case content remain intentionally unaltered.
+The reference is a visual direction, not a specification for exact game UI. Case-study product screens, game artwork, videos, and long-form case content remain intentionally unaltered.
 
 The initial local review covered Home and Work at desktop and phone sizes; Russian and Armenian Home, About and Contact, the UI kit, and the light theme at phone size. No inspected page showed horizontal overflow or browser errors. The Russian hero computes to Nunito Sans 900 and Armenian to Noto Sans Armenian 850. UI kit rows change selection on click. A Roo's Ruckus film remained unloaded offscreen, then loaded and played when scrolled into view (ready state 4, advancing playback time, no media error). The first full production build and TypeScript passed; lint reported 0 errors and 28 existing warnings.
 
@@ -41,7 +41,7 @@ The initial local review covered Home and Work at desktop and phone sizes; Russi
 - The homepage ticker is now a three-route destination strip for Work, About, and Contact.
 - Case-study tabs, archive links, context panels, metrics, and next-project navigation use rounded menu shapes. Source artwork and films remain untouched.
 - The contact form now has rounded fields and consistent focused, invalid, sending, sent, and error treatments. Its sending behavior is unchanged.
-- Light mode has a warmer daylight paper, a soft coral secondary surface, and opaque dark menu islands.
+- Light mode has warm daylight paper, soft coral secondary surfaces, and opaque cream menu panels.
 - Menu rows, header links, and route cards have short motion cues with reduced-motion fallbacks. No audio is added because a silent portfolio menu is less intrusive.
 - The site chrome uses one bold rounded SVG icon family. Project art and product screenshots keep their original imagery.
 - Project cards use larger labels and titles, a clear green open affordance, and uncropped artwork. The phone hero rail uses wider cards and less empty vertical space.
@@ -65,3 +65,13 @@ The UI kit opens with four paths: designer, developer, recruiter, and viewer. Th
 The city scenes now sit behind stronger dark overlays, and the palm canopy is fixed to the outside edges of the viewport. The work-availability label uses a quiet status treatment distinct from the primary green action. Header labels, project links, about-card tags, UI kit code samples, and the game-case support rail received contrast, naming, target-size, or keyboard-access improvements.
 
 The final local automated scan covered seven representative routes at 320, 390, 768, and 1440 pixels in dark and light themes (56 combinations). It found no WCAG 2.2 A/AA violations, document-level horizontal overflow, or page errors. A separate English, Russian, and Armenian sweep covered six routes at 320, 390, and 768 pixels (54 combinations) without overflow or page errors. The production build generated 80 static pages; TypeScript and quiet lint passed. These scans are bounded evidence for the checked routes and states, rather than a claim that every long-form case and form state was exhaustively tested.
+
+## Daylight theme redesign
+
+The previous light mode changed the outer page color while leaving the navigation, hero, cards, forms, and UI kit in their night palette. The site still felt dark, and some light text or accents lost contrast on the few light surfaces. Daylight now has its own warm cream panels, deep magenta display text, dark reading text, and peach city overlays. The hero, project cards, Work archive, About, Contact, case-study chrome, and both design-system pages use these tokens. The fixed palm framing and uncropped project artwork remain part of both modes.
+
+The UI kit now shows Night and Day side by side, and its Figma recipe and copyable coding brief describe both modes. The source map continues to point to the implementation files. The local theme toggle changes the header, card, and page surfaces and preserves the chosen mode after reload.
+
+The research and visual review agreed on the same daylight direction. Magenta `#922459` on cream `#FFFAF6` measures 7.74:1; the earlier bright pink on cream measured 1.75:1. Deep green `#17694C` is used for light-mode green text; vivid green stays on filled actions. The selected UI-kit row computes to dark ink on green. Disabled actions now use a pale day surface, and the green action shadow is softer in daylight. The local 56-combination WCAG 2.2 A/AA and 54-combination multilingual layout scans reported no findings, page errors, or horizontal overflow.
+
+The scheduled bounded technical pass also fixed the case-study chat drawer: its controls are inert while the drawer is closed, and closing it returns keyboard focus to the opener. Browser interaction confirmed both states. These changes remain local; the existing Vercel deployment has not been replaced.

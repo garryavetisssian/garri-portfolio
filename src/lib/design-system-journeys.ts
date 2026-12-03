@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/types";
 
-const brief = `Build a portfolio interface from this design system. Start with src/app/vice-theme.css for color, typography, shape, and focus tokens. Reuse src/components/ui/ViceUI.tsx, ActionButton.tsx, PortfolioCaseCard.tsx, and ViceIcon.tsx. Use opaque rounded plum surfaces, pink expressive headings, warm readable body text, and green selected or primary actions. Keep original project artwork fully visible. Include keyboard focus, responsive layouts, reduced-motion support, and clear loading or error states. Inspect the existing /ui-kit and /ui-kit/structure pages before adding a new component.`;
+const brief = `Build a portfolio interface from this design system. Start with src/app/vice-theme.css for color, typography, shape, and focus tokens. Reuse src/components/ui/ViceUI.tsx, ActionButton.tsx, PortfolioCaseCard.tsx, and ViceIcon.tsx. Support both modes through semantic tokens: Night uses opaque rounded plum surfaces, pink headings, and warm reading text; Day uses opaque warm cream surfaces, deep magenta headings, and dark reading text. Green selected and primary actions need readable text in either mode. Keep original project artwork fully visible. Include keyboard focus, responsive layouts, reduced-motion support, and clear loading or error states. Inspect the existing /ui-kit and /ui-kit/structure pages before adding a new component.`;
 
 export const designSystemJourneys: Record<Locale, {
   exploreKicker: string; exploreTitle: string; exploreIntro: string; audience: { title: string; detail: string; action: string; href: string; icon: "spark" | "systems" | "ai" | "game" }[];
@@ -17,7 +17,7 @@ export const designSystemJourneys: Record<Locale, {
     buildKicker: "MAKE IT YOUR OWN", buildTitle: "Two ways to build", buildIntro: "The system is small enough to recreate in Figma or extend with AI-assisted code. These starting points use the same foundations and component names as the live site.",
     figmaTitle: "Set it up in Figma", figmaIntro: "A practical starting recipe. This site does not claim to include a downloadable Figma file.",
     figmaSteps: [
-      { title: "01 / Variables", detail: "Add Night #17111F, Menu #302538, Candy #FFA4D8, Selected #29B875, and Reading #FFF5EE as color variables." },
+      { title: "01 / Variables", detail: "Create Night and Day modes with semantic variables for page, surface, heading, reading text, muted text, and selected action. Start with Night #17111F / Menu #302538, then Day #FFF7EF / Surface #FFFAF6; use mode-specific pink and green values." },
       { title: "02 / Type", detail: "Create display styles with Righteous, body styles with Nunito Sans, and compact data labels with JetBrains Mono." },
       { title: "03 / Parts", detail: "Make rounded surface, pill, menu row, action, field, and project-card components. Use auto layout and reusable variants." },
       { title: "04 / States", detail: "Add selected, hover, focus, disabled, loading, success, and error variants before assembling pages." },
@@ -36,7 +36,7 @@ export const designSystemJourneys: Record<Locale, {
     buildKicker: "СОБЕРИТЕ СВОЮ ВЕРСИЮ", buildTitle: "Два способа сборки", buildIntro: "Эту систему можно воссоздать в Figma или развивать с AI-помощником в коде. Оба пути используют основы и названия компонентов работающего сайта.",
     figmaTitle: "Сборка в Figma", figmaIntro: "Практический рецепт для начала. Готовый файл Figma здесь не предлагается.",
     figmaSteps: [
-      { title: "01 / Переменные", detail: "Добавьте цвета Night #17111F, Menu #302538, Candy #FFA4D8, Selected #29B875 и Reading #FFF5EE." },
+      { title: "01 / Переменные", detail: "Создайте режимы Night и Day с переменными для фона, поверхности, заголовка, текста и выбранного действия. Начните с Night #17111F / Menu #302538 и Day #FFF7EF / Surface #FFFAF6; розовый и зелёный задайте отдельно для каждого режима." },
       { title: "02 / Шрифты", detail: "Создайте стили заголовков Righteous, основного текста Nunito Sans и кратких данных JetBrains Mono." },
       { title: "03 / Детали", detail: "Соберите компоненты: поверхность, плашка, строка меню, кнопка, поле и карточка проекта. Используйте auto layout и варианты." },
       { title: "04 / Состояния", detail: "Добавьте выбранное, наведение, фокус, блокировку, загрузку, успех и ошибку до сборки страниц." },
@@ -55,7 +55,7 @@ export const designSystemJourneys: Record<Locale, {
     buildKicker: "ՍՏԵՂԾԵՔ ՁԵՐ ՏԱՐԲԵՐԱԿԸ", buildTitle: "Կառուցելու երկու ուղի", buildIntro: "Այս համակարգը հնարավոր է վերստեղծել Figma-ում կամ ընդլայնել AI-ի օգնությամբ կոդում։ Երկու ուղիներն էլ օգտագործում են գործող կայքի հիմքերն ու բաղադրիչները։",
     figmaTitle: "Կառուցեք Figma-ում", figmaIntro: "Սկզբնական գործնական քայլեր։ Պատրաստի Figma ֆայլ այստեղ չի առաջարկվում։",
     figmaSteps: [
-      { title: "01 / Փոփոխականներ", detail: "Ավելացրեք Night #17111F, Menu #302538, Candy #FFA4D8, Selected #29B875 և Reading #FFF5EE գույները։" },
+      { title: "01 / Փոփոխականներ", detail: "Ստեղծեք Night և Day ռեժիմներ՝ էջի, մակերեսի, վերնագրի, հիմնական տեքստի և ընտրված գործողության իմաստային փոփոխականներով։ Սկսեք Night #17111F / Menu #302538 և Day #FFF7EF / Surface #FFFAF6 գույներից, իսկ վարդագույնն ու կանաչը սահմանեք յուրաքանչյուր ռեժիմի համար։" },
       { title: "02 / Տառատեսակներ", detail: "Ստեղծեք Righteous վերնագրերի, Nunito Sans հիմնական տեքստի և JetBrains Mono կարճ տվյալների ոճեր։" },
       { title: "03 / Մասեր", detail: "Կազմեք մակերեսի, պիտակի, մենյուի տողի, կոճակի, դաշտի և նախագծի քարտի բաղադրիչներ՝ auto layout-ով ու տարբերակներով։" },
       { title: "04 / Վիճակներ", detail: "Էջերը կազմելուց առաջ ավելացրեք ընտրված, hover, focus, անջատված, բեռնման, հաջողության և սխալի վիճակները։" },

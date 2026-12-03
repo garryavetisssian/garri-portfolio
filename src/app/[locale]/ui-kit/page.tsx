@@ -89,13 +89,17 @@ export default async function UiKitPage({ params }: { params: Promise<{ locale: 
         <h2 id="color-heading" className="vice-title">{c.colorTitle}</h2>
         <div className={styles.swatches}>
           {[
-            ["Night", "#17111F", "night"], ["Menu", "#302538", "menu"], ["Candy", "#FFA4D8", "candy"],
-            ["Selected", "#29B875", "selected"], ["Reading", "#FFF5EE", "reading"],
-            ["Daylight", "#FFF7ED", "daylight"], ["Evening glow", "#FFE7DF", "glow"],
+            ["Night ink", "#17111F", "night"], ["Night panel", "#302538", "menu"], ["Night pink", "#FFA4D8", "candy"],
+            ["Day paper", "#FFF7EF", "daylight"], ["Day panel", "#FFFAF6", "dayMenu"],
+            ["Day ink", "#2B2035", "dayInk"], ["Day magenta", "#922459", "dayMagenta"], ["Selected", "#29B875", "selected"],
           ].map(([label, hex, tone]) => <div className={styles.swatch} key={label}>
             <div className={`${styles.swatchColor} ${styles[tone]}`} aria-hidden="true" />
             <strong>{label}</strong><span>{hex}</span>
           </div>)}
+        </div>
+        <div className={styles.themePair}>
+          <div className={styles.nightExample}><span>01 / {c.themeNight}</span><strong>{c.themeNight}</strong><p>{c.themeNightDetail}</p></div>
+          <div className={styles.dayExample}><span>02 / {c.themeDay}</span><strong>{c.themeDay}</strong><p>{c.themeDayDetail}</p></div>
         </div>
       </section>
 
@@ -164,7 +168,7 @@ export default async function UiKitPage({ params }: { params: Promise<{ locale: 
         <h2 id="code-heading" className="vice-title">{c.codeTitle}</h2>
         <p className="vice-body">{c.codeIntro}</p>
         <div className={styles.codeIntro}>
-          <ViceSurface><span className={styles.codeNumber}>01 / CSS</span><h3>{c.codeCardA}</h3><code>src/app/vice-theme.css</code><pre tabIndex={0}>{`--vice-pink: #ffa4d8;\n--vice-green: #29b875;`}</pre></ViceSurface>
+          <ViceSurface><span className={styles.codeNumber}>01 / CSS</span><h3>{c.codeCardA}</h3><code>src/app/vice-theme.css</code><pre tabIndex={0}>{`:root { --vice-pink: #ffa4d8; }\n:root[data-theme="light"] { --vice-pink: #922459; }`}</pre></ViceSurface>
           <ViceSurface><span className={styles.codeNumber}>02 / REACT</span><h3>{c.codeCardB}</h3><code>src/components/ui/ViceUI.tsx</code><pre tabIndex={0}>{`<ViceSurface>\n  <ViceMenuRow active>…</ViceMenuRow>\n</ViceSurface>`}</pre></ViceSurface>
         </div>
         <Link href={`/${locale}/ui-kit/structure`} className={styles.structureLink}>{c.structureLink}<ViceIcon name="arrow" size={20} /></Link>

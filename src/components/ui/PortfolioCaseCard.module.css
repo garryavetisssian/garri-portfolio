@@ -55,6 +55,16 @@
 .compact .visitLabel { display: none; }
 .compact .arrow { width: 2rem; height: 2rem; }
 .compact .arrow svg { width: 16px; height: 16px; }
+:global(:root[data-theme="light"]) .card { color: var(--ink); background: #fffaf6; box-shadow: 0 16px 34px #72425b27; }
+:global(:root[data-theme="light"]) .card:hover { box-shadow: 0 23px 43px #72425b35; }
+:global(:root[data-theme="light"]) .cover { background: radial-gradient(circle at center, color-mix(in srgb, var(--case-accent) 19%, #fff8f0), #f4e4df 85%); }
+:global(:root[data-theme="light"]) .category,
+:global(:root[data-theme="light"]) .visit { color: #17694c; }
+:global(:root[data-theme="light"]) .year,
+:global(:root[data-theme="light"]) .subtitle,
+:global(:root[data-theme="light"]) .compact .stage { color: var(--ink-mute); }
+:global(:root[data-theme="light"]) .title,
+:global(:root[data-theme="light"]) .stage { color: var(--ink); }
 @media (max-width: 700px) {
   .body { padding: 1rem 1.05rem 1.15rem; }
   .title { font-size: 1.6rem; }

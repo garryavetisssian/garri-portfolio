@@ -240,7 +240,7 @@ export default async function AboutPage({ params }: PageProps) {
                     >
                       {f.name}
                     </span>
-                    <span className="mono" style={{ color: f.tagColor === "#00D4AA" ? "#83e9bb" : "#deb4f5" }}>
+                    <span className="mono vice-freelance-tag" data-tone={f.tagColor === "#00D4AA" ? "mint" : "lilac"}>
                       [{f.tag}]
                     </span>
                   </div>

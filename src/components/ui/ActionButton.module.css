@@ -72,6 +72,15 @@
 .action[aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
 .text[aria-pressed="true"] { border-bottom-width: 3px; box-shadow: none; }
 
+:global(:root[data-theme="light"]) .primary { --action-ink: #fffaf6; --action-shadow: #74365342; }
+:global(:root[data-theme="light"]) .secondary { --action-ink: #68204b; --action-shadow: #74365322; }
+:global(:root[data-theme="light"]) .accent { --action-shadow: #275e4330; }
+:global(:root[data-theme="light"]) .secondary:hover:not(:disabled) { --action-ink: #fffaf6; --action-face: #792554; }
+:global(:root[data-theme="light"]) .text { --action-ink: var(--ink); }
+:global(:root[data-theme="light"]) .action:disabled { color: #654d5d; background: #ecdee5; box-shadow: none; }
+:global(:root[data-theme="light"]) .text:disabled { color: var(--ink-mute); background: transparent; }
+:global(:root[data-theme="light"]) .action:focus-visible { outline-color: #922459 !important; box-shadow: 0 0 0 6px #fffaf6 !important; }
+
 .spinner { width: 1em; height: 1em; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .75s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 

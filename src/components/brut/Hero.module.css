@@ -22,6 +22,31 @@
   pointer-events: none;
 }
 
+:global(:root[data-theme="light"]) .heroSection { color: var(--ink); background: #ffe7dc; }
+:global(:root[data-theme="light"]) .scene {
+  background-image:
+    linear-gradient(180deg, rgba(255, 246, 233, .27) 0%, rgba(255, 240, 225, .1) 48%, rgba(255, 239, 226, .74) 100%),
+    url("/illustrations/hero-boulevard/source/v2-desktop-day.webp");
+  filter: saturate(.88) brightness(1.04);
+}
+:global(:root[data-theme="light"]) .topline,
+:global(:root[data-theme="light"]) .editorial,
+:global(:root[data-theme="light"]) .caseHeader { color: var(--ink); background: #fffaf6; box-shadow: 0 16px 36px rgba(92, 48, 74, .16); }
+:global(:root[data-theme="light"]) .identity strong,
+:global(:root[data-theme="light"]) .script,
+:global(:root[data-theme="light"]) .headline { color: var(--vice-pink); }
+:global(:root[data-theme="light"]) .identity > span:last-child,
+:global(:root[data-theme="light"]) .headlineAccent,
+:global(:root[data-theme="light"]) .introFocus { color: var(--ink); }
+:global(:root[data-theme="light"]) .introDetail { color: var(--ink-mute); }
+:global(:root[data-theme="light"]) .introLabel { color: var(--vice-pink); }
+:global(:root[data-theme="light"]) .headline,
+:global(:root[data-theme="light"]) .script { text-shadow: none; }
+:global(:root[data-theme="light"]) .signature svg { filter: none; }
+:global(:root[data-theme="light"]) .availability { color: #315241; background: #ddf3e8; }
+:global(:root[data-theme="light"]) .availability::before { background: #188354; box-shadow: 0 0 0 3px #18835424; }
+:global(:root[data-theme="light"]) .identityDivider { background: #ad9aa8; }
+
 :global(:root[data-theme="dark"]) .scene {
   background-image:
     linear-gradient(180deg, rgba(10, 9, 25, .56) 0%, rgba(12, 9, 29, .36) 48%, rgba(7, 7, 22, .86) 100%),
@@ -191,6 +216,11 @@
       linear-gradient(180deg, rgba(26, 14, 38, .73) 0%, rgba(31, 18, 43, .42) 47%, rgba(17, 9, 29, .94) 100%),
       url("/illustrations/hero-boulevard/source/v2-mobile-day.webp");
     background-position: center 54%;
+  }
+  :global(:root[data-theme="light"]) .scene {
+    background-image:
+      linear-gradient(180deg, rgba(255, 245, 232, .34) 0%, rgba(255, 240, 226, .12) 45%, rgba(255, 239, 226, .82) 100%),
+      url("/illustrations/hero-boulevard/source/v2-mobile-day.webp");
   }
   :global(:root[data-theme="dark"]) .scene {
     background-image:

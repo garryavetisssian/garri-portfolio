@@ -8,7 +8,7 @@
  * heavier ChatPanel client component only on first open.
  */
 
-import { useState, lazy, Suspense } from "react";
+import { useRef, useState, lazy, Suspense } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const ChatPanel = lazy(() => import("./ChatPanel"));
@@ -23,15 +23,22 @@ export default function ChatButton({
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   function handleOpen() {
     setMounted(true);
     setOpen(true);
   }
 
+  function handleClose() {
+    setOpen(false);
+    buttonRef.current?.focus();
+  }
+
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
         onClick={handleOpen}
         aria-label={t.chat.fabAria}
@@ -73,7 +80,7 @@ export default function ChatButton({
             slug={slug}
             caseTitle={caseTitle}
             open={open}
-            onClose={() => setOpen(false)}
+            onClose={handleClose}
           />
         </Suspense>
       )}

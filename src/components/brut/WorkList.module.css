@@ -10,6 +10,16 @@
 :global(:root[data-theme="dark"]) .section {
   background: linear-gradient(145deg, #1a1423, #27192e 58%, #1a1423);
 }
+:global(:root[data-theme="light"]) .section {
+  --ink: #2b2035;
+  --ink-mute: #5a4b5b;
+  --line-strong: #8b677f55;
+  --acid: #922459;
+  background: linear-gradient(145deg, #fff7ef, #ffece5 58%, #fff7ef);
+}
+:global(:root[data-theme="light"]) .tabs { background: #f3dce6; }
+:global(:root[data-theme="light"]) .tab { color: #5d2550; }
+:global(:root[data-theme="light"]) .tab[aria-selected="true"] { color: #10271b; }
 
 .heading { margin-bottom: 2rem; }
 .heading p { margin-bottom: .75rem; }

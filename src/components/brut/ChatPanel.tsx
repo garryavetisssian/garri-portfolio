@@ -134,6 +134,8 @@ export default function ChatPanel({
         role="dialog"
         aria-label={t.chat.heading}
         aria-modal="true"
+        aria-hidden={!open}
+        inert={!open}
         className="chat-panel fixed z-50 flex flex-col transition-transform duration-400"
         style={{
           right: 0,

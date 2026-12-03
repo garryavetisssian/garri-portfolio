@@ -34,3 +34,18 @@
 @media(max-width:850px) { .layerNav { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media(max-width:600px) { .page { padding-top: calc(var(--nav-h) + 1.7rem); }.hero { padding: 2.3rem 0; }.layerNav { display: flex; overflow-x: auto; }.layerNav a { flex: 0 0 150px; }.files li { grid-template-columns: 1fr; gap: .25rem; }.layer { padding: 1.1rem; }.fileCount { font-size: .62rem; } }
 @media(prefers-reduced-motion:reduce) { .layerNav a { transition: none; }.layerNav a:hover { transform: none; } }
+
+:global(:root[data-theme="light"]) .page { color: var(--ink); background: radial-gradient(circle at 90% 0, #ffdac8, transparent 27%), #fff7ef; }
+:global(:root[data-theme="light"]) .back { color: var(--vice-pink); }
+:global(:root[data-theme="light"]) .hero h1 { color: var(--vice-pink); text-shadow: none; }
+:global(:root[data-theme="light"]) .layerNav a,
+:global(:root[data-theme="light"]) .layer { color: var(--ink); background: #fffaf6; box-shadow: var(--vice-shadow); }
+:global(:root[data-theme="light"]) .layerNav a:hover { color: #10271b; background: var(--vice-green); }
+:global(:root[data-theme="light"]) .mapIntro,
+:global(:root[data-theme="light"]) .fileCount { color: var(--ink-mute); }
+:global(:root[data-theme="light"]) .files li,
+:global(:root[data-theme="light"]) .codeDetails { background: #f8e8e7; }
+:global(:root[data-theme="light"]) .files code,
+:global(:root[data-theme="light"]) .codeDetails pre { color: #17694c; }
+:global(:root[data-theme="light"]) .files li span { color: var(--ink); }
+:global(:root[data-theme="light"]) .codeDetails summary { color: var(--vice-pink); }

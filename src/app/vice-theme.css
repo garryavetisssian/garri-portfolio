@@ -30,16 +30,23 @@
   --line-strong: rgba(255, 245, 238, .25);
 }
 :root[data-theme="light"] {
-  --paper: #fff7ed;
-  --paper-soft: #ffe7df;
+  --paper: #fff7ef;
+  --paper-soft: #ffe9e2;
   --paper-elev: #fffdf9;
-  --ink: #271b2b;
-  --ink-mute: #594653;
-  --ink-faint: #6d5b66;
-  --acid: #a02a69;
-  --acid-soft: #842157;
+  --ink: #2b2035;
+  --ink-mute: #5a4b5b;
+  --ink-faint: #69566a;
+  --acid: #922459;
+  --acid-soft: #7c1e4d;
   --line: rgba(39, 27, 43, .12);
   --line-strong: rgba(39, 27, 43, .25);
+  --vice-panel: #fffaf6;
+  --vice-panel-soft: #f7e0e8;
+  --vice-pink: #922459;
+  --vice-pink-light: #72234d;
+  --vice-cream: #2b2035;
+  --vice-muted: #5a4b5b;
+  --vice-shadow: 0 18px 42px rgba(88, 41, 72, .16);
 }
 
 body { font-family: var(--font-sans); font-size: 16px; line-height: 1.65; letter-spacing: 0; }
@@ -156,6 +163,8 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 .vice-about-card .text-acid { color: var(--vice-pink); }
 .vice-about-card .mono { color: var(--vice-muted); }
 .vice-about-card .text-acid { color: var(--vice-pink); }
+.vice-freelance-tag[data-tone="mint"] { color: #83e9bb !important; }
+.vice-freelance-tag[data-tone="lilac"] { color: #deb4f5 !important; }
 :root[data-theme="light"] .chip-acid { color: #14643f; background: #d6f3e5; }
 
 /* These primitives are shared with the local UI kit. */
@@ -205,7 +214,93 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 .site-about-hero::after, .site-contact-hero::after { background-image: linear-gradient(rgba(10,9,25,.7), rgba(10,9,25,.7)), url('/illustrations/sunset-city/rooftop-night.webp'); }
 .site-process::after { background-image: linear-gradient(rgba(18,12,32,.76), rgba(18,12,32,.68)), url('/illustrations/sunset-city/rooftop-night.webp'); }
 .site-footer::after { background-image: linear-gradient(rgba(13,10,25,.82), rgba(13,10,25,.94)), url('/illustrations/sunset-city/coastal-skyline-night.webp'); }
+
+/* Daylight is a complete appearance: cream surfaces, ink text, magenta titles,
+   and clear daytime scenes. The night artwork and palette remain unchanged. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="light"] body { background: var(--paper); color: var(--ink); }
+:root[data-theme="light"] .ambient-atmosphere::before { opacity: .1; }
+:root[data-theme="light"] .site-header-inner,
+:root[data-theme="light"] .site-header-scrolled .site-header-inner { background: #fffaf5 !important; box-shadow: 0 14px 34px #7c365a2a !important; }
+:root[data-theme="light"] .site-brand-name,
+:root[data-theme="light"] .site-header-nav > a,
+:root[data-theme="light"] .site-header .text-ink,
+:root[data-theme="light"] .site-header .text-ink-mute,
+:root[data-theme="light"] .site-header button[aria-controls="mobile-navigation"] { color: var(--ink) !important; }
+:root[data-theme="light"] .site-header-nav > a.text-acid,
+:root[data-theme="light"] .site-header-nav > a:hover { color: var(--vice-pink) !important; }
+:root[data-theme="light"] .site-header-nav .text-ink-faint { color: var(--ink-faint) !important; }
+:root[data-theme="light"] .site-header .theme-toggle { color: var(--vice-pink); background: #f8e3eb; }
+:root[data-theme="light"] #mobile-navigation { color: var(--ink); background: #fffaf5; box-shadow: 0 20px 40px #6e36522b; }
+:root[data-theme="light"] #mobile-navigation a,
+:root[data-theme="light"] #mobile-navigation .text-ink,
+:root[data-theme="light"] #mobile-navigation .text-ink-mute { color: var(--ink) !important; }
+:root[data-theme="light"] #mobile-navigation a.text-acid { color: var(--vice-pink) !important; }
+:root[data-theme="light"] #mobile-navigation a { border-color: #492d3c29; }
+:root[data-theme="light"] .site-work-archive > div:last-child > div:first-child { background: #fffaf5 !important; }
+:root[data-theme="light"] .site-work-archive > div:last-child > div:first-child .text-ink-mute { color: var(--ink-mute) !important; }
+:root[data-theme="light"] .site-work-archive-copy,
+:root[data-theme="light"] .site-about-hero > div > div,
+:root[data-theme="light"] .site-contact-hero h1 { color: var(--ink) !important; background: var(--vice-panel) !important; box-shadow: var(--vice-shadow) !important; }
+:root[data-theme="light"] .site-work-archive-copy h1,
+:root[data-theme="light"] .site-about-hero h1,
+:root[data-theme="light"] .site-contact-hero h1,
+:root[data-theme="light"] .project-case .project-title { color: var(--vice-pink) !important; text-shadow: none !important; }
+:root[data-theme="light"] .site-work-archive-copy .text-ink-mute,
+:root[data-theme="light"] .site-about-hero .text-ink-mute { color: var(--ink-mute) !important; }
+:root[data-theme="light"] .site-contact-hero h1 .text-acid { color: var(--ink) !important; }
+:root[data-theme="light"] .site-contact-hero .mono:first-child { color: var(--ink); background: #fff1e8; }
+:root[data-theme="light"] .site-process .grid.gap-px.bg-line-strong > div,
+:root[data-theme="light"] .site-contact-strip .grid.gap-px.bg-line-strong > a,
+:root[data-theme="light"] .project-case details > summary { color: var(--ink) !important; background: var(--vice-panel) !important; box-shadow: var(--vice-shadow) !important; }
+:root[data-theme="light"] .site-process .text-ink,
+:root[data-theme="light"] .site-process .text-ink-mute,
+:root[data-theme="light"] .site-contact-strip .contact-eyebrow,
+:root[data-theme="light"] .site-contact-strip .contact-description { color: var(--ink) !important; }
+:root[data-theme="light"] .site-process .text-ink-mute { color: var(--ink-mute) !important; }
+:root[data-theme="light"] .project-case .project-title-container,
+:root[data-theme="light"] .project-case .next-project > div { color: var(--ink); background: var(--vice-panel); }
+:root[data-theme="light"] .project-case .project-title-container .text-ink,
+:root[data-theme="light"] .project-case .project-title-container .prose-brut { color: var(--ink) !important; }
+:root[data-theme="light"] .project-case .project-title-container .text-acid { color: #17694c !important; }
+:root[data-theme="light"] .case-tab-list { background: #f7e0e8; }
+:root[data-theme="light"] .case-tab-strip .vice-chapter-tab { color: var(--ink); }
+:root[data-theme="light"] .case-tab-strip .vice-chapter-tab:not([aria-pressed="true"]):hover { color: var(--vice-pink); background: #fff9f4; }
+:root[data-theme="light"] .vice-chapter-link { color: var(--ink); background: #fffaf6; }
+:root[data-theme="light"] .project-case .next-project .next-title { color: var(--vice-pink); }
+:root[data-theme="light"] .vice-direct-grid > a,
+:root[data-theme="light"] .vice-about-card { color: var(--ink); background: var(--vice-panel); box-shadow: var(--vice-shadow); }
+:root[data-theme="light"] .vice-direct-grid > a:hover { background: #fcebf0; }
+:root[data-theme="light"] .vice-direct-grid > a .text-ink,
+:root[data-theme="light"] .vice-about-card .text-ink { color: var(--ink); }
+:root[data-theme="light"] .vice-direct-grid > a .text-ink-mute,
+:root[data-theme="light"] .vice-about-card .text-ink-mute,
+:root[data-theme="light"] .vice-about-card .mono { color: var(--ink-mute); }
+:root[data-theme="light"] .vice-direct-grid > a p:last-child,
+:root[data-theme="light"] .vice-about-card .text-acid { color: var(--vice-pink); }
+:root[data-theme="light"] .vice-freelance-tag[data-tone="mint"] { color: #17694c !important; }
+:root[data-theme="light"] .vice-freelance-tag[data-tone="lilac"] { color: #65358f !important; }
+:root[data-theme="light"] .vice-surface { color: var(--ink); background: var(--vice-panel); }
+:root[data-theme="light"] .vice-menu-row { color: var(--vice-pink); }
+:root[data-theme="light"] .vice-menu-row[data-active="true"] { color: #10271b; }
+:root[data-theme="light"] .vice-menu-row:not([data-active="true"]):hover { color: var(--vice-pink); background: #fce8ed; }
+:root[data-theme="light"] .vice-pill { color: var(--vice-pink); background: #f5dce7; }
+:root[data-theme="light"] .vice-pill[data-tone="green"] { color: #10271b; background: var(--vice-green); }
+:root[data-theme="light"] .vice-field { color: var(--ink); background: #fff1e9; }
+:root[data-theme="light"] .vice-field::placeholder { color: #6f5b68; }
+:root[data-theme="light"] .site-work-archive { background-image: linear-gradient(90deg, rgba(255,244,231,.8), rgba(255,233,222,.4)), url('/illustrations/sunset-city/coastal-skyline.webp'); }
+:root[data-theme="light"] .site-about-hero { background-image: linear-gradient(90deg, rgba(255,244,231,.68), rgba(255,233,222,.28)), url('/illustrations/sunset-city/about-terrace.webp'); }
+:root[data-theme="light"] .site-contact-hero { background-image: linear-gradient(90deg, rgba(255,244,231,.68), rgba(255,233,222,.3)), url('/illustrations/sunset-city/contact-dusk.webp'); }
+:root[data-theme="light"] .site-process { background-image: linear-gradient(110deg, rgba(255,241,225,.92), rgba(255,226,216,.83)), url('/illustrations/sunset-city/boulevard-sunset.webp'); }
+:root[data-theme="light"] .site-contact-strip { background-image: linear-gradient(90deg, rgba(255,248,238,.94), rgba(255,239,229,.78)), url('/illustrations/sunset-city/rooftop-night.webp'); }
+:root[data-theme="light"] .site-footer { background-image: linear-gradient(180deg, rgba(255,247,237,.95), rgba(255,232,224,.91)), url('/illustrations/sunset-city/coastal-skyline.webp'); }
+:root[data-theme="light"] .site-work-archive::after,
+:root[data-theme="light"] .site-about-hero::after,
+:root[data-theme="light"] .site-contact-hero::after,
+:root[data-theme="light"] .site-process::after,
+:root[data-theme="light"] .site-footer::after { opacity: 0 !important; }
 @media (max-width: 700px) {
   .site-contact-strip { background-image: linear-gradient(rgba(255,241,233,.92), rgba(255,241,233,.92)), url('/illustrations/sunset-city/rooftop-night.webp'); }
   :root[data-theme="dark"] .site-contact-strip { background-image: linear-gradient(rgba(15,12,29,.9), rgba(15,12,29,.9)), url('/illustrations/sunset-city/rooftop-night.webp'); }
+  :root[data-theme="light"] .site-contact-strip { background-image: linear-gradient(rgba(255,248,238,.94), rgba(255,248,238,.94)), url('/illustrations/sunset-city/rooftop-night.webp'); }
 }
