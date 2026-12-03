@@ -38,10 +38,10 @@ export default async function ContactPage({ params }: PageProps) {
         <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)]">
           <p className="mono text-ink-mute mb-6">— {t.ui.contactEyebrow}</p>
           <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 data-motion="up" className="text-ink" style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(2.25rem, 6vw, 5.5rem)", lineHeight: 1, letterSpacing: "-.04em" }}>
-            <span className="block">{t.contact.headingPart1.toUpperCase()}</span>
+          <h1 data-motion="up" className="vice-title" style={{ fontSize: "clamp(2.25rem, 6vw, 5.5rem)" }}>
+            <span className="block">{t.contact.headingPart1}</span>
             <span className="block">
-              <span className="text-acid">{t.contact.headingAccent.toUpperCase()}</span>
+              <span className="text-acid">{t.contact.headingAccent}</span>
               <span className="text-acid">.</span>
             </span>
           </h1>
@@ -58,7 +58,7 @@ export default async function ContactPage({ params }: PageProps) {
           <div className="md:col-span-3">
             <p className="mono text-ink-mute mb-3">— {t.contact.directLabel}</p>
             <h2
-              className="text-ink"
+              className="vice-title text-ink"
               style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 700,

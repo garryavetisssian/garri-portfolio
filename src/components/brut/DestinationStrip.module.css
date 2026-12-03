@@ -1,0 +1,19 @@
+.strip { padding: clamp(1.25rem,3vw,2.2rem) var(--gutter); background: #ffb2d4; color: #26172c; }
+.inner { max-width: var(--max); margin: auto; display: grid; grid-template-columns: minmax(190px,.85fr) minmax(0,2.4fr); gap: clamp(1rem,3vw,3rem); align-items: center; }
+.intro { display: flex; flex-direction: column; gap: .15rem; }
+.intro span { font: 900 .7rem/1.3 var(--font-sans); letter-spacing: .1em; }
+.intro strong { font: 400 clamp(1.4rem,2.3vw,2rem)/1.08 var(--font-display); }
+.links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; }
+.link { min-height: 86px; display: flex; align-items: center; gap: .65rem; padding: .8rem .9rem; color: #fff6ec; background: #302538; border-radius: 22px 30px 23px 28px; text-decoration: none; box-shadow: 0 9px 18px #7b35535c; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.link:nth-child(2) { border-radius: 29px 22px 28px 24px; }
+.link:hover { transform: translateY(-4px) rotate(-1deg); background: #48344b; box-shadow: 0 15px 22px #7b355370; }
+.icon { flex: none; display: grid; width: 39px; height: 39px; place-items: center; border-radius: 14px; color: #10271b; background: #29b875; }
+.linkText { min-width: 0; display: flex; flex-direction: column; }
+.linkText small { color: #e9d2e2; font: 800 .51rem/1.3 var(--font-sans); letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linkText strong { margin-top: .2rem; font: 400 clamp(.85rem,1.15vw,1rem)/1.2 var(--font-display); }
+.linkArrow { flex: none; margin-left: auto; color: #ffa4d8; }
+:global([lang="ru"]) .intro strong, :global([lang="ru"]) .linkText strong { font-family: var(--font-nunito); font-weight: 900; }
+:global([lang="hy"]) .intro strong, :global([lang="hy"]) .linkText strong { font-family: var(--font-armenian),var(--font-nunito); font-weight: 850; }
+@media(max-width: 900px) { .inner { grid-template-columns: 1fr; }.links { gap: .55rem; } }
+@media(max-width: 650px) { .strip { padding-block: 1.5rem; }.links { grid-template-columns: 1fr; }.link { min-height: 65px; }.linkText small { font-size: .55rem; } }
+@media(prefers-reduced-motion:reduce) { .link { transition: none; }.link:hover { transform: none; } }

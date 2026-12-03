@@ -1,5 +1,5 @@
 {
-  "promptsSinceReview": 1,
-  "lastReviewDate": "2026-12-02",
-  "note": "Reset after the user-requested technical review. Increment once per new portfolio request."
+  "promptsSinceReview": 2,
+  "lastReviewDate": "2026-12-03",
+  "note": "Reset after the bounded technical review triggered by this portfolio request. Increment once per new portfolio request."
 }

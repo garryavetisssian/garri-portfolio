@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { SITE } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
+import ViceIcon from "@/components/ui/ViceIcon";
 
 const localeCodes = LOCALES.map((l) => l.code);
 
@@ -40,6 +41,7 @@ export default function Footer({ locale, projects = [] }: FooterProps) {
     ru: { label: "ЧЕМ Я ЗАНИМАЮСЬ", line: "Продуктовый дизайн сложных систем и iGaming — от логики взаимодействия до визуального языка.", note: "Здесь есть запущенные продукты, утверждённый препродакшен и отдельно отмеченные концепты." },
     hy: { label: "ԻՄ ԱՇԽԱՏԱՆՔԸ", line: "Բարդ համակարգերի և iGaming-ի պրոդուկտ դիզայն՝ փոխազդեցության մոդելից մինչև վիզուալ լեզու։", note: "Ներկայացված են թողարկված պրոդուկտներ, հաստատված նախաարտադրական աշխատանք և հստակ նշված կոնցեպտներ։" },
   }[locale];
+  const designSystemLabel = { en: "Design system", ru: "Дизайн-система", hy: "Դիզայն համակարգ" }[locale];
 
   const switchLocale = (next: Locale) => {
     if (next === locale) return;
@@ -61,6 +63,7 @@ export default function Footer({ locale, projects = [] }: FooterProps) {
         { label: t.nav.work, href: `/${locale}/work` },
         { label: t.nav.cv, href: `/${locale}/cv` },
         { label: t.nav.contact, href: `/${locale}/contact` },
+        { label: designSystemLabel, href: `/${locale}/ui-kit` },
       ],
     },
     {
@@ -114,14 +117,14 @@ export default function Footer({ locale, projects = [] }: FooterProps) {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[14px] text-ink hover:text-acid link-uline transition-colors"
+                      className="inline-flex min-h-9 min-w-9 items-center text-[14px] text-ink hover:text-acid link-uline transition-colors"
                     >
-                      {link.label} <span className="text-ink-mute">↗</span>
+                      {link.label} <ViceIcon name="arrow" size={15} className="inline-block align-middle" />
                     </a>
                   ) : (
                     <Link
                       href={link.href}
-                      className="text-[14px] text-ink hover:text-acid link-uline transition-colors"
+                      className="inline-flex min-h-9 min-w-9 items-center text-[14px] text-ink hover:text-acid link-uline transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -143,7 +146,7 @@ export default function Footer({ locale, projects = [] }: FooterProps) {
                   type="button"
                   onClick={() => switchLocale(l.code)}
                   aria-current={isActive ? "true" : undefined}
-                  aria-label={`Switch to ${l.label}`}
+                  aria-label={`${l.code.toUpperCase()} — Switch to ${l.label}`}
                   className={
                     isActive
                       ? "min-h-11 min-w-11 px-2 py-1 border border-acid text-acid cursor-default"

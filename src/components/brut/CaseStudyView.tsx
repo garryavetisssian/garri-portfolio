@@ -17,6 +17,7 @@ import LegacyCaseNarrative, { hasLegacyNarrative } from "./LegacyCaseNarrative";
 import FlagshipCaseOpening from "./FlagshipCaseOpening";
 import GamingCaseOpening from "./GamingCaseOpening";
 import { getArchiveHighlights, type ArchiveHighlight } from "@/data/case-archive-highlights";
+import ViceIcon from "@/components/ui/ViceIcon";
 
 const sourceArchiveCopy = {
   en: { title: "Original project boards", expand: "Show boards", collapse: "Hide boards", start: "Start with these boards", board: "Board", note: "The full source deck is preserved here. Its presentation copy reflects the original project stage; the case above is the current, status-accurate account.", xyNote: "XY figures inside pre-production screens are illustrative interface content, not live transaction or payout data.", film: "XYGO case film · original motion artifact" },
@@ -62,7 +63,7 @@ function VideoBlock({ src, label }: { src: string; label: string }) {
     };
   }, []);
   return (
-    <video ref={videoRef} src={src} aria-label={label} muted loop playsInline controls preload="metadata" className="block w-full h-auto" />
+    <video ref={videoRef} src={src} aria-label={label} muted loop playsInline controls preload="none" className="block w-full h-auto" />
   );
 }
 
@@ -114,10 +115,10 @@ function ArchiveIndex({ highlights, locale, onChoose }: { highlights: ArchiveHig
   return <nav className="mx-auto max-w-[var(--max)] px-[var(--gutter)] pb-8" aria-label={copy.start}>
     <p className="mono text-ink-mute mb-3">— {copy.start}</p>
     <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">{highlights.map(item => <li key={item.index}>
-      <a href={`#archive-board-${item.index}`} onClick={onChoose} className="group flex items-center gap-4 min-h-14 border border-line-strong px-4 py-3 hover:border-acid hover:text-acid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid transition-colors">
+      <a href={`#archive-board-${item.index}`} onClick={onChoose} className="vice-chapter-link group flex items-center gap-4 min-h-14 px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid transition-colors">
         <span className="mono text-ink-mute group-hover:text-acid">{String(item.index + 1).padStart(2, "0")}</span>
         <span className="font-medium leading-tight flex-1">{item.label}</span>
-        <span aria-hidden="true">↓</span>
+        <ViceIcon name="down" size={18} />
       </a>
     </li>)}</ol>
   </nav>;
@@ -139,9 +140,9 @@ function TabStrip({
 }) {
   const { t } = useLanguage();
   return (
-    <div className="case-tab-strip sticky top-[var(--nav-h)] z-30 border-y border-line-strong bg-paper/95 backdrop-blur-md">
+    <div className="case-tab-strip sticky top-[var(--nav-h)] z-30">
       <div className="mx-auto max-w-[var(--max)] px-[var(--gutter)]">
-        <div className="flex items-stretch gap-0 overflow-x-auto">
+        <div className="case-tab-list flex items-stretch gap-2 overflow-x-auto">
           {tabs.map((tab, i) => {
             const isActive = i === active;
             return (
@@ -149,7 +150,7 @@ function TabStrip({
                 key={tab.name}
                 onClick={() => onActiveChange(i)}
                 aria-pressed={isActive}
-                className={`relative group flex-1 min-w-[clamp(150px,42vw,200px)] text-left transition-colors px-5 md:px-7 py-5 md:py-6 border-r border-line-strong last:border-r-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-acid ${
+                className={`vice-chapter-tab relative group flex-1 min-w-[clamp(150px,42vw,200px)] text-left transition-colors px-5 md:px-7 py-5 md:py-6 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-acid ${
                   isActive
                     ? "bg-acid text-paper"
                     : "bg-paper text-ink-mute hover:text-ink hover:bg-paper-soft"
@@ -536,7 +537,7 @@ export default function CaseStudyView({
               >
                 {nextProject.title.toUpperCase()}
               </span>
-              <span className="md:col-span-2 mono text-right text-[18px]">↗</span>
+              <span className="md:col-span-2 mono flex justify-end"><ViceIcon name="arrow" size={26} /></span>
             </div>
           </Link>
         </section>

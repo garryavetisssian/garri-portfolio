@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/i18n/types";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
+import ViceIcon from "@/components/ui/ViceIcon";
 
 interface HeaderProps {
   locale: Locale;
@@ -128,7 +129,7 @@ export default function Header({ locale }: HeaderProps) {
             aria-expanded={open}
             aria-controls="mobile-navigation"
           >
-            {open ? t.nav.close.toUpperCase() : t.nav.menu.toUpperCase()}
+            <ViceIcon name={open ? "close" : "menu"} size={24} />
           </button>
           </div>
         </div>
@@ -158,7 +159,7 @@ export default function Header({ locale }: HeaderProps) {
                 >
                   <span>{item.label}</span>
                   <span className="mono text-ink-mute">
-                    {String(i + 1).padStart(2, "0")} ↗
+                    {String(i + 1).padStart(2, "0")} <ViceIcon name="arrow" size={17} />
                   </span>
                 </Link>
               </li>

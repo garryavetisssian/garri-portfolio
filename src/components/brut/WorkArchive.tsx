@@ -25,8 +25,8 @@ export default async function WorkArchive({ params, collection = "products" }: {
           <span className="text-ink-mute">/ {locale}/work/{collection}</span>
         </div>
         <div className="site-work-archive-copy" data-motion="up">
-          <h1 className="text-ink" style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 5vw, 4.5rem)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-.04em" }}>
-            {t.projects.heading.toUpperCase()}<span className="text-acid">.</span>
+          <h1 className="vice-title">
+            {t.projects.heading}<span className="text-acid">.</span>
           </h1>
           <p className="mt-5 text-ink-mute max-w-[58ch] text-base leading-relaxed">{t.ui.caseArchiveBlurb}</p>
           <p className="mt-3 text-ink-mute max-w-[65ch] text-sm leading-relaxed">{route.intro}</p>

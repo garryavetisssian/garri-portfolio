@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import ViceIcon from "@/components/ui/ViceIcon";
 
 export default function ProcessGrid() {
   const { t } = useLanguage();
@@ -30,7 +31,7 @@ export default function ProcessGrid() {
               className="bg-paper-soft p-7 hover:bg-paper-elev transition-colors duration-300 min-h-[280px] flex flex-col"
             >
               <div className="flex items-center justify-between mb-6">
-                <span className="method-star" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="m20 2.5 5.2 11 12 1.7-8.7 8.5 2.1 12-10.6-5.6-10.6 5.6 2.1-12-8.7-8.5 12-1.7L20 2.5Z" fill="currentColor"/><path d="M20 7.7 24 16l9.1 1.3-6.6 6.4 1.6 9-8.1-4.3-8.1 4.3 1.6-9-6.6-6.4L16 16l4-8.3Z" stroke="var(--scene-night)" strokeWidth="1.25"/></svg></span>
+                <span className="method-star" aria-hidden="true"><ViceIcon name={index === 0 ? "systems" : index === 1 ? "spark" : index === 2 ? "game" : "ai"} size={31} /></span>
                 <span
                   className="text-acid"
                   style={{

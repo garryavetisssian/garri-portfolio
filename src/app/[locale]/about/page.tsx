@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Marquee from "@/components/brut/Marquee";
+import ViceIcon from "@/components/ui/ViceIcon";
 import Reveal from "@/components/brut/Reveal";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
 import { DICTIONARIES } from "@/lib/i18n/dictionaries";
@@ -85,7 +86,7 @@ export default async function AboutPage({ params }: PageProps) {
           <Reveal from="left" className="md:col-span-3">
             <p className="mono text-ink-mute">— {t.about.capabilitiesLabel} / 02</p>
           </Reveal>
-          <div className="md:col-span-9 space-y-12">
+          <div className="md:col-span-9 space-y-4">
             {skills.map((group, gi) => (
               <Reveal from="up" delay={gi * 80} key={group.category}>
                 <div className="hairline-t pt-6">
@@ -179,7 +180,7 @@ export default async function AboutPage({ params }: PageProps) {
           <div className="md:col-span-9 space-y-12">
             {work.map((w, i) => (
               <Reveal from="up" delay={i * 80} key={w.company + w.period}>
-                <article className="hairline-t pt-8">
+                <article className="vice-about-card pt-8">
                   <div className="flex items-baseline justify-between gap-4 mb-1">
                     <span
                       className="text-ink"
@@ -203,7 +204,7 @@ export default async function AboutPage({ params }: PageProps) {
                   <ul className="space-y-2 prose-brut text-ink-mute text-[15px] leading-[1.55] max-w-[64ch]">
                     {w.bullets.map((b, j) => (
                       <li key={j} className="flex gap-3">
-                        <span className="text-acid shrink-0">→</span>
+                        <ViceIcon name="arrow" size={17} className="text-acid shrink-0" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -223,10 +224,10 @@ export default async function AboutPage({ params }: PageProps) {
           <Reveal from="left" className="md:col-span-3">
             <p className="mono text-ink-mute">— {t.about.freelanceLabel} / 05</p>
           </Reveal>
-          <div className="md:col-span-9 grid gap-px bg-line-strong hairline-t hairline-b">
+          <div className="md:col-span-9 grid gap-3">
             {freelance.map((f, i) => (
               <Reveal from="up" delay={i * 80} key={f.name}>
-                <article className="bg-paper-soft p-7">
+                <article className="vice-about-card p-7">
                   <div className="flex items-baseline justify-between mb-3">
                     <span
                       className="text-ink"
@@ -239,7 +240,7 @@ export default async function AboutPage({ params }: PageProps) {
                     >
                       {f.name}
                     </span>
-                    <span className="mono" style={{ color: f.tagColor === "#00D4AA" ? "var(--game-green)" : "var(--game-lilac)" }}>
+                    <span className="mono" style={{ color: f.tagColor === "#00D4AA" ? "#83e9bb" : "#deb4f5" }}>
                       [{f.tag}]
                     </span>
                   </div>
@@ -248,7 +249,7 @@ export default async function AboutPage({ params }: PageProps) {
                   <ul className="space-y-1.5 prose-brut text-ink-mute text-[14px]">
                     {f.details.map((d, i) => (
                       <li key={i} className="flex gap-2">
-                        <span className="text-acid">→</span>
+                        <ViceIcon name="arrow" size={17} className="text-acid shrink-0" />
                         <span>{d}</span>
                       </li>
                     ))}

@@ -1,23 +1,38 @@
 import type { Metadata } from "next";
-import { Unbounded, Manrope, JetBrains_Mono } from "next/font/google";
+import { Righteous, Nunito_Sans, Noto_Sans_Armenian, Pacifico, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 import "lenis/dist/lenis.css";
+import "./vice-theme.css";
 import ImageLightbox from "@/components/ui/ImageLightbox";
 
-const unbounded = Unbounded({
-  subsets: ["latin", "cyrillic"],
+const righteous = Righteous({
+  subsets: ["latin"],
   display: "swap",
-  variable: "--font-unbounded",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-righteous",
+  weight: "400",
 });
 
-const manrope = Manrope({
+const nunito = Nunito_Sans({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-manrope",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-nunito",
+  weight: "variable",
+});
+
+const armenian = Noto_Sans_Armenian({
+  subsets: ["armenian"],
+  display: "swap",
+  variable: "--font-armenian",
+  weight: "variable",
+});
+
+const pacifico = Pacifico({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-pacifico",
+  weight: "400",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -61,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${unbounded.variable} ${manrope.variable} ${jetbrains.variable} h-full`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${righteous.variable} ${nunito.variable} ${armenian.variable} ${pacifico.variable} ${jetbrains.variable} h-full`}>
       <head><script dangerouslySetInnerHTML={{ __html: `(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark';window.addEventListener('storage',function(e){if(e.key==='portfolio-theme')document.documentElement.dataset.theme=e.newValue==='light'?'light':'dark'})})();` }} /></head>
       <body className="min-h-full font-sans antialiased" suppressHydrationWarning>
         {children}

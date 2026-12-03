@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Hero from "@/components/brut/Hero";
-import Marquee from "@/components/brut/Marquee";
+import DestinationStrip from "@/components/brut/DestinationStrip";
 import WorkList from "@/components/brut/WorkList";
 import ProcessGrid from "@/components/brut/ProcessGrid";
 import ExperienceStrip from "@/components/brut/ExperienceStrip";
@@ -24,7 +24,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <>
       <Hero locale={locale as Locale} />
-      <Marquee items={t.marquees.home} />
+      <DestinationStrip locale={locale as Locale} />
       <WorkList
         locale={locale as Locale}
         items={available}

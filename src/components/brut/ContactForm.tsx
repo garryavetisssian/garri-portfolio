@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { ActionButton } from "@/components/ui/ActionButton";
+import ViceIcon from "@/components/ui/ViceIcon";
+import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type ErrorKey = "formError" | "formErrorSend" | "formNotConfigured";
@@ -142,11 +144,11 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={submit}
-      className="grid gap-px bg-line-strong hairline-t hairline-b"
+      className={styles.form}
       noValidate
     >
-      <div className="grid sm:grid-cols-2 gap-px bg-line-strong">
-        <Field label={t.contact.formName} required>
+      <div className={styles.twoColumns}>
+        <Field label={t.contact.formName} required invalid={status === "error" && errorKey === "formError" && !data.name.trim()}>
           <input
             ref={nameRef}
             type="text"
@@ -161,7 +163,7 @@ export default function ContactForm() {
             disabled={isPending}
           />
         </Field>
-        <Field label={t.contact.formEmail} required>
+        <Field label={t.contact.formEmail} required invalid={status === "error" && errorKey === "formError" && !isValidEmail(data.email)}>
           <input
             ref={emailRef}
             type="email"
@@ -189,7 +191,7 @@ export default function ContactForm() {
         />
       </Field>
 
-      <Field label={t.contact.formMessage} required>
+      <Field label={t.contact.formMessage} required invalid={status === "error" && errorKey === "formError" && !data.message.trim()}>
         <textarea
           ref={messageRef}
           value={data.message}
@@ -204,39 +206,33 @@ export default function ContactForm() {
         />
       </Field>
 
-      <div className="bg-paper p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-        <div id="contact-form-status" className="mono text-[11px] max-w-[52ch] leading-[1.5] min-h-[1.5em] flex flex-col gap-1">
+      <div className={styles.footer}>
+        <div id="contact-form-status" className={styles.status} aria-live="polite">
           {statusLine ? (
             <span
               role={statusLine.tone === "warn" ? "alert" : "status"}
-              className={
-                statusLine.tone === "ok"
-                  ? "text-acid"
-                  : statusLine.tone === "warn"
-                  ? "text-warn"
-                  : "text-ink-mute"
-              }
+              className={`${styles.statusMessage} ${styles[statusLine.tone]}`}
             >
-              {statusLine.tone === "ok" ? "✓ " : statusLine.tone === "warn" ? "⚠ " : "… "}
+              <ViceIcon name={statusLine.tone === "ok" ? "check" : statusLine.tone === "warn" ? "warning" : "spark"} size={21} />
               {statusLine.text}
             </span>
           ) : (
             <span className="text-ink-mute opacity-0">·</span>
           )}
           {errorDetail && status === "error" && (
-            <span className="text-ink-faint text-[10px] truncate">↳ {errorDetail}</span>
+            <span className={styles.detail}>{errorDetail}</span>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className={styles.actions}>
           <ActionButton
             type="button"
             variant="secondary"
             onClick={handleCopy}
             disabled={isPending}
-            trailing="⎘"
+            trailing={<ViceIcon name="copy" size={18} />}
           >
-            {copied ? `✓ ${t.contact.formCopied}` : t.contact.formCopy}
+            {copied ? t.contact.formCopied : t.contact.formCopy}
           </ActionButton>
           <ActionButton
             type="submit"
@@ -254,17 +250,19 @@ export default function ContactForm() {
 function Field({
   label,
   required,
+  invalid,
   children,
 }: {
   label: string;
   required?: boolean;
+  invalid?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <label className="bg-paper p-5 flex flex-col gap-2 min-w-0">
-      <span className="mono text-ink-mute flex items-center gap-1.5">
-        — {label}
-        {required && <span className="text-acid">*</span>}
+    <label className={styles.field} data-invalid={invalid || undefined}>
+      <span className={styles.fieldLabel}>
+        {label}
+        {required && <span aria-hidden="true">*</span>}
       </span>
       {children}
     </label>

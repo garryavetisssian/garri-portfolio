@@ -50,7 +50,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
 
   return (
     <LanguageProvider locale={locale as Locale}>
-      <div className="relative min-h-screen bg-paper text-ink">
+      <div lang={locale} className="relative min-h-screen bg-paper text-ink">
         <SmoothScroll />
         <div className="ambient-atmosphere" aria-hidden>
           <span className="ambient-light ambient-light-one" />

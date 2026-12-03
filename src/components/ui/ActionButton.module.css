@@ -1,8 +1,7 @@
 .action {
   --action-ink: #241329;
   --action-face: #fff0e5;
-  --action-edge: #6d345e;
-  --action-shadow: #3217354d;
+  --action-shadow: #160e2666;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -11,34 +10,32 @@
   min-height: 46px;
   max-width: 100%;
   padding: .7rem 1.15rem;
-  border: 1px solid var(--action-edge);
-  border-radius: 16px 5px 16px 5px;
+  border: 0;
+  border-radius: 999px;
   color: var(--action-ink);
   background: var(--action-face);
-  box-shadow: 0 4px 0 var(--action-shadow);
+  box-shadow: 0 9px 22px var(--action-shadow);
   cursor: pointer;
-  font-family: var(--font-display);
-  font-size: .76rem;
-  font-weight: 650;
-  letter-spacing: -.025em;
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  font-weight: 900;
+  letter-spacing: -.01em;
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
   text-shadow: none;
-  transition: transform .2s cubic-bezier(.2,.75,.25,1), box-shadow .2s ease, border-color .2s ease, background-color .2s ease, color .2s ease, filter .2s ease;
+  transition: transform .2s cubic-bezier(.2,.75,.25,1), box-shadow .2s ease, background-color .2s ease, color .2s ease, filter .2s ease;
 }
 
 .label { position: relative; z-index: 1; }
 .trailing { position: relative; z-index: 1; flex: none; font-family: var(--font-sans); font-size: 1.25em; line-height: 1; transition: transform .2s ease; }
 
 .primary {
-  --action-face: #ff5c8b;
-  --action-edge: #ffb6d1;
-  --action-shadow: #5c104c;
-  background: linear-gradient(110deg, #ff4fb0 0%, #ff5c7b 52%, #ff9b41 100%);
+  --action-face: var(--vice-pink);
+  --action-shadow: #5c104c7a;
 }
-.secondary { --action-ink: #fff9f5; --action-face: #39245f; --action-edge: #b88ce0; --action-shadow: #180d30; }
-.accent { --action-ink: #fff9f5; --action-face: #8e225c; --action-edge: #ef8aab; --action-shadow: #3d183e; }
+.secondary { --action-ink: var(--vice-cream); --action-face: var(--vice-panel-soft); --action-shadow: #180d30; }
+.accent { --action-ink: #0d2618; --action-face: var(--vice-green); --action-shadow: #102b1b85; }
 .text {
   --action-ink: var(--ink);
   --action-edge: transparent;
@@ -46,30 +43,29 @@
   min-height: 44px;
   padding: .6rem .12rem .4rem;
   border: 0;
-  border-bottom: 2px solid currentColor;
+  border-bottom: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  font-weight: 650;
-  letter-spacing: .075em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 850;
+  letter-spacing: 0;
 }
 .onImage.text { --action-ink: #fff9f5; }
 
-.action:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 7px 0 var(--action-shadow); }
+.action:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 14px 27px var(--action-shadow); }
 .action:hover:not(:disabled) .trailing { transform: translate(2px, -2px); }
 .primary:hover:not(:disabled) { filter: brightness(1.06) saturate(1.08); }
-.secondary:hover:not(:disabled) { --action-face: #522b70; --action-edge: #e1a7ef; }
-.accent:hover:not(:disabled) { --action-face: #a62969; --action-edge: #ffc5bd; }
+.secondary:hover:not(:disabled) { --action-face: #604565; }
+.accent:hover:not(:disabled) { --action-face: #4bd08c; }
 .text:hover:not(:disabled) { color: var(--acid); box-shadow: none; }
 .onImage.text:hover:not(:disabled) { color: #ffcaab; }
 
-.action:active:not(:disabled) { transform: translateY(2px) scale(.99); box-shadow: 0 1px 0 var(--action-shadow); }
+.action:active:not(:disabled) { transform: translateY(1px) scale(.99); box-shadow: 0 4px 10px var(--action-shadow); }
 .text:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
-.action:focus-visible { outline: 3px solid #fff9f5 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #241329 !important; }
-.action:disabled { cursor: not-allowed; color: #e6d9ec; border-color: #8d8096; background: #37324c; box-shadow: none; filter: none; }
+.action:focus-visible { outline: 3px solid #83efb4 !important; outline-offset: 3px !important; box-shadow: 0 0 0 6px #241329 !important; }
+.action:disabled { cursor: not-allowed; color: #b8aeba; background: #403645; box-shadow: none; filter: none; }
 .text:disabled { color: var(--ink-mute); border-color: currentColor; background: transparent; }
 .onImage.text:disabled { color: #fff9f5; }
 .action[aria-busy="true"] { cursor: progress; }

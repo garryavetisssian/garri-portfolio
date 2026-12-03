@@ -35,9 +35,9 @@ const showcase: Record<string, { collections: Collection[]; cover: string; enter
   "razer-ui": { collections: ["products"], cover: `${campaign}/razer-ui.webp` },
 };
 const labels = {
-  en: { tabs: ["B2B & Enterprise Products", "iGaming & Entertainment", "AI Engineering"], hint: "Choose a collection", all: "Explore all work", count: "projects" },
-  ru: { tabs: ["B2B и корпоративные продукты", "iGaming и развлечения", "AI Engineering"], hint: "Выберите коллекцию", all: "Все проекты", count: "проектов" },
-  hy: { tabs: ["B2B և կորպորատիվ պրոդուկտներ", "iGaming և ժամանց", "AI Engineering"], hint: "Ընտրեք հավաքածուն", all: "Բոլոր նախագծերը", count: "նախագիծ" },
+  en: { tabs: ["B2B & Enterprise Products", "iGaming & Entertainment", "AI Engineering"], hint: "Choose a collection", all: "Explore all work", designSystem: "Explore the design system", count: "projects", view: "View case" },
+  ru: { tabs: ["B2B и корпоративные продукты", "iGaming и развлечения", "AI Engineering"], hint: "Выберите коллекцию", all: "Все проекты", designSystem: "Смотреть дизайн-систему", count: "проектов", view: "Смотреть кейс" },
+  hy: { tabs: ["B2B և կորպորատիվ պրոդուկտներ", "iGaming և ժամանց", "AI Engineering"], hint: "Ընտրեք հավաքածուն", all: "Բոլոր նախագծերը", designSystem: "Տեսնել դիզայն համակարգը", count: "նախագիծ", view: "Դիտել նախագիծը" },
 };
 const stages: Record<string, Record<Locale, string>> = {
   keno: { en: "Designed game UI", ru: "Дизайн игрового UI", hy: "Խաղի UI դիզայն" },
@@ -136,11 +136,12 @@ export default function WorkList({ locale, items, showHeading = true, heading, e
               stage={stages[p.slug]?.[locale]}
               year={p.year}
               index={index}
+              viewLabel={copy.view}
               imageLoading={archive && index < 2 ? "eager" : "lazy"}
             /></li>;
           })}
         </ul>
-        {showViewAll && <div className={styles.viewAll}><ActionLink href={`/${locale}/work/${active}`} variant="secondary">{copy.all}</ActionLink></div>}
+        {showViewAll && <div className={styles.viewAll}><ActionLink href={`/${locale}/work/${active}`} variant="secondary">{copy.all}</ActionLink><ActionLink href={`/${locale}/ui-kit`} variant="text">{copy.designSystem}</ActionLink></div>}
       </div>
     </div>
   </section>;

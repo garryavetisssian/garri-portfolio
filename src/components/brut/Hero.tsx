@@ -5,6 +5,7 @@ import PortfolioCaseCard from "@/components/ui/PortfolioCaseCard";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Locale } from "@/lib/i18n/types";
 import styles from "./Hero.module.css";
+import SignatureMark from "@/components/ui/SignatureMark";
 
 const projects = [
   { slug: "roos-ruckus", cover: "/illustrations/case-thumbs/campaign-v2/roos-ruckus.webp" },
@@ -14,11 +15,14 @@ const projects = [
 
 const copy = {
   en: {
-    eyebrow: "GARRI AVETISYAN / SENIOR PRODUCT DESIGNER",
-    headline: ["I DESIGN", "PLAY, COMPLEXITY", "& INTELLIGENCE."],
+    name: "GARRI AVETISYAN",
+    role: "SENIOR PRODUCT DESIGNER",
+    headline: ["I design", "play, complexity", "and intelligence."],
+    introLabel: "THREE WORLDS / ONE PRACTICE",
     introFocus: "Slot games. Enterprise tools. AI workflows.",
     introDetail: "From interaction logic to visual craft.",
     primary: "Explore work",
+    view: "View case",
     selected: "SELECTED WORK / THREE FIELDS",
     cases: [
       { category: "01 / IGAMING", title: "Roo’s Ruckus", stage: "Designed slot concept", alt: "Roo’s Ruckus game artwork" },
@@ -27,11 +31,14 @@ const copy = {
     ],
   },
   ru: {
-    eyebrow: "GARRI AVETISYAN / SENIOR PRODUCT DESIGNER",
-    headline: ["ПРОЕКТИРУЮ", "ИГРЫ И СЛОЖНЫЕ", "AI-ПРОДУКТЫ."],
+    name: "GARRI AVETISYAN",
+    role: "СТАРШИЙ ПРОДУКТОВЫЙ ДИЗАЙНЕР",
+    headline: ["Проектирую", "игры и сложные", "AI-продукты."],
+    introLabel: "ТРИ НАПРАВЛЕНИЯ / ОДИН ПОДХОД",
     introFocus: "Слот-игры. B2B-инструменты. AI-процессы.",
     introDetail: "От сценариев взаимодействия до визуального языка.",
     primary: "Смотреть работы",
+    view: "Смотреть кейс",
     selected: "ИЗБРАННЫЕ РАБОТЫ / ТРИ НАПРАВЛЕНИЯ",
     cases: [
       { category: "01 / ИГРЫ", title: "Roo’s Ruckus", stage: "Концепция слот-игры", alt: "Иллюстрация игры Roo’s Ruckus" },
@@ -40,11 +47,14 @@ const copy = {
     ],
   },
   hy: {
-    eyebrow: "GARRI AVETISYAN / SENIOR PRODUCT DESIGNER",
-    headline: ["ՆԱԽԱԳԾՈՒՄ ԵՄ", "ԽԱՂԵՐ, ԲԱՐԴ", "AI ՊՐՈԴՈՒԿՏՆԵՐ։"],
+    name: "GARRI AVETISYAN",
+    role: "ԱՎԱԳ ՊՐՈԴՈՒԿՏ ԴԻԶԱՅՆԵՐ",
+    headline: ["Նախագծում եմ", "խաղեր, բարդ", "AI պրոդուկտներ։"],
+    introLabel: "ԵՐԵՔ ՈՒՂՂՈՒԹՅՈՒՆ / ՄԵԿ ՄՈՏԵՑՈՒՄ",
     introFocus: "Սլոթ խաղեր։ B2B գործիքներ։ AI գործընթացներ։",
     introDetail: "Փոխազդեցությունից մինչև տեսողական համակարգ։",
     primary: "Տեսնել աշխատանքները",
+    view: "Դիտել նախագիծը",
     selected: "ԸՆՏՐՎԱԾ ԱՇԽԱՏԱՆՔՆԵՐ / ԵՐԵՔ ՈԼՈՐՏ",
     cases: [
       { category: "01 / ԽԱՂԵՐ", title: "Roo’s Ruckus", stage: "Սլոթ խաղի կոնցեպտ", alt: "Roo’s Ruckus խաղի նկարազարդում" },
@@ -63,28 +73,30 @@ export default function Hero({ locale }: { locale: Locale }) {
       <div className={styles.scene} aria-hidden="true" />
       <div className={styles.heroInner}>
         <div className={styles.topline}>
-          <span>{c.eyebrow}</span>
-          <span className={styles.availability}><span className={styles.availableDot} />{t.hero.available.toUpperCase()}</span>
+          <span className={styles.identity}><strong>{c.name}</strong><span className={styles.identityDivider} aria-hidden="true" /><span>{c.role}</span></span>
+          <span className={styles.availability}>{t.hero.available.toUpperCase()}</span>
         </div>
 
         <div className={styles.editorial}>
+          <span className={styles.signature}><SignatureMark /><span className={`${styles.script} vice-script`} aria-hidden="true">Garri</span></span>
           <h1 id="hero-heading" className={styles.headline}>
-            <span>{c.headline[0]}</span>
-            <span>{c.headline[1]}</span>
+            <span>{c.headline[0]}{" "}</span>
+            <span>{c.headline[1]}{" "}</span>
             <span className={styles.headlineAccent}>{c.headline[2]}</span>
           </h1>
           <div className={styles.introRow}>
+            <p className={styles.introLabel}>{c.introLabel}</p>
             <div className={styles.introCopy}>
               <p className={styles.introFocus}>{c.introFocus}</p>
               <p className={styles.introDetail}>{c.introDetail}</p>
             </div>
-            <ActionLink href={"/" + locale + "/work"} variant="primary" className={styles.primaryAction}>{c.primary}</ActionLink>
+            <ActionLink href={"/" + locale + "/work"} variant="accent" className={styles.primaryAction}>{c.primary}</ActionLink>
           </div>
         </div>
 
         <div className={styles.caseGroup}>
           <div className={styles.caseHeader}><span>{c.selected}</span><span aria-hidden="true">01 — 03</span></div>
-          <div className={styles.caseRail}>
+          <div className={styles.caseRail} aria-label={c.selected} tabIndex={0}>
             {c.cases.map((item, index) => (
               <PortfolioCaseCard
                 key={projects[index].slug}
@@ -96,6 +108,7 @@ export default function Hero({ locale }: { locale: Locale }) {
                 category={item.category.replace(/^\d+\s*\/\s*/, "")}
                 stage={item.stage}
                 index={index}
+                viewLabel={c.view}
                 compact
                 imageLoading="eager"
                 imageSizes="(max-width: 700px) 30vw, (max-width: 1100px) 28vw, 320px"

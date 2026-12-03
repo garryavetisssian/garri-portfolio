@@ -1,0 +1,67 @@
+# Vice-inspired portfolio redesign
+
+## Designer audit
+
+The withdrawn City Menu pass copied the reference's pink and green but made the website rigid: oversized all-caps type, square outlined panels, hard shadows, and tiny metadata. The supplied menu reference feels playful because of compact pink lettering, a script accent, a soft dark setting, and one clear green selected row. The redesign uses those relationships without copying the game's artwork or interface literally.
+
+## Foundations now in use
+
+| Role | Token | Value |
+| --- | --- | --- |
+| Night | `--vice-ink` | `#17111f` |
+| Menu surface | `--vice-panel` | `#302538` |
+| Pink display | `--vice-pink` | `#ffa4d8` |
+| Selection | `--vice-green` | `#29b875` |
+| Reading text | `--vice-cream` | `#fff5ee` |
+| Supporting text | `--vice-muted` | `#e6d7e3` |
+
+Righteous gives English titles a rounded retro menu character. Nunito Sans is the warmer body face and the heavy fallback for Russian display text. Noto Sans Armenian gives Armenian titles their own robust weight. Pacifico is reserved for a small signature accent. JetBrains Mono remains only on compact metadata. This replaces the former Unbounded and Manrope loading.
+
+Panels are opaque and softly shaped, with slight asymmetry, no visible strokes, and soft contact shadows. The fixed palm layer is confined to the page edges, so it frames content without obscuring the panels. Large scene images use dark overlays to keep text and project work in focus. Source case artwork and film assets are unchanged; card images remain contained without blur or crop.
+
+## Component library and applied pages
+
+- `src/app/vice-theme.css` holds palette, type, surface, focus, menu, pill, and form-field rules.
+- `src/components/ui/ViceUI.tsx` exports a surface, kicker, pill, interactive menu row/demo, input, and textarea.
+- `src/components/ui/ActionButton.tsx` keeps the shared actions; their visual states are now rounded pink, green, and plum.
+- `src/components/ui/PortfolioCaseCard.tsx` keeps the shared case card; its frame now puts the image first and uses a soft, rounded backing.
+- `/{locale}/ui-kit` shows the system and live component states, with a short introduction to its code.
+- `/{locale}/ui-kit/structure` maps foundations, primitives, shared components, compositions, and the showcase to actual project files. `src/lib/design-system-showcase.ts` supplies that map and localized explanations; the styles and components remain the implementation source.
+- Home, Work, About, Contact, and the shared case-study title and accordion chrome use the new language.
+
+## Verification and limits
+
+The reference is a visual direction, not a specification for exact game UI. The light theme preserves a warm light page around the same dark menu islands. Case-study product screens, game artwork, videos, and long-form case content remain intentionally unaltered.
+
+The initial local review covered Home and Work at desktop and phone sizes; Russian and Armenian Home, About and Contact, the UI kit, and the light theme at phone size. No inspected page showed horizontal overflow or browser errors. The Russian hero computes to Nunito Sans 900 and Armenian to Noto Sans Armenian 850. UI kit rows change selection on click. A Roo's Ruckus film remained unloaded offscreen, then loaded and played when scrolled into view (ready state 4, advancing playback time, no media error). The first full production build and TypeScript passed; lint reported 0 errors and 28 existing warnings.
+
+## Applied follow-up
+
+- A small sunset and palm signature mark accents the hero and UI kit. The header shows only the existing GA brand art. Its hover turn is disabled when reduced motion is requested.
+- The homepage ticker is now a three-route destination strip for Work, About, and Contact.
+- Case-study tabs, archive links, context panels, metrics, and next-project navigation use rounded menu shapes. Source artwork and films remain untouched.
+- The contact form now has rounded fields and consistent focused, invalid, sending, sent, and error treatments. Its sending behavior is unchanged.
+- Light mode has a warmer daylight paper, a soft coral secondary surface, and opaque dark menu islands.
+- Menu rows, header links, and route cards have short motion cues with reduced-motion fallbacks. No audio is added because a silent portfolio menu is less intrusive.
+- The site chrome uses one bold rounded SVG icon family. Project art and product screenshots keep their original imagery.
+- Project cards use larger labels and titles, a clear green open affordance, and uncropped artwork. The phone hero rail uses wider cards and less empty vertical space.
+
+## Follow-up verification
+
+The second local production build generated 77 pages. TypeScript and quiet lint passed. Browser checks covered Home, Work, Contact, the UI kit, and a case study on phone and desktop; English, Russian, and Armenian Home headings rendered with the intended fonts, and no checked phone page had horizontal overflow. Empty contact submission marked three required fields and announced the validation message. Light mode switched locally.
+
+## Homepage and showcase refinement
+
+The hero identity now reads as a full-width name and role strip with a green availability pill. The headline uses clear words, and its opaque rounded panel fills the content container with a two-column desktop composition. The selected-work label has breathing room above the case cards. A design-system link appears beside the Work collection link and in the footer, so the UI kit can be discovered through both project exploration and site navigation. The UI kit and structure route explain the real token and component sources in English, Russian, and Armenian. The bounded technical review also deferred secondary legacy case-study images until needed.
+
+## Project cards and design-system paths
+
+The shared project card gives the original cover the full image area without cropping. A stronger type hierarchy separates collection, project name, description, stage, and the explicit localized case action. The phone card puts the stage and action on separate lines. The homepage Work preview uses two columns at desktop sizes so four projects have room to read; the archive retains three columns where space allows.
+
+The UI kit opens with four paths: designer, developer, recruiter, and viewer. These lead to the practical Figma recipe, actual source map, project-card specimens, and visual foundations. The Figma recipe names the current color variables, typefaces, reusable pieces, and states; it does not claim a Figma file exists. The AI coding path offers a copyable brief tied to the real project files, with an accessible success or failure message.
+
+## Readability and responsive release pass
+
+The city scenes now sit behind stronger dark overlays, and the palm canopy is fixed to the outside edges of the viewport. The work-availability label uses a quiet status treatment distinct from the primary green action. Header labels, project links, about-card tags, UI kit code samples, and the game-case support rail received contrast, naming, target-size, or keyboard-access improvements.
+
+The final local automated scan covered seven representative routes at 320, 390, 768, and 1440 pixels in dark and light themes (56 combinations). It found no WCAG 2.2 A/AA violations, document-level horizontal overflow, or page errors. A separate English, Russian, and Armenian sweep covered six routes at 320, 390, and 768 pixels (54 combinations) without overflow or page errors. The production build generated 80 static pages; TypeScript and quiet lint passed. These scans are bounded evidence for the checked routes and states, rather than a claim that every long-form case and form state was exhaustively tested.

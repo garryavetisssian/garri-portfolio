@@ -12,25 +12,38 @@ function CaseFilm({ src, poster, label }: { src: string; poster: string; label: 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    const syncPlayback = () => {
+      if (inView && !document.hidden && !motionPreference.matches) {
+        void video.play().catch(() => undefined);
+      } else {
+        video.pause();
+      }
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-          void video.play().catch(() => undefined);
-        } else if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
-          video.pause();
-        }
+        if (entry.intersectionRatio >= 0.45) inView = true;
+        else if (!entry.isIntersecting || entry.intersectionRatio < 0.15) inView = false;
+        syncPlayback();
       },
       { threshold: [0, 0.15, 0.45, 0.75] },
     );
 
     observer.observe(video);
-    return () => observer.disconnect();
+    document.addEventListener("visibilitychange", syncPlayback);
+    motionPreference.addEventListener("change", syncPlayback);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      motionPreference.removeEventListener("change", syncPlayback);
+    };
   }, []);
 
   return (
     <section className={styles.film} aria-label={label}>
-      <video ref={ref} src={src} poster={poster} muted loop playsInline controls preload="metadata" />
+      <video ref={ref} src={src} poster={poster} muted loop playsInline controls preload="none" />
     </section>
   );
 }
@@ -135,7 +148,7 @@ function RoosRuckus() {
 
       <section className={styles.supportSystem}>
         <div><span>05 / DESIGN SYSTEM</span><h2>One world. Every screen.</h2><p>Rules, paytable and settings reduce the spectacle, not the personality. Warm overlays, shared typography and familiar art keep navigation clear.</p></div>
-        <div className={styles.supportRail}><img src={`${R}/rules-overview.webp`} alt="Rules overview" /><img src={`${R}/paytable.webp`} alt="Paytable" /><img src={`${R}/settings.webp`} alt="Settings" /></div>
+        <div className={styles.supportRail} tabIndex={0}><img src={`${R}/rules-overview.webp`} alt="Rules overview" /><img src={`${R}/paytable.webp`} alt="Paytable" /><img src={`${R}/settings.webp`} alt="Settings" /></div>
       </section>
 
       <section className={styles.rooFinale}>

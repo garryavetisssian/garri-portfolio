@@ -104,14 +104,14 @@ export default function LegacyCaseNarrative({ slug, locale }: { slug: string; lo
         <div className={styles.ledger}>{[c.scope, c.decision, c.limitation].map((text, i) => <div key={i}><span>{String(i + 1).padStart(2, "0")} / {labels[i]}</span><p>{text}</p></div>)}</div>
       </div>
     </section>
-    {c.chapters.slice(1).map((chapter, i) => <section className={styles.chapter} key={chapter.title}>
+    {c.chapters.slice(1).map((chapter) => <section className={styles.chapter} key={chapter.title}>
       <div className={styles.inner}>
         <div className={styles.chapterCopy}><span className={styles.eyebrow}>— {chapter.title}</span><p>{chapter.body}</p></div>
         <figure>
           <a href={chapter.image} target="_blank" rel="noopener noreferrer">
             {/* Original presentation assets are linked directly at full resolution. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={chapter.image} alt={`${chapter.title}: ${chapter.body}`} loading={i === 0 ? "eager" : "lazy"} />
+            <img src={chapter.image} alt={`${chapter.title}: ${chapter.body}`} loading="lazy" decoding="async" />
           </a>
           <figcaption>{chapter.caption} ↗</figcaption>
         </figure>

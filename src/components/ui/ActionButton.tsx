@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import styles from "./ActionButton.module.css";
+import ViceIcon from "./ViceIcon";
 
 export type ActionVariant = "primary" | "secondary" | "accent" | "text";
 
@@ -27,7 +28,7 @@ function Contents({ children, trailing, loading }: Pick<Common, "children" | "tr
   </>;
 }
 
-export function ActionButton({ variant = "primary", children, className, trailing = "↗", onImage = false, loading = false, disabled, type = "button", ...rest }: ActionButtonProps) {
+export function ActionButton({ variant = "primary", children, className, trailing = <ViceIcon name="arrow" size={18} />, onImage = false, loading = false, disabled, type = "button", ...rest }: ActionButtonProps) {
   return <button
     {...rest}
     type={type}
@@ -45,7 +46,7 @@ type ActionLinkProps = Common & {
   "aria-current"?: "page" | "step" | "location" | "date" | "time" | "true" | "false";
 };
 
-export function ActionLink({ variant = "primary", children, className, trailing = "↗", onImage = false, href, target, rel, ...rest }: ActionLinkProps) {
+export function ActionLink({ variant = "primary", children, className, trailing = <ViceIcon name="arrow" size={18} />, onImage = false, href, target, rel, ...rest }: ActionLinkProps) {
   return <Link
     {...rest}
     href={href}

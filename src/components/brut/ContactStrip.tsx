@@ -4,6 +4,7 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { SITE } from "@/lib/constants";
 import ProfileIllustration from "./ProfileIllustration";
 import styles from "./ContactStrip.module.css";
+import ViceIcon from "@/components/ui/ViceIcon";
 
 export default function ContactStrip() {
   const { t } = useLanguage();
@@ -31,7 +32,7 @@ export default function ContactStrip() {
             {t.contact.description}
           </p>
 
-          <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-px bg-line-strong hairline-t hairline-b">
+          <div className="vice-direct-grid md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <a
               href={`mailto:${SITE.email}`}
               className="group bg-paper p-6 hover:bg-paper-elev transition-colors block min-w-0"
@@ -52,7 +53,7 @@ export default function ContactStrip() {
                 </span>
               </div>
               <p className="mono text-ink-mute group-hover:text-acid transition-colors">
-                {t.contact.sendEmail} ↗
+                {t.contact.sendEmail} <ViceIcon name="arrow" size={17} className="inline-block align-middle" />
               </p>
             </a>
             <a
@@ -77,7 +78,7 @@ export default function ContactStrip() {
                 <span className="block">{linkedinHandle}</span>
               </div>
               <p className="mono text-ink-mute group-hover:text-acid transition-colors">
-                {t.contact.connect} ↗
+                {t.contact.connect} <ViceIcon name="arrow" size={17} className="inline-block align-middle" />
               </p>
             </a>
           </div>

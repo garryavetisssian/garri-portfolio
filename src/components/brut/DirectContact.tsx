@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { SITE } from "@/lib/constants";
+import ViceIcon from "@/components/ui/ViceIcon";
 
 export default function DirectContact() {
   const { t } = useLanguage();
@@ -18,7 +19,7 @@ export default function DirectContact() {
           </p>
         </div>
 
-        <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-px bg-line-strong hairline-t hairline-b">
+        <div className="vice-direct-grid md:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <a
             href={`mailto:${SITE.email}`}
             className="group bg-paper p-6 hover:bg-paper-elev transition-colors block min-w-0"
@@ -39,7 +40,7 @@ export default function DirectContact() {
               </span>
             </div>
             <p className="mono text-ink-mute group-hover:text-acid transition-colors">
-              {t.contact.sendEmail} ↗
+              {t.contact.sendEmail} <ViceIcon name="arrow" size={17} className="inline-block align-middle" />
             </p>
           </a>
           <a
@@ -64,7 +65,7 @@ export default function DirectContact() {
               <span className="block">{linkedinHandle.replace(/^\//, "")}</span>
             </div>
             <p className="mono text-ink-mute group-hover:text-acid transition-colors">
-              {t.contact.connect} ↗
+              {t.contact.connect} <ViceIcon name="arrow" size={17} className="inline-block align-middle" />
             </p>
           </a>
         </div>

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { Locale } from "@/lib/i18n/types";
+import ViceIcon from "./ViceIcon";
 
 const labels = {
   en: { light: "Switch to light theme", dark: "Switch to dark theme" },
@@ -30,8 +31,6 @@ export default function ThemeToggle({ locale }: { locale: Locale }) {
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem("portfolio-theme", theme); } catch { /* Storage is optional. */ }
   }}>
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {light ? <path d="M20.5 13.1A8.5 8.5 0 0 1 10.9 3.5a8.5 8.5 0 1 0 9.6 9.6Z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
-    </svg>
+    <ViceIcon name={light ? "moon" : "sun"} size={20} />
   </button>;
 }

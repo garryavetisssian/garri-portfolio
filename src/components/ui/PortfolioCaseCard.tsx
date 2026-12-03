@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, MouseEventHandler } from "react";
 import styles from "./PortfolioCaseCard.module.css";
+import ViceIcon from "./ViceIcon";
 
 // Accents echo existing project art; they never recolor or obscure the covers.
 const caseAccents: Record<string, string> = {
@@ -38,17 +39,17 @@ interface Props {
   accentKey?: string;
   imageLoading?: "eager" | "lazy";
   imageSizes?: string;
+  viewLabel?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-export default function PortfolioCaseCard({ href, slug, cover, alt, title, category, stage, subtitle, year, index, compact = false, accentKey, imageLoading = "lazy", imageSizes, onClick }: Props) {
+export default function PortfolioCaseCard({ href, slug, cover, alt, title, category, stage, subtitle, year, index, compact = false, accentKey, imageLoading = "lazy", imageSizes, viewLabel = "View case", onClick }: Props) {
   const style = { "--case-accent": caseAccents[accentKey ?? slug] ?? "#ff9ac8" } as CSSProperties;
   return <Link
     href={href}
     onClick={onClick}
     className={`${styles.card} ${compact ? styles.compact : ""}`}
     style={style}
-    aria-label={`${title}. ${category}${stage ? `. ${stage}` : ""}`}
   >
     <span className={styles.cover}>
       <Image src={cover} alt={alt} fill sizes={imageSizes ?? "(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 46vw, 30vw"} loading={imageLoading} unoptimized className={styles.image} />
@@ -61,10 +62,12 @@ export default function PortfolioCaseCard({ href, slug, cover, alt, title, categ
       </span>
       <span className={styles.titleRow}>
         <strong className={styles.title}>{title}</strong>
-        <span className={styles.arrow} aria-hidden="true">↗</span>
       </span>
       {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
-      {stage && <span className={styles.stage}>{stage}</span>}
+      <span className={styles.footer}>
+        {stage && <span className={styles.stage}>{stage}</span>}
+        <span className={styles.visit} aria-hidden="true"><span className={styles.visitLabel}>{viewLabel}</span><span className={styles.arrow}><ViceIcon name="arrow" size={19} /></span></span>
+      </span>
     </span>
   </Link>;
 }
