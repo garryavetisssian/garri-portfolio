@@ -17,6 +17,9 @@ const copy = {
   en: {
     name: "GARRI AVETISYAN",
     role: "SENIOR PRODUCT DESIGNER",
+    mobileName: "Garri Avetisyan",
+    mobileRole: "Senior product designer",
+    availableShort: "Open to work",
     headline: ["I design", "play, complexity", "and intelligence."],
     introLabel: "THREE WORLDS / ONE PRACTICE",
     introFocus: "Slot games. Enterprise tools. AI workflows.",
@@ -24,6 +27,7 @@ const copy = {
     primary: "Explore work",
     view: "View case",
     selected: "SELECTED WORK / THREE FIELDS",
+    mobileSelected: "SELECTED WORK",
     cases: [
       { category: "01 / IGAMING", title: "Roo’s Ruckus", stage: "Designed slot concept", alt: "Roo’s Ruckus game artwork" },
       { category: "02 / ENTERPRISE", title: "Dispatch Center", stage: "Logistics product design", alt: "Dispatch Center case cover" },
@@ -33,6 +37,9 @@ const copy = {
   ru: {
     name: "GARRI AVETISYAN",
     role: "СТАРШИЙ ПРОДУКТОВЫЙ ДИЗАЙНЕР",
+    mobileName: "Garri Avetisyan",
+    mobileRole: "Старший продуктовый дизайнер",
+    availableShort: "Доступен",
     headline: ["Проектирую", "игры и сложные", "AI-продукты."],
     introLabel: "ТРИ НАПРАВЛЕНИЯ / ОДИН ПОДХОД",
     introFocus: "Слот-игры. B2B-инструменты. AI-процессы.",
@@ -40,6 +47,7 @@ const copy = {
     primary: "Смотреть работы",
     view: "Смотреть кейс",
     selected: "ИЗБРАННЫЕ РАБОТЫ / ТРИ НАПРАВЛЕНИЯ",
+    mobileSelected: "ИЗБРАННОЕ",
     cases: [
       { category: "01 / ИГРЫ", title: "Roo’s Ruckus", stage: "Концепция слот-игры", alt: "Иллюстрация игры Roo’s Ruckus" },
       { category: "02 / B2B", title: "Dispatch Center", stage: "Логистический продукт", alt: "Обложка Dispatch Center" },
@@ -49,6 +57,9 @@ const copy = {
   hy: {
     name: "GARRI AVETISYAN",
     role: "ԱՎԱԳ ՊՐՈԴՈՒԿՏ ԴԻԶԱՅՆԵՐ",
+    mobileName: "Garri Avetisyan",
+    mobileRole: "Ավագ պրոդուկտ դիզայներ",
+    availableShort: "Հասանելի եմ",
     headline: ["Նախագծում եմ", "խաղեր, բարդ", "AI պրոդուկտներ։"],
     introLabel: "ԵՐԵՔ ՈՒՂՂՈՒԹՅՈՒՆ / ՄԵԿ ՄՈՏԵՑՈՒՄ",
     introFocus: "Սլոթ խաղեր։ B2B գործիքներ։ AI գործընթացներ։",
@@ -56,6 +67,7 @@ const copy = {
     primary: "Տեսնել աշխատանքները",
     view: "Դիտել նախագիծը",
     selected: "ԸՆՏՐՎԱԾ ԱՇԽԱՏԱՆՔՆԵՐ / ԵՐԵՔ ՈԼՈՐՏ",
+    mobileSelected: "ԸՆՏՐՎԱԾ ԿԵՅՍԵՐ",
     cases: [
       { category: "01 / ԽԱՂԵՐ", title: "Roo’s Ruckus", stage: "Սլոթ խաղի կոնցեպտ", alt: "Roo’s Ruckus խաղի նկարազարդում" },
       { category: "02 / B2B", title: "Dispatch Center", stage: "Լոգիստիկ պրոդուկտ", alt: "Dispatch Center շապիկ" },
@@ -73,8 +85,15 @@ export default function Hero({ locale }: { locale: Locale }) {
       <div className={styles.scene} aria-hidden="true" />
       <div className={styles.heroInner}>
         <div className={styles.topline}>
-          <span className={styles.identity}><strong>{c.name}</strong><span className={styles.identityDivider} aria-hidden="true" /><span>{c.role}</span></span>
-          <span className={styles.availability}>{t.hero.available.toUpperCase()}</span>
+          <span className={styles.identity}>
+            <strong><span className={styles.desktopIdentity}>{c.name}</span><span className={styles.mobileIdentity}>{c.mobileName}</span></strong>
+            <span className={styles.identityDivider} aria-hidden="true" />
+            <span className={styles.role}><span className={styles.desktopIdentity}>{c.role}</span><span className={styles.mobileIdentity}>{c.mobileRole}</span></span>
+          </span>
+          <span className={styles.availability} role="status" aria-label={t.hero.available}>
+            <span className={styles.desktopIdentity} aria-hidden="true">{t.hero.available.toUpperCase()}</span>
+            <span className={styles.mobileIdentity} aria-hidden="true">{c.availableShort}</span>
+          </span>
         </div>
 
         <div className={styles.editorial}>
@@ -95,7 +114,7 @@ export default function Hero({ locale }: { locale: Locale }) {
         </div>
 
         <div className={styles.caseGroup}>
-          <div className={styles.caseHeader}><span>{c.selected}</span><span aria-hidden="true">01 — 03</span></div>
+          <div className={styles.caseHeader}><span><span className={styles.desktopIdentity}>{c.selected}</span><span className={styles.mobileIdentity}>{c.mobileSelected}</span></span><span aria-hidden="true">01 — 03</span></div>
           <div className={styles.caseRail} aria-label={c.selected} tabIndex={0}>
             {c.cases.map((item, index) => (
               <PortfolioCaseCard
@@ -111,7 +130,7 @@ export default function Hero({ locale }: { locale: Locale }) {
                 viewLabel={c.view}
                 compact
                 imageLoading="eager"
-                imageSizes="(max-width: 700px) 30vw, (max-width: 1100px) 28vw, 320px"
+                imageSizes="(max-width: 700px) 72vw, (max-width: 1100px) 28vw, 320px"
               />
             ))}
           </div>
