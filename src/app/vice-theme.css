@@ -180,7 +180,14 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 
 /* Clear daylight scenes and menu motion without translucent panels. */
 :root[data-theme="light"] .site-about-hero, :root[data-theme="light"] .site-contact-hero { background-color: #ffd6b2; }
-:root[data-theme="light"] .site-process { background-color: #e8b9d2; }
+:root[data-theme="light"] .site-process {
+  --ink: #2b2035;
+  --ink-mute: #5a4b5b;
+  --ink-faint: #69566a;
+  --acid: #922459;
+  color: var(--ink);
+  background-color: #e8b9d2;
+}
 :root[data-theme="light"] .site-work-archive { background-color: #ffddd0; }
 :root[data-theme="light"] .site-contact-strip { background-color: #ffe8d5; }
 .vice-menu-row, .site-header-nav a, #mobile-navigation a, .site-process .grid.gap-px.bg-line-strong > div { transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
