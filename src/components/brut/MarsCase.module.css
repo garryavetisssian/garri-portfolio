@@ -29,7 +29,9 @@
 }
 
 .topline a, .footer a { color: var(--mars-ink); }
+@media (hover: hover) and (pointer: fine) {
 .topline a:hover, .footer a:hover { color: var(--mars-rust); }
+}
 .toplineMeta { color: var(--mars-muted); }
 
 .hero {
@@ -96,8 +98,12 @@
 .watchAction { color: #151310; background: var(--mars-rust); }
 .sourceAction { color: var(--mars-rust); background: transparent; }
 .watchAction span:last-child { margin-left: .5rem; }
+@media (hover: hover) and (pointer: fine) {
 .watchAction:hover { color: var(--mars-ink); background: transparent; }
+}
+@media (hover: hover) and (pointer: fine) {
 .sourceAction:hover { color: #151310; background: var(--mars-rust); }
+}
 .watchAction:focus-visible, .sourceAction:focus-visible { outline: 3px solid var(--mars-ink); outline-offset: 3px; }
 
 .frame { margin: 0; min-width: 0; }
@@ -118,7 +124,9 @@
   font-size: 1.15rem;
   transition: background .2s ease, color .2s ease;
 }
+@media (hover: hover) and (pointer: fine) {
 .imageLink:hover .inspect { background: var(--mars-rust); color: #151310; }
+}
 .frame figcaption {
   padding: .8rem 0 0;
   color: var(--mars-muted);
@@ -147,7 +155,9 @@
 .nav > span { color: var(--mars-rust); white-space: nowrap; }
 .nav > div { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.4rem; }
 .nav a { color: var(--mars-muted); padding: .5rem 0; border-bottom: 1px solid transparent; }
+@media (hover: hover) and (pointer: fine) {
 .nav a:hover { color: var(--mars-ink); border-color: var(--mars-rust); }
+}
 .nav a:focus-visible, .footer a:focus-visible, .topline a:focus-visible { outline: 2px solid var(--mars-rust); outline-offset: 3px; }
 
 .scope {

@@ -181,7 +181,9 @@ legend { padding: 0; }
   cursor: pointer;
 }
 .nav-item svg { width: 18px; height: 18px; stroke: var(--neutral-400); flex-shrink: 0; }
+@media (hover: hover) and (pointer: fine){
 .nav-item:hover:not(:disabled) { background: var(--bg-surface-selected); }
+}
 .nav-item.active { background: var(--bg-surface-selected); color: var(--text-primary); }
 .nav-item.active svg { stroke: var(--blue-500); }
 /* Sections not built in this prototype get an honest disabled control, not a fake-looking link. */
@@ -211,7 +213,9 @@ legend { padding: 0; }
   font-family: var(--font-primary); font-size: var(--text-body-md); font-weight: var(--fw-medium);
   cursor: pointer;
 }
+@media (hover: hover) and (pointer: fine){
 .btn-primary:hover { background: var(--blue-600); }
+}
 .btn-primary:active { background: var(--blue-700); }
 .btn-primary:disabled { background: var(--neutral-200); color: var(--text-disabled); cursor: not-allowed; }
 .btn-text {
@@ -219,7 +223,9 @@ legend { padding: 0; }
   font-family: var(--font-primary); font-size: var(--text-body-md); font-weight: var(--fw-medium);
   cursor: pointer; padding: var(--space-2) 0;
 }
+@media (hover: hover) and (pointer: fine){
 .btn-text:hover { color: var(--blue-600); }
+}
 
 /* ===== Controls/Input ===== */
 .input, textarea.input {
@@ -314,7 +320,9 @@ legend { padding: 0; }
   display: inline-flex; align-items: center; font-family: inherit;
   color: var(--text-secondary); cursor: pointer;
 }
+@media (hover: hover) and (pointer: fine){
 .attachment-chip .remove:hover { color: var(--red-500); }
+}
 .attachment-chip .size { color: var(--text-secondary); }
 
 /* ===== Detail layout ===== */
@@ -419,7 +427,9 @@ legend { padding: 0; }
   background: none; border: 1px solid var(--border-subtle); color: var(--text-secondary);
   font-family: var(--font-primary); font-size: var(--text-body-md); cursor: pointer;
 }
+@media (hover: hover) and (pointer: fine){
 .composer-format:hover { background: var(--neutral-100); color: var(--text-primary); }
+}
 .composer textarea { border: none; border-radius: var(--radius-none); padding: 0; resize: none; width: 100%; font-family: var(--font-primary); font-size: var(--text-body-md); line-height: 1.5; color: var(--text-primary); min-height: 60px; background: transparent; }
 .composer textarea::placeholder { color: var(--text-placeholder); opacity: 1; }
 .composer-footer { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }

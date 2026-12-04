@@ -89,7 +89,10 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 .site-header-nav .text-ink-faint { color: #cbb9ce !important; }
 .site-header .text-ink, .site-header .text-ink-mute { color: var(--vice-cream) !important; }
 .site-brand-name { font-family: var(--font-sans); font-weight: 900; letter-spacing: -.03em; }
-.site-header-nav > a.text-acid, .site-header-nav > a:hover { color: var(--vice-pink) !important; }
+@media (hover: hover) and (pointer: fine) {
+.site-header-nav > a:hover { color: var(--vice-pink) !important; }
+}
+.site-header-nav > a.text-acid { color: var(--vice-pink) !important; }
 .site-header .theme-toggle { border: 0; border-radius: 50%; color: var(--vice-cream); background: var(--vice-panel-soft); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .site-header button[aria-controls="mobile-navigation"] { color: var(--vice-cream) !important; }
 #mobile-navigation { color: var(--vice-cream); background: var(--vice-ink); }
@@ -139,19 +142,29 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 .case-tab-list { padding: .35rem; border-radius: 24px; background: var(--vice-panel); }
 .case-tab-strip .vice-chapter-tab { border: 0; border-radius: 19px; background: transparent; color: var(--vice-cream); }
 .case-tab-strip .vice-chapter-tab[aria-pressed="true"] { color: #10271b; background: var(--vice-green); box-shadow: 0 6px 14px #0b281a6b; }
+@media (hover: hover) and (pointer: fine) {
 .case-tab-strip .vice-chapter-tab:not([aria-pressed="true"]):hover { color: var(--vice-pink); background: var(--vice-panel-soft); }
+}
 .case-tab-strip .vice-chapter-tab[aria-pressed="true"] span { color: #10271b !important; }
 .vice-chapter-link { border: 0; border-radius: 18px 23px 20px 22px; color: var(--vice-cream); background: var(--vice-panel); }
+@media (hover: hover) and (pointer: fine) {
 .vice-chapter-link:hover { color: #10271b; background: var(--vice-green); }
+}
+@media (hover: hover) and (pointer: fine) {
 .vice-chapter-link:hover .text-ink-mute { color: #10271b; }
+}
 .project-case .metrics-grid { gap: .8rem; border: 0; background: transparent; }
 .project-case .metrics-grid > div { border-radius: 22px 29px 24px 27px; background: var(--paper-elev); box-shadow: 0 9px 20px #24142c1c; }
 .project-case .next-project > div { padding-top: 1.2rem; padding-bottom: 1.2rem; border-radius: 27px 37px 29px 34px; color: var(--vice-cream); background: var(--vice-panel); }
 .project-case .next-project .next-title { color: var(--vice-pink); }
+@media (hover: hover) and (pointer: fine) {
 .project-case .next-project:hover > div { background: var(--vice-panel-soft); }
+}
 .project-case .project-title-container, .project-case aside, .project-case .metrics-grid > div { overflow-wrap: anywhere; }
 .vice-direct-grid > a { border: 0; border-radius: 24px 34px 26px 31px; background: var(--vice-panel); box-shadow: 0 12px 27px #120b2060; }
+@media (hover: hover) and (pointer: fine) {
 .vice-direct-grid > a:hover { background: var(--vice-panel-soft); }
+}
 .vice-direct-grid > a .text-ink, .vice-direct-grid > a .text-ink-mute { color: var(--vice-cream); }
 .vice-direct-grid > a p:last-child { color: var(--vice-pink); }
 .site-contact-hero .mono:first-child { border: 0 !important; border-radius: 999px; color: var(--vice-cream); background: var(--vice-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -191,11 +204,19 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 :root[data-theme="light"] .site-work-archive { background-color: #ffddd0; }
 :root[data-theme="light"] .site-contact-strip { background-color: #ffe8d5; }
 .vice-menu-row, .site-header-nav a, #mobile-navigation a, .site-process .grid.gap-px.bg-line-strong > div { transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+@media (hover: hover) and (pointer: fine) {
 .vice-menu-row:not([data-active="true"]):hover { color: var(--vice-cream); background: var(--vice-panel-soft); transform: translateX(4px); }
+}
 .vice-menu-row[data-active="true"] { transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) {
 .site-header-nav a:hover { transform: translateY(-2px); }
+}
+@media (hover: hover) and (pointer: fine) {
 #mobile-navigation a:hover { transform: translateX(6px); }
+}
+@media (hover: hover) and (pointer: fine) {
 .site-process .grid.gap-px.bg-line-strong > div:hover { transform: translateY(-4px) rotate(-.5deg); }
+}
 
 @media (max-width: 700px) {
   .site-header-inner, .site-header-scrolled .site-header-inner { border-radius: 24px !important; }
@@ -206,7 +227,10 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 }
 @media (prefers-reduced-motion: reduce) {
   .vice-menu-row, .site-header-nav a, #mobile-navigation a, .site-process .grid.gap-px.bg-line-strong > div { transition: none !important; }
-  .vice-menu-row:hover, .vice-menu-row[data-active="true"], .site-header-nav a:hover, #mobile-navigation a:hover, .site-process .grid.gap-px.bg-line-strong > div:hover { transform: none !important; }
+  @media (hover: hover) and (pointer: fine) {
+  .vice-menu-row:hover, .site-header-nav a:hover, #mobile-navigation a:hover, .site-process .grid.gap-px.bg-line-strong > div:hover { transform: none !important; }
+  }
+  .vice-menu-row[data-active="true"] { transform: none !important; }
 }
 
 /* City scenes support the reading surfaces instead of competing with them. */
@@ -234,8 +258,10 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 :root[data-theme="light"] .site-header .text-ink,
 :root[data-theme="light"] .site-header .text-ink-mute,
 :root[data-theme="light"] .site-header button[aria-controls="mobile-navigation"] { color: var(--ink) !important; }
-:root[data-theme="light"] .site-header-nav > a.text-acid,
+@media (hover: hover) and (pointer: fine) {
 :root[data-theme="light"] .site-header-nav > a:hover { color: var(--vice-pink) !important; }
+}
+:root[data-theme="light"] .site-header-nav > a.text-acid { color: var(--vice-pink) !important; }
 :root[data-theme="light"] .site-header-nav .text-ink-faint { color: var(--ink-faint) !important; }
 :root[data-theme="light"] .site-header .theme-toggle { color: var(--vice-pink); background: #f8e3eb; }
 :root[data-theme="light"] #mobile-navigation { color: var(--ink); background: #fffaf5; box-shadow: 0 20px 40px #6e36522b; }
@@ -272,12 +298,16 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 :root[data-theme="light"] .project-case .project-title-container .text-acid { color: #17694c !important; }
 :root[data-theme="light"] .case-tab-list { background: #f7e0e8; }
 :root[data-theme="light"] .case-tab-strip .vice-chapter-tab { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
 :root[data-theme="light"] .case-tab-strip .vice-chapter-tab:not([aria-pressed="true"]):hover { color: var(--vice-pink); background: #fff9f4; }
+}
 :root[data-theme="light"] .vice-chapter-link { color: var(--ink); background: #fffaf6; }
 :root[data-theme="light"] .project-case .next-project .next-title { color: var(--vice-pink); }
 :root[data-theme="light"] .vice-direct-grid > a,
 :root[data-theme="light"] .vice-about-card { color: var(--ink); background: var(--vice-panel); box-shadow: var(--vice-shadow); }
+@media (hover: hover) and (pointer: fine) {
 :root[data-theme="light"] .vice-direct-grid > a:hover { background: #fcebf0; }
+}
 :root[data-theme="light"] .vice-direct-grid > a .text-ink,
 :root[data-theme="light"] .vice-about-card .text-ink { color: var(--ink); }
 :root[data-theme="light"] .vice-direct-grid > a .text-ink-mute,
@@ -290,7 +320,9 @@ html .ambient-atmosphere { animation: none !important; translate: none !importan
 :root[data-theme="light"] .vice-surface { color: var(--ink); background: var(--vice-panel); }
 :root[data-theme="light"] .vice-menu-row { color: var(--vice-pink); }
 :root[data-theme="light"] .vice-menu-row[data-active="true"] { color: #10271b; }
+@media (hover: hover) and (pointer: fine) {
 :root[data-theme="light"] .vice-menu-row:not([data-active="true"]):hover { color: var(--vice-pink); background: #fce8ed; }
+}
 :root[data-theme="light"] .vice-pill { color: var(--vice-pink); background: #f5dce7; }
 :root[data-theme="light"] .vice-pill[data-tone="green"] { color: #10271b; background: var(--vice-green); }
 :root[data-theme="light"] .vice-field { color: var(--ink); background: #fff1e9; }

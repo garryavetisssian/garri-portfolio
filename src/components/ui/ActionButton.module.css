@@ -54,13 +54,28 @@
 }
 .onImage.text { --action-ink: #fff9f5; }
 
+@media (hover: hover) and (pointer: fine) {
+
 .action:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 14px 27px var(--action-shadow); }
+}
+@media (hover: hover) and (pointer: fine) {
 .action:hover:not(:disabled) .trailing { transform: translate(2px, -2px); }
+}
+@media (hover: hover) and (pointer: fine) {
 .primary:hover:not(:disabled) { filter: brightness(1.06) saturate(1.08); }
+}
+@media (hover: hover) and (pointer: fine) {
 .secondary:hover:not(:disabled) { --action-face: #604565; }
+}
+@media (hover: hover) and (pointer: fine) {
 .accent:hover:not(:disabled) { --action-face: #4bd08c; }
+}
+@media (hover: hover) and (pointer: fine) {
 .text:hover:not(:disabled) { color: var(--acid); box-shadow: none; }
+}
+@media (hover: hover) and (pointer: fine) {
 .onImage.text:hover:not(:disabled) { color: #ffcaab; }
+}
 
 .action:active:not(:disabled) { transform: translateY(1px) scale(.99); box-shadow: 0 4px 10px var(--action-shadow); }
 .text:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
@@ -75,7 +90,9 @@
 :global(:root[data-theme="light"]) .primary { --action-ink: #fffaf6; --action-shadow: #74365342; }
 :global(:root[data-theme="light"]) .secondary { --action-ink: #68204b; --action-shadow: #74365322; }
 :global(:root[data-theme="light"]) .accent { --action-shadow: #275e4330; }
+@media (hover: hover) and (pointer: fine) {
 :global(:root[data-theme="light"]) .secondary:hover:not(:disabled) { --action-ink: #fffaf6; --action-face: #792554; }
+}
 :global(:root[data-theme="light"]) .text { --action-ink: var(--ink); }
 :global(:root[data-theme="light"]) .action:disabled { color: #654d5d; background: #ecdee5; box-shadow: none; }
 :global(:root[data-theme="light"]) .text:disabled { color: var(--ink-mute); background: transparent; }
@@ -86,6 +103,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .action, .trailing { transition: none; }
-  .action:hover:not(:disabled), .action:active:not(:disabled), .action:hover:not(:disabled) .trailing { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+  .action:hover:not(:disabled), .action:hover:not(:disabled) .trailing { transform: none; }
+  }
+  .action:active:not(:disabled) { transform: none; }
   .spinner { animation-duration: 1.5s; }
 }

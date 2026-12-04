@@ -51,7 +51,8 @@ body { overflow-x: hidden; overflow-y: visible; height: auto; min-height: 100vh;
 .landing-nav__brand .tag { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--text-secondary); vertical-align: super; }
 .landing-nav__links { display: flex; align-items: center; gap: var(--space-8); }
 .landing-nav__links a:not(.btn-primary) { font-size: var(--text-body-md); font-weight: var(--fw-medium); color: var(--text-secondary); transition: color 0.15s ease; }
-.landing-nav__links a:not(.btn-primary):hover { color: var(--text-brand); }
+@media (hover: hover) and (pointer: fine) {
+.landing-nav__links a:not(.btn-primary):hover { color: var(--text-brand); } }
 .landing-nav__actions { display: flex; align-items: center; gap: var(--space-6); }
 .landing-nav .btn-primary { white-space: nowrap; flex-shrink: 0; }
 /* Mobile-menu CTA (see index.html "Landing/Nav" markup): hidden at desktop, where the
@@ -148,7 +149,8 @@ body { overflow-x: hidden; overflow-y: visible; height: auto; min-height: 100vh;
   padding: var(--card-padding); box-shadow: var(--shadow-none);
   transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
-.feature-tile:hover { box-shadow: var(--shadow-overlay); border-color: var(--border-strong); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+.feature-tile:hover { box-shadow: var(--shadow-overlay); border-color: var(--border-strong); transform: translateY(-2px); } }
 /* justify-content:flex-start (not center) — content anchors at the top like every other tile,
    instead of floating as an island in the middle of a box that's now taller than the others.
    The larger icon and heading size are the "most important tile" visual weight the research doc
@@ -177,7 +179,8 @@ body { overflow-x: hidden; overflow-y: visible; height: auto; min-height: 100vh;
   border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);
   cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.showcase-tab:hover { color: var(--text-brand); }
+@media (hover: hover) and (pointer: fine) {
+.showcase-tab:hover { color: var(--text-brand); } }
 .showcase-tab.is-active { background: var(--blue-500); color: var(--text-inverse); border-color: var(--blue-500); }
 /* 780px made this the smallest, quietest block on the page despite being introduced as "the
    actual platform, not a mockup of one" — the section this sits inside is 1216px wide (1280px
@@ -205,7 +208,8 @@ body { overflow-x: hidden; overflow-y: visible; height: auto; min-height: 100vh;
 
 .showcase-app__list { width: 240px; flex-shrink: 0; border-right: 1px solid var(--border-subtle); overflow: hidden; }
 .showcase-app__list .request-card { cursor: default; transition: background 0.15s ease; }
-.showcase-app__list .request-card:hover { background: var(--bg-surface-selected); }
+@media (hover: hover) and (pointer: fine) {
+.showcase-app__list .request-card:hover { background: var(--bg-surface-selected); } }
 /* Defensive fallback for both the request-card row and the detail-header row: once the title is
    long enough that it would otherwise be forced to wrap across several lines to make room for the
    badge on the same line, drop the badge to its own line underneath instead. Inert whenever there's
@@ -251,7 +255,8 @@ body { overflow-x: hidden; overflow-y: visible; height: auto; min-height: 100vh;
 .landing-footer__column h4 { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 var(--space-3); }
 .landing-footer__column ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .landing-footer__column a { font-size: var(--text-caption); color: var(--text-secondary); transition: color 0.15s ease; }
-.landing-footer__column a:hover { color: var(--text-brand); }
+@media (hover: hover) and (pointer: fine) {
+.landing-footer__column a:hover { color: var(--text-brand); } }
 .landing-footer__bottom { padding-top: var(--space-6); border-top: 1px solid var(--border-subtle); font-size: var(--text-caption); color: var(--text-secondary); }
 
 /* ===== Micro-interactions (all scoped to this page's own stylesheet — foundations.css itself
@@ -271,7 +276,8 @@ body { overflow-x: hidden; overflow-y: visible; height: auto; min-height: 100vh;
    rather than three static cards — scoped to the showcase only, not a change to .request-card
    itself (which intentionally has no hover state in the product; see prototype_qa.md). */
 .showcase-panel .request-card { transition: background 0.15s ease, border-color 0.15s ease; }
-.showcase-panel .request-card:hover { background: var(--bg-surface-selected); }
+@media (hover: hover) and (pointer: fine) {
+.showcase-panel .request-card:hover { background: var(--bg-surface-selected); } }
 
 /* Re-triggerable fade when a showcase panel becomes active (landing.js toggles the class off
    and back on per switch so this replays every time, not just the first). */
@@ -299,7 +305,8 @@ body { overflow-x: hidden; overflow-y: visible; height: auto; min-height: 100vh;
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .feature-tile:hover { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+  .feature-tile:hover { transform: none; } }
 }
 
 /* ===== Responsive ===== */

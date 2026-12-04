@@ -12,7 +12,9 @@
   text-decoration: none;
   transition: transform .2s ease, box-shadow .2s ease;
 }
+@media (hover: hover) and (pointer: fine) {
 .card:hover { transform: translateY(-4px); box-shadow: 0 24px 45px #0b071da0; }
+}
 .card:active { transform: translateY(1px); }
 .card:focus-visible { outline: 3px solid #83efb4; outline-offset: 4px; }
 .cover {
@@ -44,7 +46,9 @@
 .stage { max-width: 38ch; color: var(--vice-cream); font: 800 .78rem/1.4 var(--font-sans); }
 .visit { display: inline-flex; flex: none; align-items: center; gap: .55rem; color: var(--vice-green); font: 900 .77rem/1.2 var(--font-sans); }
 .arrow { display: grid; flex: none; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; color: #10271b; background: var(--vice-green); transition: transform .2s ease, background-color .2s ease; }
+@media (hover: hover) and (pointer: fine) {
 .card:hover .arrow { background: var(--case-accent); transform: translate(2px, -2px); }
+}
 .compact { border-radius: 24px 31px 25px 29px; }
 .compact .body { gap: .35rem; padding: .82rem .95rem 1rem; }
 .compact .kicker { font-size: .68rem; }
@@ -56,7 +60,9 @@
 .compact .arrow { width: 2rem; height: 2rem; }
 .compact .arrow svg { width: 16px; height: 16px; }
 :global(:root[data-theme="light"]) .card { color: var(--ink); background: #fffaf6; box-shadow: 0 16px 34px #72425b27; }
+@media (hover: hover) and (pointer: fine) {
 :global(:root[data-theme="light"]) .card:hover { box-shadow: 0 23px 43px #72425b35; }
+}
 :global(:root[data-theme="light"]) .cover { background: radial-gradient(circle at center, color-mix(in srgb, var(--case-accent) 19%, #fff8f0), #f4e4df 85%); }
 :global(:root[data-theme="light"]) .category,
 :global(:root[data-theme="light"]) .visit { color: #17694c; }
@@ -78,5 +84,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .arrow { transition: none; }
-  .card:hover, .card:active, .card:hover .arrow { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+  .card:hover, .card:hover .arrow { transform: none; }
+  }
+  .card:active { transform: none; }
 }

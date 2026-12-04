@@ -7,7 +7,8 @@
 .case h3{font:600 1.05rem/1.4 var(--font-display);margin:.8rem 0}
 .lead{font-size:1.05rem;line-height:1.8;color:var(--ink-mute);margin:1.5rem 0}
 .figma{display:inline-flex;align-items:center;padding:.85rem 1rem;border:1px solid var(--line-strong);font:.72rem/1.7 var(--font-mono)}
-.figma:hover,.top a:hover,.closing a:hover{color:var(--acid)}
+@media (hover: hover) and (pointer: fine){
+.figma:hover, .top a:hover, .closing a:hover{color:var(--acid)}}
 .heroImage{overflow:hidden;border:1px solid #383238;border-radius:8px;background:#111719}.heroImage img{width:100%;height:auto}
 .facts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--line-strong);margin-top:1.5rem;font:.65rem/1.7 var(--font-mono);color:var(--ink-mute)}
 .intro{font-size:1.1rem;line-height:1.9;max-width:85ch;margin-top:2rem}
