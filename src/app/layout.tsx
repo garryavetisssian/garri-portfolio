@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
     images: [{
-      url: "/opengraph-image",
+      url: "/opengraph-image?v=2",
       width: 1200,
       height: 630,
       alt: "GA — Garri Avetisyan, Senior Product Designer",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image?v=2"],
   },
 };
 
