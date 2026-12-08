@@ -23,8 +23,10 @@ function persistLocale(next: Locale) {
 
 export default function LanguageSwitcher({
   variant = "desktop",
+  onSelect,
 }: {
   variant?: "desktop" | "mobile";
+  onSelect?: () => void;
 }) {
   const { locale } = useLanguage();
   const router = useRouter();
@@ -46,6 +48,7 @@ export default function LanguageSwitcher({
     // Keep the active CV variant and case-study anchor when changing language.
     router.push(`${swapLocale(pathname, next)}${window.location.search}${window.location.hash}`);
     setOpen(false);
+    onSelect?.();
   };
 
   if (variant === "mobile") {

@@ -21,6 +21,7 @@ export function proxy(req: NextRequest) {
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
+    pathname === "/opengraph-image" ||
     pathname.includes(".") // file requests like /portrait.jpg
   ) {
     return NextResponse.next();

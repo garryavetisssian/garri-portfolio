@@ -165,7 +165,7 @@ export default function Header({ locale }: HeaderProps) {
               </li>
             ))}
             <li className="hairline-t pt-4">
-              <LanguageSwitcher variant="mobile" />
+              <LanguageSwitcher variant="mobile" onSelect={() => setOpen(false)} />
             </li>
           </ul>
         </div>

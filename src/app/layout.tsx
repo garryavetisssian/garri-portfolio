@@ -58,15 +58,22 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE.title,
     description: SITE.description,
-    url: SITE.url,
+    url: `${SITE.url}/en`,
     siteName: SITE.name,
     locale: "en_US",
     type: "website",
+    images: [{
+      url: "/opengraph-image",
+      width: 1200,
+      height: 630,
+      alt: "GA — Garri Avetisyan, Senior Product Designer",
+    }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
+    images: ["/opengraph-image"],
   },
 };
 
